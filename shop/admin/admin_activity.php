@@ -10,6 +10,7 @@
  * @TODO: prettify so on-screen output is more friendly, perhaps adding pagination support etc (using existing "s" and "p" params)
  * @TODO: prettify by hiding postdata until requested, either with hidden layers or other means
  * @TODO: Consider streaming to file line-by-line as an alternate output method in case of RAM blowout with large data quantities or low RAM config on servers.
+ * Base8_Obsidian for ZC-2.0.1
  */
 require ('includes/application_top.php');
 
@@ -329,16 +330,17 @@ if ($action != '') {
     require (DIR_WS_INCLUDES . 'header.php');
     ?>
     <!-- header_eof //-->
-    <div class="container-fluid">
+    <div class="container-fluid BlackRaven">
       <!-- body //-->
-      <h1><?php echo HEADING_TITLE; ?></h1>
+      <h1 class="text-center BlackRaven"><?php echo HEADING_TITLE; ?></h1>
       <!-- body_text //-->
 
       <?php if ($action == '') { ?>
         <div class="row">
             <?php echo zen_draw_form('export', FILENAME_ADMIN_ACTIVITY, 'action=save', 'post', 'class="form-horizontal"'); //, 'onsubmit="return check_form(export);"');     ?>
-          <h4><?php echo HEADING_SUB1; ?></h4>
+          <h4 class="BlackRaven"><?php echo HEADING_SUB1; ?></h4>
             <div class="row"><?php echo TEXT_INSTRUCTIONS; ?></div>
+            <br>
             <div class="form-group"><?php echo zen_draw_label(TEXT_ACTIVITY_EXPORT_FILTER, 'filter', 'class="col-sm-3 control-label"'); ?>
               <div class="col-sm-9 col-md-6">
                   <?php echo zen_draw_pull_down_menu('filter', $filter_options, $post_filter, 'class="form-control" id="filter"'); ?>
@@ -368,24 +370,26 @@ if ($action != '') {
                 <div><strong><?php echo TEXT_ACTIVITY_EXPORT_DEST; ?></strong> <em><?php echo DIR_FS_ADMIN_ACTIVITY_EXPORT; ?></em></div>
               </div>
             </div>
-            <div class="text-right">
-              <button class="btn btn-primary"><?php echo IMAGE_GO; ?></button> <a href="<?php echo zen_href_link(FILENAME_ADMIN_ACTIVITY); ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a></div>
+            <div class="text-center">
+              <button class="btn btn-primary"><?php echo IMAGE_GO; ?></button> <a href="<?php echo zen_href_link(FILENAME_ADMIN_ACTIVITY); ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a></div>
             <div class="row"><?php echo TEXT_INTERPRETING_LOG_DATA; ?></div>
             <?php echo '</form>'; ?>
         </div>
 
         <!-- bof: reset admin_activity_log -->
-        <h4><?php echo HEADING_SUB2; ?></h4>
+        <h4 class="BlackRaven"><?php echo HEADING_SUB2; ?></h4>
         <div class="row">
           <div class="col <?php echo (!empty($_SESSION['reset_admin_activity_log']) ? "text-danger" : "main"); ?>"><?php echo TEXT_INFO_ADMIN_ACTIVITY_LOG; ?></div>
-          <div class="text-right"><a href="<?php echo zen_href_link(FILENAME_ADMIN_ACTIVITY, 'action=clean_admin_activity_log'); ?>" class="btn btn-primary" role="button"><?php echo IMAGE_RESET; ?></a></div>
+          <br>
+          <div class="text-center"><a href="<?php echo zen_href_link(FILENAME_ADMIN_ACTIVITY, 'action=clean_admin_activity_log'); ?>" class="btn btn-primary" role="button"><?php echo IMAGE_RESET; ?></a></div>
         </div>
         <!-- eof: reset admin_activity_log -->
 
       <?php } elseif ($confirmation_needed) { ?>
-        <div class="row">
+        <div class="row text-center">
             <?php echo TEXT_ADMIN_LOG_PLEASE_CONFIRM_ERASE; ?>
             <?php echo zen_draw_form('admin_activity_erase', FILENAME_ADMIN_ACTIVITY, 'action=clean_admin_activity_log'); ?>
+            <br>
           <button type="submit" class="btn btn-primary"><?php echo IMAGE_RESET; ?></button>
           <?php echo zen_draw_hidden_field('confirm', 'yes'); ?>
           <?php echo '</form>'; ?>

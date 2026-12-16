@@ -110,9 +110,9 @@ switch ($action) {
 
       <?php if (!isset($action) || $action == '' || $action == 'rename' || $action == 'delete') { ?>
 
-        <h1><?php echo HEADING_TITLE_ALL_PROFILES ?></h1>
+        <h1 class="BlackRaven"><?php echo HEADING_TITLE_ALL_PROFILES ?></h1>
 
-        <table class="table table-striped">
+        <table class="table table-striped table_twitched">
           <thead>
             <tr>
               <th class="id"><?php echo TEXT_ID ?></th>
@@ -135,7 +135,7 @@ switch ($action) {
                     </td>
                     <td></td>
                     <td>
-                      <button type="submit" class="btn btn-primary"><?php echo IMAGE_UPDATE; ?></button> <a href="<?php echo zen_href_link(FILENAME_PROFILES) ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a>
+                      <button type="submit" class="btn btn-primary"><?php echo IMAGE_UPDATE; ?></button> <a href="<?php echo zen_href_link(FILENAME_PROFILES) ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a>
                       <?php echo '</form>'; ?>
                     </td>
                   <?php } else { ?>
@@ -152,8 +152,8 @@ switch ($action) {
                           if ($action == 'delete' && $profileDetails['name'] == zen_get_profile_name($profile)) {
                             echo TEXT_CONFIRM_DELETE;
                             ?>
-                            <a href="<?php echo zen_href_link(FILENAME_PROFILES, 'action=delete_confirm&profile=' . $profileDetails['id']) ?>" class="btn btn-danger" role="button"><?php echo IMAGE_DELETE; ?></a>
-                            <a href="<?php echo zen_href_link(FILENAME_PROFILES) ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a>
+                            <a href="<?php echo zen_href_link(FILENAME_PROFILES, 'action=delete_confirm&profile=' . $profileDetails['id']) ?>" class="btn btn-danger" role="button"><i class="fa-solid fa-trash"></i>&nbsp;<?php echo IMAGE_DELETE; ?></a>
+                            <a href="<?php echo zen_href_link(FILENAME_PROFILES) ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a>
                             <?php
                           } else if ($action != 'delete') {
                             ?>
@@ -184,19 +184,19 @@ switch ($action) {
 
       <?php } elseif ($action == 'edit') { ?>
 
-        <h1><?php echo sprintf(HEADING_TITLE_INDIVIDUAL_PROFILE, $profileName) ?></h1>
+        <h1 class="BlackRaven"><?php echo sprintf(HEADING_TITLE_INDIVIDUAL_PROFILE, $profileName) ?></h1>
 
-        <?php echo zen_draw_form('profilesBoxes', FILENAME_PROFILES, '', 'post', 'class="form-horizontal"') ?>
+        <?php echo zen_draw_form('profilesBoxes', FILENAME_PROFILES, '', 'post', 'class="form-horizontal BlackRaven"') ?>
         <?php echo zen_draw_hidden_field('action', 'update'); ?>
         <?php echo zen_draw_hidden_field('profile', $profile); ?>
         <div class="row formButtons">
           <button type="submit" class="btn btn-primary"><?php echo IMAGE_UPDATE; ?></button>
-          <a href="<?php echo zen_href_link(FILENAME_PROFILES) ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a>
+          <a href="<?php echo zen_href_link(FILENAME_PROFILES) ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a>
         </div>
         <?php foreach ($pagesByMenu as $menuKey => $pageList) { ?>
           <dl>
             <dt>
-              <strong class="checkLabel"><?php echo $menuTitles[$menuKey] ?></strong>
+              <strong class="checkLabel WhiteRaven"><?php echo $menuTitles[$menuKey] ?></strong>
               <input class="btn btn-info checkButton" type="button" value="<?php echo TEXT_CHECK_ALL; ?>" onclick="checkAll(this.form, '<?php echo $menuKey ?>', true);">
 &nbsp;&nbsp;
               <input class="btn btn-info checkButton" type="button" value="<?php echo TEXT_UNCHECK_ALL; ?>" onclick="checkAll(this.form, '<?php echo $menuKey ?>', false);">
@@ -208,14 +208,14 @@ switch ($action) {
         <?php } ?>
         <div class="row formButtons">
           <button type="submit" class="btn btn-primary"><?php echo IMAGE_UPDATE; ?></button>
-          <a href="<?php echo zen_href_link(FILENAME_PROFILES) ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a>
+          <a href="<?php echo zen_href_link(FILENAME_PROFILES) ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a>
         </div>
         <?php echo '</form>'; ?>
 
       <?php } elseif ($action == 'add') { ?>
 
-        <h1><?php echo HEADING_TITLE_NEW_PROFILE ?></h1>
-        <?php echo zen_draw_form('profiles', FILENAME_PROFILES, 'action=insert', 'post', 'class="form-horizontal"') ?>
+        <h1 class="BlackRaven"><?php echo HEADING_TITLE_NEW_PROFILE ?></h1>
+        <?php echo zen_draw_form('profiles', FILENAME_PROFILES, 'action=insert', 'post', 'class="form-horizontal BlackRaven"') ?>
         <div class="row">
           <div class="col-sm-6 col-md-4">
               <?php echo zen_draw_input_field('name', isset($_POST['name']) ? $_POST['name'] : '', 'class="form-control field"', false, 'text', true) ?>
@@ -224,7 +224,7 @@ switch ($action) {
         <?php echo zen_draw_hidden_field('action', 'insert'); ?>
         <div class="row formButtons">
           <button type="submit" class="btn btn-primary"><?php echo IMAGE_SAVE; ?></button>
-          <a href="<?php echo zen_href_link(FILENAME_PROFILES) ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a>
+          <a href="<?php echo zen_href_link(FILENAME_PROFILES) ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a>
         </div>
         <?php foreach ($pagesByMenu as $menuKey => $pageList) { ?>
           <dl>
@@ -240,7 +240,7 @@ switch ($action) {
         <?php } ?>
         <div class="row formButtons">
           <button type="submit" class="btn btn-primary"><?php echo IMAGE_SAVE; ?></button>
-          <a href="<?php echo zen_href_link(FILENAME_PROFILES) ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a>
+          <a href="<?php echo zen_href_link(FILENAME_PROFILES) ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a>
         </div>
         <?php echo '</form>'; ?>
       <?php } ?>

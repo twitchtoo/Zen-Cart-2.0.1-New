@@ -6,6 +6,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: Scott C Wilson 2024 Apr 16 Modified in v2.0.1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 
 if (!defined('IS_ADMIN_FLAG')) {
@@ -675,6 +676,15 @@ class shoppingCart extends base
             $totalOnetimeChargeNoDiscount = 0;
             $free_shipping_applied = false;
             $qty = $data['qty'];
+            
+// Base8_wsPRO for ZC-2.0.1 - Raven Base7 code here to add pro switch to the filter security (left out)
+// Base8_wsPRO for ZC-2.0.1 - Raven Base7 complete filter code was left behind, it may be needed for tier pricing to be passed correctly
+if (WS_PRO_MASTER_SWI == 'ON') {
+if (IS_ADMIN_FLAG === true) { $tnt_tier_price = 'p.products_price'; } // Twitch whos online fix
+ else { 
+ $prid = zen_get_prid($uprid);  // we must find the id
+ $tnt_tier_price = (WS_PRO_MASTER_SWI == 'ON') && ($_SESSION['tnt_ws']) ? get_tnt_tier_price($prid) : 'p.products_price'; }
+}
             $prid = zen_get_prid($uprid);
 
             $product = zen_get_product_details($prid);
@@ -688,10 +698,12 @@ class shoppingCart extends base
             $prid = zen_get_prid($product['products_id']);
 
             $products_tax = zen_get_tax_rate($product['products_tax_class_id']);
-
+            
+// Base8_wsPRO for ZC-2.0.1
+              $product_base_cost = $product['product_base_cost'];
             $products_raw_price = zen_get_retail_or_wholesale_price($product['products_price'], $product['products_price_w']);
             $products_price = $products_raw_price;
-
+        	  $product_mlist = $product['product_mlist'];
             $is_free_shipping = $product['product_is_always_free_shipping'] === '1' || $product['products_virtual'] === '1' || str_starts_with($product['products_model'], 'GIFT');
 
             // adjusted count for free shipping
@@ -743,7 +755,13 @@ class shoppingCart extends base
                 foreach ($this->contents[$uprid]['attributes'] as $option => $value) {
                     $productTotal = 0;
                     $adjust_downloads++;
-
+// Base8_wsPRO for ZC-2.0.1 - Raven Base7 code here to add pro switch to the filter security (left out)
+// Base8_wsPRO for ZC-2.0.1 - Raven Base7 complete filter code was left behind, it may be needed for tier pricing to be passed correctly
+// Base8_wsPRO for ZC-2.0.1 - lookup att details
+if (WS_PRO_MASTER_SWI == 'ON') {
+if (IS_ADMIN_FLAG === true) { $tnt_tier_price_att = 'pa.options_values_price'; } // Twitch whos online fix
+ else { $tnt_tier_price_att = (WS_PRO_MASTER_SWI == 'ON') && ($_SESSION['tnt_ws']) ? get_tnt_tier_price_att($prid) : 'pa.options_values_price'; }
+}
                     $attribute_price = zen_get_attribute_details($prid, (int)$option, (int)$value);
                     if ($attribute_price->EOF) {
                         continue;
@@ -794,8 +812,25 @@ class shoppingCart extends base
                         if ($attribute_price->fields['attributes_discounted'] === '1') {
                             // calculate proper discount for attributes
                             $products_base_price = zen_get_products_price_is_priced_by_attributes($prid) ? $products_raw_price : 0;
+// Base8_wsPRO for ZC-2.0.1
+if (WS_PRO_MASTER_SWI == 'ON') {
+if (IS_ADMIN_FLAG === true) { $tnt_tier_price = 'p.products_price'; } // Twitch whos online fix
+else { $tnt_tier_price = (WS_PRO_MASTER_SWI == 'ON') && ($_SESSION['tnt_ws']) ? get_tnt_tier_price($prid) : 'p.products_price'; }
+
+                // $new_attributes_price = zen_get_discount_calc($product['products_id'], $attribute_price->fields['products_attributes_id'], $attribute_price->fields['options_values_price'] + (zen_get_products_price_is_priced_by_attributes($attribute_price->fields['products_id']) ? zen_products_lookup($attribute_price->fields['products_id'], $tnt_tier_price) : 0), $qty);
+                $new_attributes_price = zen_get_discount_calc($product['products_id'], $attribute_price->fields['products_attributes_id'], (float)$attribute_price->fields['options_values_price'] + (zen_get_products_price_is_priced_by_attributes($attribute_price->fields['products_id']) ? (float)zen_products_lookup($attribute_price->fields['products_id'], $tnt_tier_price) : 0), $qty);
+
+                // $new_attributes_price = $new_attributes_price - (zen_get_products_price_is_priced_by_attributes($attribute_price->fields['products_id']) ? zen_products_lookup($attribute_price['products_id'], $tnt_tier_price) : 0);
+                $new_attributes_price = $new_attributes_price - (zen_get_products_price_is_priced_by_attributes($attribute_price->fields['products_id']) ? (float)zen_products_lookup($attribute_price->fields['products_id'], $tnt_tier_price) : 0);
+
+
+                
+} else { // stock
+
                             $new_attributes_price = zen_get_discount_calc($prid, $attributes_id, zen_str_to_numeric($options_values_price) + $products_base_price, $qty);
                             $new_attributes_price -= $products_base_price;
+}
+
                             $productTotal += $new_attributes_price;
                         } else {
                             $productTotal += zen_str_to_numeric($options_values_price);
@@ -1005,6 +1040,14 @@ class shoppingCart extends base
 
         if (!isset($this->contents[$uprid]['attributes'])) {
             return 0;
+// Base8_wsPRO for ZC-2.0.1 - Raven Base7 code here to add pro switch to the filter security (left out)
+// Base8_wsPRO for ZC-2.0.1 - Raven left out Base7 code for attributes
+if (WS_PRO_MASTER_SWI == 'ON') {
+if (IS_ADMIN_FLAG === true) { $tnt_tier_price_att = 'pa.options_values_price'; } // Twitch whos online fix
+ else { 
+ $prid = (int)$uprid;
+ $tnt_tier_price_att = (WS_PRO_MASTER_SWI == 'ON') && ($_SESSION['tnt_ws']) ? get_tnt_tier_price_att($prid) : 'pa.options_values_price'; }
+}
         }
 
         zen_define_default('ATTRIBUTES_PRICE_FACTOR_FROM_SPECIAL', 1);
@@ -1051,8 +1094,22 @@ class shoppingCart extends base
                     $sale_maker_discount = '';
                     $products_raw_price = zen_get_product_retail_or_wholesale_price($prid);
                     $products_raw_attribute_base_price = (zen_get_products_price_is_priced_by_attributes($prid)) ? $products_raw_price : 0.0;
+// Base8_wsPRO for ZC-2.0.1
+if (WS_PRO_MASTER_SWI == 'ON') {
+if (IS_ADMIN_FLAG === true) { $tnt_tier_price = 'p.products_price'; } // Twitch whos online fix
+else { $tnt_tier_price = (WS_PRO_MASTER_SWI == 'ON') && ($_SESSION['tnt_ws']) ? get_tnt_tier_price($prid) : 'p.products_price'; }
+
+              // $new_attributes_price = zen_get_discount_calc($prid, $attribute_price['products_attributes_id'], $attribute_price['options_values_price'] + (zen_get_products_price_is_priced_by_attributes($attribute_price['products_id']) ? zen_products_lookup($attribute_price['products_id'], $tnt_tier_price) : 0.0), $qty);
+              $new_attributes_price = zen_get_discount_calc($prid, $attribute_price['products_attributes_id'], (float)$attribute_price['options_values_price'] + (zen_get_products_price_is_priced_by_attributes($attribute_price['products_id']) ? (float)zen_products_lookup($attribute_price['products_id'], $tnt_tier_price) : 0.0), $qty);
+
+
+              // $new_attributes_price = $new_attributes_price - (zen_get_products_price_is_priced_by_attributes($attribute_price['products_id']) ? zen_products_lookup($attribute_price['products_id'], $tnt_tier_price) : 0);
+              $new_attributes_price = $new_attributes_price - (zen_get_products_price_is_priced_by_attributes($attribute_price['products_id']) ? (float)zen_products_lookup($attribute_price['products_id'], $tnt_tier_price) : 0);
+
+} else { // stock
                     $new_attributes_price = zen_get_discount_calc($prid, $attribute_price['products_attributes_id'], zen_str_to_numeric($options_values_price) + $products_raw_attribute_base_price, $qty);
                     $new_attributes_price -= $products_raw_attribute_base_price;
+}
                     $attributes_price += $new_attributes_price;
                 } else {
                     $attributes_price += zen_str_to_numeric($options_values_price);
@@ -1125,6 +1182,15 @@ class shoppingCart extends base
 
         if (!isset($this->contents[$uprid]['attributes'])) {
             return 0;
+// Base8_wsPRO for ZC-2.0.1 - Raven Base7 code here to add pro switch to the filter security (left out)
+// Base8_wsPRO for ZC-2.0.1 - Raven Base7 code left behind
+// Base8_wsPRO for ZC-2.0.1 - lookup att details
+if (WS_PRO_MASTER_SWI == 'ON') { 
+if (IS_ADMIN_FLAG === true) { $tnt_tier_price_att = 'pa.options_values_price'; } // Twitch whos online fix
+ else { 
+ $prid = (int)$uprid;
+ $tnt_tier_price_att = (WS_PRO_MASTER_SWI == 'ON') && ($_SESSION['tnt_ws']) ? get_tnt_tier_price_att($prid) : 'pa.options_values_price'; }
+}
         }
 
         $attributes_price_onetime = 0;
@@ -1380,8 +1446,11 @@ class shoppingCart extends base
                 'category' => $product['master_categories_id'],
                 'name' => $product['products_name'],
                 'model' => $product['products_model'],
+									'model_spoon' => $products->fields['products_model_spoon'],
                 'image' => $product['products_image'],
+									'base_cost' => $products->fields['product_base_cost'],
                 'price' => ($product['product_is_free'] === '1') ? 0 : $products_price,
+									'product_mlist' => $products->fields['product_mlist'],
                 'quantity' => $new_qty,
                 'weight' => $product['products_weight'] + $this->attributes_weight($uprid),
 
@@ -1484,6 +1553,13 @@ class shoppingCart extends base
         $this->content_type = false;
         $gift_voucher = 0;
 
+// Base8_wsPRO for ZC-2.0.1
+if (IS_ADMIN_FLAG === true) { $tnt_tier_price = 'p.products_price'; } // Twitch whos online fix
+ else { 
+ foreach ($this->contents as $uprid => $data) {
+ $prid = (int)$uprid; }
+ $tnt_tier_price = (WS_PRO_MASTER_SWI == 'ON') && ($_SESSION['tnt_ws']) ? get_tnt_tier_price($prid) : 'p.products_price'; }
+ 
         if ($this->count_contents() === 0) {
             $this->content_type = 'physical';
         } else {
@@ -1594,6 +1670,8 @@ class shoppingCart extends base
         }
 
         // check if mixed is on
+// Base8_wsPRO for ZC-2.0.1 - Raven Base7 code here to add pro switch to the filter security (left out)
+// Base8_wsPRO for ZC-2.0.1 - Raven Base7 code here to add pro switch to the filter security (left out)
         $product = zen_get_product_details((int)$uprid_to_check);
 
         // if mixed attributes is off return qty for current attribute selection
@@ -1671,6 +1749,8 @@ class shoppingCart extends base
         $in_cart_check_qty = 0;
         foreach ($this->contents as $uprid => $data) {
             // check if field it true
+// Base8_wsPRO for ZC-2.0.1 - Raven Base7 code here to add pro switch to the filter security (left out)
+// Base8_wsPRO for ZC-2.0.1 - Raven Base7 code here to add pro switch to the filter security (left out)
             $product_check = zen_get_product_details(zen_get_prid($uprid));
             if (array_key_exists($check_what, $product_check->fields) && (string)$product_check->fields[$check_what] === (string)$check_value) {
                 $in_cart_check_qty += $data['qty'];

@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: Steve 2023 Jun 30 Modified in v2.0.0-alpha1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 require('includes/application_top.php');
 
@@ -65,8 +66,8 @@ if ($_GET['action'] == "update_sort_order") {
     <!-- header_eof //-->
 
     <!-- body //-->
-    <div class="container-fluid">
-      <h1><?php echo HEADING_TITLE; ?></h1>
+    <div class="container-fluid BlackRaven">
+      <h1 class="BlackRaven"><?php echo HEADING_TITLE; ?></h1>
       <div class="table-responsive">
         <!-- body_text //-->
         <table class="table table-condensed table-striped">

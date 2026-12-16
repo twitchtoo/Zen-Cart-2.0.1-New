@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: lat9 2024 Feb 14 Modified in v2.0.0-beta1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 require('includes/application_top.php');
 
@@ -96,8 +97,8 @@ if ($gID == 7) {
     <!-- header_eof //-->
 
     <!-- body //-->
-    <div class="container-fluid">
-          <h1><?php echo $cfg_group->fields['configuration_group_title']; ?></h1>
+    <div class="container-fluid BlackRaven">
+          <h1 class="BlackRaven"><?php echo $cfg_group->fields['configuration_group_title']; ?></h1>
       <div class="row">
         <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9 configurationColumnLeft">
 
@@ -223,9 +224,13 @@ if ($gID == 7) {
               if (ADMIN_CONFIGURATION_KEY_ON == 1) {
                 $contents[] = array('text' => '<strong>Key: ' . $cInfo->configuration_key . '</strong><br>');
               }
+            if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') { // Base8_wsPRO for ZC-2.0.1
+            // Twitch Admin - show current setting value in split view (right sidebox) 
+            $contents[] = array('text' => '<strong>Current Value: ' . $cInfo->configuration_value . '</strong><br>');
+            }
               $contents[] = array('text' => TEXT_INFO_EDIT_INTRO);
               $contents[] = array('text' => '<br><strong>' . $cInfo->configuration_title . '</strong><br>' . $cInfo->configuration_description . '<br>' . $value_field);
-              $contents[] = array('align' => 'text-center', 'text' => '<br>' . '<button type="submit" name="submit' . $cInfo->configuration_key . '" class="btn btn-primary"><i class="fa-solid fa-check"></i> ' . IMAGE_UPDATE . '</button>' . '&nbsp;<a href="' . zen_href_link(FILENAME_CONFIGURATION, 'gID=' . $_GET['gID'] . '&cID=' . $cInfo->configuration_id) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i> ' . IMAGE_CANCEL . '</a>');
+              $contents[] = array('align' => 'text-center', 'text' => '<br>' . '<button type="submit" name="submit' . $cInfo->configuration_key . '" class="btn btn-primary"><i class="fa-solid fa-check"></i>&nbsp;' . IMAGE_UPDATE . '</button>' . '&nbsp;<a href="' . zen_href_link(FILENAME_CONFIGURATION, 'gID=' . $_GET['gID'] . '&cID=' . $cInfo->configuration_id) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>');
               break;
             default:
               if (isset($cInfo) && is_object($cInfo)) {
@@ -233,7 +238,10 @@ if ($gID == 7) {
                 if (ADMIN_CONFIGURATION_KEY_ON == 1) {
                   $contents[] = array('text' => '<strong>Key: ' . $cInfo->configuration_key . '</strong><br>');
                 }
-
+            if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') {
+            // Twitch Admin - show current setting value in split view (right sidebox) 
+            $contents[] = array('text' => '<strong>Current Value: ' . $cInfo->configuration_value . '</strong><br>');
+            }
                 $contents[] = array('align' => 'text-center', 'text' => '<a href="' . zen_href_link(FILENAME_CONFIGURATION, 'gID=' . $_GET['gID'] . '&cID=' . $cInfo->configuration_id . '&action=edit') . '" class="btn btn-primary" role="button"> ' . IMAGE_EDIT . '</a>');
                 $contents[] = array('text' => '<br>' . $cInfo->configuration_description);
                 $contents[] = array('text' => '<br>' . TEXT_INFO_DATE_ADDED . ' ' . zen_date_short($cInfo->date_added));

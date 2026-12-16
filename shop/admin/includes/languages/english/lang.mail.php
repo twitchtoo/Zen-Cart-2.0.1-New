@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: DrByte 2020 Dec 25 New in v1.5.8-alpha $
+ * Base8_Obsidian for ZC-2.0.1
 */
 
 $define = [
@@ -22,6 +23,7 @@ $define = [
     'ERROR_NO_CUSTOMER_SELECTED' => 'Error: No customer has been selected.',
     'ERROR_NO_SUBJECT' => 'Error: No subject has been entered.',
     'ERROR_ATTACHMENTS' => 'Error: You cannot select to both UPLOAD and ADD separate attachments. Please choose one only.',
+    'TWI_TEXT_EMAIL_LOGO' => 'Email Logo:',
 ];
 
 return $define;

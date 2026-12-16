@@ -5,6 +5,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: neekfenwick 2023 Dec 09 Modified in v2.0.0-alpha1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 
 require('includes/application_top.php');
@@ -439,14 +440,14 @@ if ($target_subcategory_count > $max_input_vars) { //warning when in excess of P
 <!-- body //-->
 <div class="container-fluid">
     <!-- body_text //-->
-    <h1><?php echo HEADING_TITLE; ?></h1>
+    <h1 class="BlackRaven"><?php echo HEADING_TITLE; ?></h1>
     <?php echo zen_draw_separator('pixel_black.gif', '100%', '2'); ?>
     <!-- Product-category links block -->
     <!-- Product selection-infoBox block -->
-    <div class="row">
+    <div class="row BlackRaven">
         <!-- LEFT column block (prev/next, product select, master category) -->
         <div class="col-sm-9 col-md-9 col-lg-9">
-            <h2><?php echo TEXT_HEADING_PRODUCT_SELECT; ?></h2>
+            <h2 class="BlackRaven"><?php echo TEXT_HEADING_PRODUCT_SELECT; ?></h2>
 
             <!-- prev-cat-next navigation -->
             <div>
@@ -481,8 +482,8 @@ if ($target_subcategory_count > $max_input_vars) { //warning when in excess of P
             <?php if ($products_filter > 0) {//a product is selected ?>
                 <div class="row">
                     <hr>
-                    <h3><?php echo TEXT_MASTER_CATEGORIES_ID; ?></h3>
-                    <div class="col-lg-6"><?php echo TEXT_INFO_MASTER_CATEGORY_CHANGE; ?></div>
+                    <h3 class="BlackRaven"><?php echo TEXT_MASTER_CATEGORIES_ID; ?></h3>
+                    <div class="col-lg-6 BlackRaven"><?php echo TEXT_INFO_MASTER_CATEGORY_CHANGE; ?></div>
 
                     <div class="col-lg-6">
                         <?php if ($product_to_copy->EOF) { //product not linked to ANY category: missing a master category ID/ID invalid ?>
@@ -539,7 +540,7 @@ if ($target_subcategory_count > $max_input_vars) { //warning when in excess of P
                             $contents[] = [
                                 'align' => 'center',
                                 'text' => '<button type="submit" class="btn btn-primary">' . IMAGE_SELECT . '</button> <a href="' . zen_href_link(FILENAME_PRODUCTS_TO_CATEGORIES,
-                                        'products_filter=' . $products_filter . '&current_category_id=' . $current_category_id) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>'
+                                        'products_filter=' . $products_filter . '&current_category_id=' . $current_category_id) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'
                             ];
                             break;
                         default:
@@ -604,8 +605,8 @@ if ($target_subcategory_count > $max_input_vars) { //warning when in excess of P
     <!-- Category Links -->
     <?php if ($products_filter > 0 && $product_to_copy->fields['master_categories_id'] > 0) { //a product is selected AND it has a master category ?>
         <div class="row">
-            <div class="col-lg-12">
-                <h3><?php echo TEXT_HEADING_LINKED_CATEGORIES; ?></h3>
+            <div class="col-lg-12 BlackRaven">
+                <h3 class="BlackRaven"><?php echo TEXT_HEADING_LINKED_CATEGORIES; ?></h3>
                 <?php echo TEXT_INFO_PRODUCTS_TO_CATEGORIES_LINKER_INTRO; ?>
                 <div class="form-group text-center">
                     <?php if ($product_to_copy->fields['master_categories_id'] < 1) { ?>
@@ -740,7 +741,7 @@ if ($target_subcategory_count > $max_input_vars) { //warning when in excess of P
 
     <!-- Global Tools -->
     <div class="col-lg-12">
-        <h2><?php echo HEADER_CATEGORIES_GLOBAL_TOOLS; ?></h2>
+        <h2 class="BlackRaven"><?php echo HEADER_CATEGORIES_GLOBAL_TOOLS; ?></h2>
         <!-- Copy linked categories from one product to another -->
         <div class="row dataTableHeadingRow">
             <h3><?php echo TEXT_HEADING_COPY_LINKED_CATEGORIES; ?></h3>
@@ -783,7 +784,7 @@ if ($target_subcategory_count > $max_input_vars) { //warning when in excess of P
         </div>
         <!-- Copy linked categories from one product to another eof -->
         <hr>
-        <div><?php echo TEXT_PRODUCTS_ID_NOT_REQUIRED; ?></div>
+        <div class="BlackRaven"><?php echo TEXT_PRODUCTS_ID_NOT_REQUIRED; ?></div>
         <!-- Copy all products from one category to another as linked products -->
         <div class="row dataTableHeadingRow">
             <?php echo zen_draw_form('linked_copy', FILENAME_PRODUCTS_TO_CATEGORIES,
@@ -856,7 +857,7 @@ if ($target_subcategory_count > $max_input_vars) { //warning when in excess of P
                             'number'); ?>
                 </div>
                 <div class="col-lg-4">
-                    <button type="submit" class="btn btn-danger"><?php echo BUTTON_RESET_CATEGORY_MASTER; ?></button>
+                    <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i>&nbsp;<?php echo BUTTON_RESET_CATEGORY_MASTER; ?></button>
                 </div>
             </div>
             <?php echo '</form>'; ?>

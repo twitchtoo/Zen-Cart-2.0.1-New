@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: DrByte 2024 May 15 Modified in v2.0.1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 require('includes/application_top.php');
 
@@ -225,6 +226,17 @@ if (!empty($action) && $order_exists === true) {
       break;
     case 'update_order':
       $comments = !empty($_POST['comments']) ? zen_db_prepare_input($_POST['comments']) : '';
+
+// Base8_Obsidian for ZC-2.0.1 - show the customer data
+if (BASE8_MASTER_SWI == 'ON' && TWI_SHOW_EXTRA_DELIVERY_INFO == 'Show') {
+// bof Twitch Delivery Information Additional Input Fields
+      $twi_delivery_res_com = !empty($_POST['twi_delivery_res_com']) ? zen_db_prepare_input($_POST['twi_delivery_res_com']) : '';
+      $twi_delivery_date = !empty($_POST['twi_delivery_date']) ? zen_db_prepare_input($_POST['twi_delivery_date']) : '';
+      $twi_delivery_time = !empty($_POST['twi_delivery_time']) ? zen_db_prepare_input($_POST['twi_delivery_time']) : '';
+      $twi_delivery_phone = !empty($_POST['twi_delivery_phone']) ? zen_db_prepare_input($_POST['twi_delivery_phone']) : '';
+      $twi_delivery_card_message = !empty($_POST['twi_delivery_card_message']) ? zen_db_prepare_input($_POST['twi_delivery_card_message']) : '';
+} // eof Twitch Delivery Information Additional Input Fields
+
       $admin_language = zen_db_prepare_input($_POST['admin_language'] ?? $_SESSION['languages_code']);
       $status = (int)$_POST['statusUpdateSelect'];
       if ($status < 1) {
@@ -392,6 +404,15 @@ if (!empty($action) && $order_exists === true) {
   }
 }
 ?>
+<?php 
+// Base8_Obsidian for ZC-2.0.1 - show the customer data
+if (BASE8_MASTER_SWI == 'ON' && TWI_SHOW_EXTRA_DELIVERY_INFO == 'Show') {
+// bof Twitch Delivery Information Additional Input Fields       
+        $orders_history = $db->Execute("SELECT orders_status_id, date_added, twi_delivery_res_com, twi_delivery_date, twi_delivery_time, twi_delivery_phone, twi_delivery_card_message
+                               FROM " . TABLE_ORDERS_STATUS_HISTORY . "
+                               WHERE orders_id = '" . zen_db_input($oID) . "'
+                               ORDER BY date_added");
+} // eof Twitch Delivery Information - Residential Commercial Switch ?>
 <!doctype html>
 <html <?php echo HTML_PARAMS; ?>>
   <head>
@@ -429,7 +450,7 @@ if (!empty($action) && $order_exists === true) {
     $extra_top_content = '';
     $zco_notifier->notify('NOTIFY_ADMIN_ORDERS_HEADING_TITLE', ['action' => $action, 'order_exists' => $order_exists, 'oID' => $oID], $heading_title, $extra_top_content);
 ?>
-      <h1><?php echo $heading_title; ?></h1>
+      <h1 class="BlackRaven"><?php echo $heading_title; ?></h1>
 <?php
     echo $extra_top_content;
 ?>
@@ -461,7 +482,12 @@ if (!empty($action) && $order_exists === true) {
             <div class="form-group col-xs-6 col-sm-3 col-md-3 col-lg-3">
                 <?php
                 echo zen_draw_form('search_orders_products', FILENAME_ORDERS, '', 'get', '', true);
+// Base8_wsPRO for ZC-2.0.1
+if (WS_PRO_MASTER_SWI == 'ON') {
+                echo zen_draw_label((WS_PRO_USE_MODEL_SPOON != 'Hide' ? HEADING_TITLE_SEARCH_DETAIL_ORDERS_PRODUCTS_SPOON : HEADING_TITLE_SEARCH_DETAIL_ORDERS_PRODUCTS), 'searchProduct', 'class="sr-only"');
+} else { // stock
                 echo zen_draw_label(HEADING_TITLE_SEARCH_DETAIL_ORDERS_PRODUCTS, 'searchProduct', 'class="sr-only"');
+}
                 $placeholder = zen_output_string_protected(isset($_GET['search_orders_products']) && !empty($_GET['search_orders_products']) ? $_GET['search_orders_products'] : HEADING_TITLE_SEARCH_PRODUCTS);
                 ?>
               <div class="input-group">
@@ -474,7 +500,11 @@ if (!empty($action) && $order_exists === true) {
                   </a>
                 <?php } ?>
               </div>
+<?php if (WS_PRO_MASTER_SWI == 'ON') { ?>
+              <span id="helpBlock3" class="help-block BlackRaven"><?php echo (WS_PRO_USE_MODEL_SPOON != 'Hide' ? HEADING_TITLE_SEARCH_DETAIL_ORDERS_PRODUCTS_SPOON : HEADING_TITLE_SEARCH_DETAIL_ORDERS_PRODUCTS); ?></span>
+<?php } else { // stock ?>
               <span id="helpBlock3" class="help-block"><?php echo HEADING_TITLE_SEARCH_DETAIL_ORDERS_PRODUCTS; ?></span>
+<?php } ?>
               <?php echo '</form>'; ?>
             </div>
             <div class="form-group col-xs-6 col-sm-3 col-md-3 col-lg-3">
@@ -579,7 +609,7 @@ if (!empty($action) && $order_exists === true) {
           </div>
         </div>
         <div class="row noprint"><?php echo zen_draw_separator(); ?></div>
-        <div class="row">
+        <div class="row table_twitched">
           <div class="col-sm-4">
             <table class="table" id="addressCustomer">
               <tr>
@@ -617,7 +647,7 @@ if (!empty($action) && $order_exists === true) {
               </tr>
               <tr>
                 <td><strong><?php echo ENTRY_EMAIL_ADDRESS; ?></strong></td>
-                <td><?php echo '<a href="mailto:' . $order->customer['email_address'] . '">' . $order->customer['email_address'] . '</a>'; ?></td>
+                <td><?php echo '<a href="mailto:' . $order->customer['email_address'] . '"><b>' . $order->customer['email_address'] . '</b></a>'; ?></td>
               </tr>
               <tr>
                 <td><strong><?php echo TEXT_INFO_IP_ADDRESS; ?></strong></td>
@@ -669,6 +699,33 @@ if (!empty($action) && $order_exists === true) {
                 <td>&nbsp;</td>
                 <td class="noprint"><a href="https://maps.google.com/maps/search/?api=1&amp;query=<?php echo urlencode($order->delivery['street_address'] . ',' . $order->delivery['city'] . ',' . $order->delivery['state'] . ',' . $order->delivery['postcode']); ?>" rel="noreferrer" target="map"><i class="fa-regular fa-map">&nbsp;</i> <u><?php echo TEXT_MAP_SHIPPING_ADDRESS; ?></u></a></td>
               </tr>
+
+<?php // Base8_Obsidian for ZC-2.0.1 - show the customer data
+if (BASE8_MASTER_SWI == 'ON' && TWI_SHOW_EXTRA_DELIVERY_INFO == 'Show') {
+// bof Twitch Delivery Information Additional Input Fields ?>
+              
+    <?php if (SHOW_DELIVERY_INFO_RES_COM == 'Show') { ?> <tr>
+           <td class="main"><?php echo RES_COM_TEXT_LABEL; ?></td>
+           <td class="deliveryText"><?php echo '<b>' . (empty($orders_history->fields['twi_delivery_res_com']) ? TEXT_NOT_SELECTED : nl2br('<b>' . zen_output_string_protected($orders_history->fields['twi_delivery_res_com']) . '</b>') . zen_draw_hidden_field('twi_delivery_res_com', $orders_history->fields['twi_delivery_res_com'])) . '</b>'; ?></td>
+           </tr> <?php } ?>
+    <?php if (SHOW_DELIVERY_INFO_DATE == 'Show') { ?> <tr>
+           <td class="main"><?php echo DELIVERY_INFO_DATE_TEXT_LABEL; ?></td>
+           <td class="deliveryText"><?php echo '<b>' . (empty($orders_history->fields['twi_delivery_date']) ? TEXT_NOT_SELECTED : nl2br('<b>' . zen_output_string_protected($orders_history->fields['twi_delivery_date']) . '</b>') . zen_draw_hidden_field('twi_delivery_date', $orders_history->fields['twi_delivery_date'])) . '</b>'; ?></td>
+           </tr> <?php } ?>
+    <?php if (SHOW_DELIVERY_INFO_TIMEAMPM == 'Show') { ?> <tr>
+           <td class="main"><?php echo DELIVERY_INFO_TIMEAMPM_TEXT; ?></td>
+           <td class="deliveryText"><?php echo '<b>' . (empty($orders_history->fields['twi_delivery_time']) ? TEXT_NOT_SELECTED : nl2br('<b>' . zen_output_string_protected($orders_history->fields['twi_delivery_time']) . '</b>') . zen_draw_hidden_field('twi_delivery_time', $orders_history->fields['twi_delivery_time'])) . '</b>'; ?></td>
+           </tr> <?php } ?>
+    <?php if (SHOW_DELIVERY_INFO_RECIPIENT_PHONE == 'Show') { ?> <tr>
+           <td class="main"><?php echo RECIPIENT_PHONE_TEXT_LABEL; ?></td>
+           <td class="deliveryText"><?php echo '<b>' . (empty($orders_history->fields['twi_delivery_phone']) ? TEXT_NOT_SELECTED : nl2br('<b>' . zen_output_string_protected($orders_history->fields['twi_delivery_phone']) . '</b>') . zen_draw_hidden_field('twi_delivery_phone', $orders_history->fields['twi_delivery_phone'])) . '</b>'; ?></td>
+           </tr> <?php } ?>
+    <?php if (SHOW_DELIVERY_INFO_GIFT_MSG == 'Show') { ?> <tr>
+           <td class="main"><?php echo GIFT_MSG_TEXT_LABEL; ?></td>
+           <td class="deliveryText"><?php echo '<b>' . (empty($orders_history->fields['twi_delivery_card_message']) ? TEXT_NOT_SELECTED : nl2br('<b>' . zen_output_string_protected($orders_history->fields['twi_delivery_card_message']) . '</b>') . zen_draw_hidden_field('twi_delivery_card_message', $orders_history->fields['twi_delivery_card_message'])) . '</b>'; ?></td>
+           </tr> <?php } ?>
+<?php } // eof Twitch Delivery Information - Residential Commercial Switch ?>
+
 <?php
   }
   $address_footer_suffix = '';
@@ -736,8 +793,8 @@ if (is_array($address_footer_suffix)) {
           </div>
         </div>
         <div class="row noprint"><?php echo zen_draw_separator('pixel_trans.gif', '1', '10'); ?></div>
-        <div class="row"><strong><?php echo ENTRY_ORDER_ID . $oID; ?></strong></div>
-        <div class="row">
+        <div class="row BlackRaven"><strong><?php echo ENTRY_ORDER_ID . $oID; ?></strong></div>
+        <div class="row table_twitched">
           <table>
             <tr>
               <td class="main"><strong><?php echo ENTRY_DATE_PURCHASED; ?></strong></td>
@@ -824,6 +881,7 @@ if (is_array($address_footer_suffix)) {
           </table>
           <?php $zco_notifier->notify('NOTIFY_ADMIN_ORDERS_PAYMENTDATA_COLUMN2', $oID, $order); ?>
         </div>
+        <br>
         <?php
         if (isset($module) && (is_object($module) && method_exists($module, 'admin_notification')) && $module->enabled) {
           ?>
@@ -849,6 +907,10 @@ if (is_array($address_footer_suffix)) {
 <?php if ($show_including_tax)  { ?>
               <th class="dataTableHeadingContent text-right hidden-xs"><?php echo TABLE_HEADING_PRICE_INCLUDING_TAX; ?></th>
 <?php } ?>
+              <?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_MLIST_PRICE == 'Show' && SHOW_MLIST_PRICE_ADMIN_ORDERS == 'Show') { ?>
+              <th class="dataTableHeadingContent text-right"><?php echo TABLE_HEADING_PRODUCT_MLIST_PRICE; ?></th>
+              <?php } ?>
+
               <th class="dataTableHeadingContent text-right"><?php echo ($show_including_tax) ? TABLE_HEADING_TOTAL_EXCLUDING_TAX : TABLE_HEADING_TOTAL; ?></th>
 <?php if ($show_including_tax)  { ?>
               <th class="dataTableHeadingContent text-right hidden-xs"><?php echo TABLE_HEADING_TOTAL_INCLUDING_TAX; ?></th>
@@ -902,7 +964,11 @@ if (is_array($address_footer_suffix)) {
                 ?>
                 </td>
                 <td class="dataTableContent hidden-xs">
-                  <?php echo $order->products[$i]['model']; ?>
+                <?php if (WS_PRO_MASTER_SWI == 'ON') { // Twitch SPOON
+                  echo $order->products[$i]['model'] . ((WS_PRO_USE_MODEL_SPOON != 'Hide') ? ' [ '.($order->products[$i]['model_spoon'] ?? '').' ]' : ''); // Raven inline correction for null value passed
+                } else { // stock
+                  echo $order->products[$i]['model'];
+                } ?>
                 </td>
                 <?php
                     if ($show_orders_weights === true) {
@@ -940,6 +1006,9 @@ if (is_array($address_footer_suffix)) {
                   <strong><?php echo $currencies->format(zen_add_tax($order->products[$i]['final_price'], $order->products[$i]['tax']), true, $order->info['currency'], $order->info['currency_value']) . ($order->products[$i]['onetime_charges'] != 0 ? '<br>' . $currencies->format(zen_add_tax($order->products[$i]['onetime_charges'], $order->products[$i]['tax']), true, $order->info['currency'], $order->info['currency_value']) : ''); ?></strong>
                 </td>
 <?php } ?>
+                <?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_MLIST_PRICE == 'Show' && SHOW_MLIST_PRICE_ADMIN_ORDERS == 'Show') { ?>
+                <td class="dataTableContent text-right"><?php echo $currencies->format(($order->products[$i]['product_mlist'] ?? '')); ?></td>
+                <?php } ?>
                 <td class="dataTableContent text-right">
                   <strong><?php echo $currencies->format(zen_round($order->products[$i]['final_price'], $currencies->get_decimal_places($order->info['currency'])) * $order->products[$i]['qty'], true, $order->info['currency'], $order->info['currency_value']) . ($order->products[$i]['onetime_charges'] != 0 ? '<br>' . $currencies->format($order->products[$i]['onetime_charges'], true, $order->info['currency'], $order->info['currency_value']) : ''); ?></strong>
                 </td>
@@ -957,6 +1026,15 @@ if (is_array($address_footer_suffix)) {
               <?php
             }
             ?>
+<?php if (WS_PRO_MASTER_SWI == 'ON') { ?>
+            <tr class="row table_twitched">
+    <?php $fix_colspan = 6; ?>
+    <?php if ($show_including_tax || SHOW_MLIST_PRICE == 'Show' && SHOW_MLIST_PRICE_ADMIN_ORDERS == 'Show') { ?> 
+    <?php $fix_colspan = $fix_colspan + 2; ?>
+
+    <td colspan="<?php echo $fix_colspan; ?>">
+
+<?php } else { // stock ?>
             <tr>
 
 <?php
@@ -969,6 +1047,7 @@ if ($show_orders_weights === true) {
 }
 ?>
               <td colspan="<?php echo $base_orders_columns; ?>">
+<?php } } // maybe another ? Raven ?>
                 <table style="margin-right: 0; margin-left: auto;">
                     <?php
                     for ($i = 0, $n = count($order->totals); $i < $n; $i++) {
@@ -978,7 +1057,7 @@ if ($show_orders_weights === true) {
                           <?php echo $order->totals[$i]['title']; ?>
                       </td>
                       <td class="<?php echo str_replace('_', '-', $order->totals[$i]['class']); ?>-Amount text-right">
-                          <?php echo $currencies->format($order->totals[$i]['value'], true, $order->info['currency'], $order->info['currency_value']); ?>
+                          <?php echo $currencies->format($order->totals[$i]['value'], true, $order->info['currency'], $order->info['currency_value']); // subtotal ?>
                       </td>
                     </tr>
                     <?php
@@ -1005,7 +1084,7 @@ if ($show_orders_weights === true) {
         </div>
         <div class="row noprint"><?php echo zen_draw_separator('pixel_trans.gif', '1', '10'); ?></div>
         <div class="row">
-          <table class="table-condensed table-striped table-bordered">
+          <table class="table-condensed table-striped table-bordered table_twitched">
             <thead>
               <tr>
                 <th class="text-center"><?php echo TABLE_HEADING_DATE_ADDED; ?></th>
@@ -1243,7 +1322,7 @@ if ($show_orders_weights === true) {
         $extra_legends = '';
         $zco_notifier->notify('NOTIFY_ADMIN_ORDERS_MENU_LEGEND', [], $extra_legends);
 ?>
-        <div class="row"><?php echo TEXT_LEGEND . ' ' . zen_icon('status-red', TEXT_BILLING_SHIPPING_MISMATCH) . ' ' . TEXT_BILLING_SHIPPING_MISMATCH . $extra_legends; ?></div>
+        <div class="row BlackRaven"><?php echo TEXT_LEGEND . ' ' . zen_icon('status-red', TEXT_BILLING_SHIPPING_MISMATCH) . ' ' . TEXT_BILLING_SHIPPING_MISMATCH . $extra_legends; ?></div>
         <div class="row">
           <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9 configurationColumnLeft">
             <table id="orders-table" class="table table-hover">
@@ -1283,6 +1362,10 @@ if ($show_orders_weights === true) {
 <?php if ($show_zone_info) { ?>
                   <th class="dataTableHeadingContent"><?php echo TABLE_HEADING_ZONE_INFO; ?></th>
 <?php } ?>
+                <?php // Twitch add subtotal column 
+                    if (BASE8_MASTER_SWI == 'ON' && TWI_SHOW_ORDERS_SUBTOTAL == 'Show') { ?>
+                      <th class="dataTableHeadingContent text-right"><?php echo 'SubTotal'; ?></th>
+                <?php } ?>
                   <th class="dataTableHeadingContent text-right"><?php echo TABLE_HEADING_ORDER_TOTAL; ?></th>
 <?php if ($quick_view_popover_enabled) { ?>
                   <th></th>
@@ -1331,11 +1414,20 @@ if ($show_orders_weights === true) {
                     $search_distinct = ' DISTINCT ';
                     $new_table = " LEFT JOIN " . TABLE_ORDERS_PRODUCTS . " op ON (op.orders_id = o.orders_id) ";
                     $keywords = zen_db_input(zen_db_prepare_input($_GET['search_orders_products']));
+                    if (WS_PRO_USE_MODEL_SPOON != 'Hide') {
+                      $keyword_search_fields = [
+                          'op.products_name',
+                          'op.products_model',
+                          'op.products_model_spoon',
+                          'op.products_id',
+                      ];
+                    } else { // stock
                       $keyword_search_fields = [
                           'op.products_name',
                           'op.products_model',
                           'op.products_id',
                       ];
+                    }
                       $search = zen_build_keyword_where_clause($keyword_search_fields, trim($keywords), true);
                     if (substr(strtoupper($_GET['search_orders_products']), 0, 3) === 'ID:') {
                       $keywords = trim(substr($_GET['search_orders_products'], 3));
@@ -1477,9 +1569,22 @@ if ($show_orders_weights === true) {
 ?>
                 </td>
 <?php } ?>
-                <td class="dataTableContent text-right" title="<?php echo zen_output_string($product_details, ['"' => '&quot;', "'" => '&#39;', '<br>' => '', '<br />' => '', '<hr>' => "----\n"]); ?>">
-                  <?php echo strip_tags($currencies->format($orders->fields['order_total'], true, $orders->fields['currency'], $orders->fields['currency_value'])); ?>
+
+<?php // Twitch add subtotal column 
+if (BASE8_MASTER_SWI == 'ON' && TWI_SHOW_ORDERS_SUBTOTAL == 'Show') {
+?>
+                <td class="dataTableContent text-right">
+                <?php
+                    $order = new order($orders->fields['orders_id']);
+                    echo $currencies->format($order->totals['0']['value'], true, $order->info['currency'], $order->info['currency_value']); // subtotal data
+                ?>
                 </td>
+<?php } // Twitch add subtotal column ?>
+
+                <td class="dataTableContent text-right" title="<?php echo zen_output_string($product_details, ['"' => '&quot;', "'" => '&#39;', '<br>' => '', '<br />' => '', '<hr>' => "----\n"]); ?>">
+                  <?php echo strip_tags($currencies->format($orders->fields['order_total'], true, $orders->fields['currency'], $orders->fields['currency_value'])); // order total data ?>
+                </td>
+                
 <?php if ($quick_view_popover_enabled) { ?>
                 <td class="dataTableContent text-right dataTableButtonCell">
                     <a tabindex="0" class="btn btn-xs btn-link mt-3 orderProductsPopover" role="button" data-toggle="popover"
@@ -1552,7 +1657,7 @@ if ($show_orders_weights === true) {
               ?>
               </tbody>
             </table>
-            <table class="table">
+            <table class="table WhiteRaven">
               <tr>
                   <td><?php echo $orders_split->display_count($orders_query_numrows, MAX_DISPLAY_SEARCH_RESULTS_ORDERS, $_GET['page'], TEXT_DISPLAY_NUMBER_OF_ORDERS); ?></td>
                   <td class="text-right"><?php echo $orders_split->display_links($orders_query_numrows, MAX_DISPLAY_SEARCH_RESULTS_ORDERS, MAX_DISPLAY_PAGE_LINKS, $_GET['page'],
@@ -1590,7 +1695,7 @@ if ($show_orders_weights === true) {
 //      $contents[] = array('text' => TEXT_INFO_DELETE_INTRO . '<br><br><strong>' . $cInfo->customers_firstname . ' ' . $cInfo->customers_lastname . '</strong>');
                   $contents[] = ['text' => TEXT_INFO_DELETE_INTRO . '<br><br><strong>' . ENTRY_ORDER_ID . $oInfo->orders_id . '<br>' . $oInfo->order_total . '<br>' . $oInfo->customers_name . ($oInfo->customers_company !== '' ? '<br>' . zen_output_string_protected($oInfo->customers_company) : '') . '</strong>'];
                   $contents[] = ['text' => '<br><label>' . zen_draw_checkbox_field('restock', 'on') . ' ' . TEXT_INFO_RESTOCK_PRODUCT_QUANTITY . '</label>'];
-                  $contents[] = ['align' => 'text-center', 'text' => '<br><button type="submit" class="btn btn-danger">' . IMAGE_DELETE . '</button> <a href="' . zen_href_link(FILENAME_ORDERS, zen_get_all_get_params(['oID', 'action']) . 'oID=' . $oInfo->orders_id, 'NONSSL') . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>'];
+                  $contents[] = ['align' => 'text-center', 'text' => '<br><button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i>&nbsp;' . IMAGE_DELETE . '</button> <a href="' . zen_href_link(FILENAME_ORDERS, zen_get_all_get_params(['oID', 'action']) . 'oID=' . $oInfo->orders_id, 'NONSSL') . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'];
                   break;
                 default:
                   if (isset($oInfo) && is_object($oInfo)) {
@@ -1612,13 +1717,30 @@ if ($show_orders_weights === true) {
                         '</fieldset></form>' . "\n"];
 
                     $contents[] = ['text' => '<br>' . TEXT_DATE_ORDER_CREATED . ' ' . zen_date_short($oInfo->date_purchased)];
-                    $contents[] = ['text' => '<br>' . '<a href="' . zen_href_link(FILENAME_CUSTOMERS, 'cID=' . $oInfo->customers_id, 'NONSSL') . '">' . $oInfo->customers_email_address . '</a>' ];
+                    $contents[] = ['text' => '<br>' . '<a href="' . zen_href_link(FILENAME_CUSTOMERS, 'cID=' . $oInfo->customers_id, 'NONSSL') . '"><b>' . $oInfo->customers_email_address . '</b></a><br><br>' ];
                     $contents[] = ['text' => TEXT_INFO_IP_ADDRESS . ' ' . $oInfo->ip_address];
                     if (zen_not_null($oInfo->last_modified)) {
                       $contents[] = ['text' => TEXT_DATE_ORDER_LAST_MODIFIED . ' ' . zen_date_short($oInfo->last_modified)];
                     }
                     $contents[] = ['text' => '<br>' . TEXT_INFO_PAYMENT_METHOD . ' ' . $oInfo->payment_method];
                     $contents[] = ['text' => '<br>' . ENTRY_SHIPPING . ' ' . $oInfo->shipping_method];
+// Base8_Obsidian for ZC-2.0.1 - show the customer data right nav
+if (BASE8_MASTER_SWI == 'ON' && TWI_SHOW_EXTRA_DELIVERY_INFO == 'Show') {
+// bof Twitch Delivery Information Additional Input Fields
+    $orders_history_query = $db->Execute("SELECT orders_status_id, date_added, customer_notified, twi_delivery_res_com, twi_delivery_date, twi_delivery_time, twi_delivery_phone, twi_delivery_card_message FROM " . TABLE_ORDERS_STATUS_HISTORY . " WHERE orders_id = '" . $oInfo->orders_id . "'" );
+    if ($orders_history_query->RecordCount() > 0) {
+        if (SHOW_DELIVERY_INFO_RES_COM == 'Show') {
+        $contents[] = array('text' => '<br />' . RES_COM_TEXT_LABEL.(empty($orders_history_query->fields['twi_delivery_res_com']) ? TEXT_NOT_SELECTED : nl2br('<b>'.zen_output_string_protected($orders_history_query->fields['twi_delivery_res_com']) . '</b>') . zen_draw_hidden_field('twi_delivery_res_com', $orders_history_query->fields['twi_delivery_res_com']))); }
+        if (SHOW_DELIVERY_INFO_DATE == 'Show') {
+        $contents[] = array('text' => '<br />' . DELIVERY_INFO_DATE_TEXT_LABEL.(empty($orders_history_query->fields['twi_delivery_date']) ? TEXT_NOT_SELECTED : nl2br('<b>'.zen_output_string_protected($orders_history_query->fields['twi_delivery_date']) . '</b>') . zen_draw_hidden_field('twi_delivery_date', $orders_history_query->fields['twi_delivery_date']))); }
+        if (SHOW_DELIVERY_INFO_TIMEAMPM == 'Show') {
+        $contents[] = array('text' => '<br />' . DELIVERY_INFO_TIMEAMPM_TEXT.(empty($orders_history_query->fields['twi_delivery_time']) ? TEXT_NOT_SELECTED : nl2br('<b>'.zen_output_string_protected($orders_history_query->fields['twi_delivery_time']) . '</b>') . zen_draw_hidden_field('twi_delivery_time', $orders_history_query->fields['twi_delivery_time']))); }
+        if (SHOW_DELIVERY_INFO_RECIPIENT_PHONE == 'Show') {
+        $contents[] = array('text' => '<br />' . RECIPIENT_PHONE_TEXT_LABEL.(empty($orders_history_query->fields['twi_delivery_phone']) ? TEXT_NOT_SELECTED : nl2br('<b>'.zen_output_string_protected($orders_history_query->fields['twi_delivery_phone']) . '</b>') . zen_draw_hidden_field('twi_delivery_phone', $orders_history_query->fields['twi_delivery_phone']))); }
+        if (SHOW_DELIVERY_INFO_GIFT_MSG == 'Show') {
+        $contents[] = array('text' => '<br />' . GIFT_MSG_TEXT_LABEL.(empty($orders_history_query->fields['twi_delivery_card_message']) ? TEXT_NOT_SELECTED : nl2br('<b>'.zen_output_string_protected($orders_history_query->fields['twi_delivery_card_message']) . '</b>') . zen_draw_hidden_field('twi_delivery_card_message', $orders_history_query->fields['twi_delivery_card_message']))); }
+    }
+} // bof Twitch Delivery Information Additional Input Fields
 
 // check if order has open gv
                     $gv_check = $db->Execute("SELECT order_id, unique_id

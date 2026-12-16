@@ -5,6 +5,7 @@
  * @copyright Copyright 2003-2024 Zen Cart Development Team
  * @license   http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: DrByte 2024 Feb 23 Modified in v2.0.0-beta1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 
 use Zencart\Request\Request;
@@ -212,7 +213,7 @@ $group = [
     'group_name', 'geo_zone_name', 'geo_zone_description',
     'tax_class_description', 'tax_class_title', 'tax_description', 'entry_company', 'customers_firstname',
     'customers_lastname', 'entry_street_address', 'entry_suburb', 'entry_city', 'entry_state', 'customers_referral',
-    'symbol_left', 'symbol_right', 'products_model', 'alt_url', 'email_to_name', 'zone_page', 'search',
+    'symbol_left', 'symbol_right', 'products_model', 'products_model_spoon', 'alt_url', 'email_to_name', 'zone_page', 'search',
     'referrer_domain',
 ];
 $sanitizer->addSimpleSanitization('WORDS_AND_SYMBOLS_REGEX', $group);

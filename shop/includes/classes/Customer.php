@@ -216,7 +216,35 @@ class Customer extends base
         $_SESSION['customer_country_id'] = (int)$this->data['country_id'];
         $_SESSION['customer_zone_id'] = (int)$this->data['zone_id'];
         $_SESSION['customers_authorization'] = (int)$this->data['customers_authorization'];
+        $_SESSION['tnt_ws'] = (int)$this->data['tnt_ws'];
 
+/* // Base8_wsPRO for ZC-2.0.1 - starts here.
+if (WS_PRO_MASTER_SWI == 'ON') {
+    if (!isset($_SESSION['tnt_ws'])) {
+      unset($_SESSION['tnt_ws']);
+        $_SESSION['tnt_ws'] = '1'; // Set all user to guest_retail tnt_ws account, this is also set by default during account create.
+    }
+}  else { 
+    if (isset($_SESSION['tnt_ws'])) {
+      unset($_SESSION['tnt_ws']); 
+      // zen_session_destroy(); // Twitch testing - stuck session bugfix - clear all if master switch is off - this causes the entire cart to fail if left on
+      }
+      // $_SESSION['tnt_ws'] = '1'; // Optional Failsafe => Set all users to guest_retail tnt_ws account when wsPRO - OFF - single restriction maintained.
+      // $_SESSION['tnt_ws'] = ''; // Default => Emulate stock behaviour with all wsPRO filters to prevent 'empty' errors when switched off - all restrictions released.
+}
+
+// Twitch Restrict starts here.
+if (WS_PRO_MASTER_SWI == 'ON') {
+      $tnt_acc = (int)$_SESSION['customer_id']; // set actual customer_id for function
+    // set the category level restriciton
+      $_SESSION['the_cat_ws_rt_switch'] = get_catgroup_filter(match_to_bridge_tnt(get_tnt_member_id($tnt_acc)));
+    // set the product level restriction
+      $_SESSION['prod_ws_rt_switch'] = get_prod_filter(match_to_bridge_tnt(get_tnt_member_id($tnt_acc)));
+} else { // OFF
+      $tnt_acc = '';
+      unset ($_SESSION['the_cat_ws_rt_switch']);
+      unset ($_SESSION['prod_ws_rt_switch']);
+} */
         // @TODO - should we add $this->data to a session var, and replace numerous other lookups?
 
         if ($restore_cart) {
@@ -277,7 +305,7 @@ class Customer extends base
                     customers_info_date_account_created AS date_account_created,
                     customers_info_date_account_last_modified AS date_account_last_modified,
                     customers_info_date_of_last_logon AS date_of_last_login,
-                    customers_info_number_of_logons AS number_of_logins
+                    customers_info_number_of_logons AS number_of_logins, tnt_ws
                FROM " . TABLE_CUSTOMERS . " c
                     LEFT JOIN " . TABLE_CUSTOMERS_INFO . " ci ON (c.customers_id = ci.customers_info_id)
                     LEFT JOIN " . TABLE_COUPON_GV_CUSTOMER . " cgc ON (c.customers_id = cgc.customer_id)

@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: Scott Wilson 2024 Apr 07 Modified in v2.0.1 $
+ * Base8_Obsidian for ZC-2.0.1
 */
 
 @setlocale(LC_TIME, ['en_US', 'en_US.utf8', 'en', 'English_United States.1252']);
@@ -239,10 +240,11 @@ $define = [
     'ERROR_TOKEN_EXPIRED_PLEASE_RESUBMIT' => 'ERROR: Sorry, there was an error processing your data. Please re-submit the information again.',
     'ERROR_UNABLE_TO_DISPLAY_SERVER_INFORMATION' => 'Sorry, your PHP configuration cannot be displayed because your hosting company has specified that [phpinfo] should be disabled as part of [disable_functions] in php.ini settings.',
     'FEMALE' => 'Female',
+    /* Raven moved for Base8_Obsidian for ZC-2.0.1 below 
     'HEADER_ALT_TEXT' => 'Admin Powered by Zen Cart :: The Art of E-Commerce',
     'HEADER_LOGO_IMAGE' => 'logo.gif',
     'HEADER_LOGO_WIDTH' => '192',
-    'HEADER_LOGO_HEIGHT' => '68',
+    'HEADER_LOGO_HEIGHT' => '68', */
     'HEADER_TITLE_ACCOUNT' => 'Account',
     'HEADER_TITLE_LOGOFF' => 'Logoff',
     'HEADER_TITLE_ONLINE_CATALOG' => 'Storefront',
@@ -662,5 +664,12 @@ $define = [
     '_NOVEMBER' => 'November',
     '_OCTOBER' => 'October',
     '_SEPTEMBER' => 'September',
+    
+// Base8_Obsidian for ZC-2.0.1
+// added defines for header alt and text
+    'HEADER_ALT_TEXT' => TWI_ADM_HEADER_ALT_TEXT,
+    'HEADER_LOGO_WIDTH' => TWI_ADM_HEADER_LOGO_WIDTH, // 192px default
+    'HEADER_LOGO_HEIGHT' => TWI_ADM_HEADER_LOGO_HEIGHT, // 65px default
+    'HEADER_LOGO_IMAGE' => 'logo.png',
 ];
 return $define;

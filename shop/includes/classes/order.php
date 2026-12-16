@@ -3,6 +3,7 @@
  * @copyright Copyright 2003-2024 Zen Cart Development Team
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: lat9 2024 Mar 15 Modified in v2.0.0-rc2 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 /**
  * order class
@@ -313,15 +314,18 @@ class order extends base
             if ($new_qty == (int)$new_qty) {
                 $new_qty = (int)$new_qty;
             }
-
+// Base8_wsPRO for ZC-2.0.1
             $this->products[$index] = [
                 'qty' => $new_qty,
                 'id' => $orders_products->fields['products_id'],
                 'orders_products_id' => $orders_products->fields['orders_products_id'],
                 'name' => $orders_products->fields['products_name'],
                 'model' => $orders_products->fields['products_model'],
+                 'model_spoon' => $orders_products->fields['products_model_spoon'],
                 'tax' => $orders_products->fields['products_tax'],
+                 'base_cost' => $orders_products->fields['product_base_cost'],
                 'price' => $orders_products->fields['products_price'],
+                 'product_mlist' => $orders_products->fields['product_mlist'],
                 'final_price' => $orders_products->fields['final_price'],
                 'onetime_charges' => $orders_products->fields['onetime_charges'],
                 'products_priced_by_attribute' => $orders_products->fields['products_priced_by_attribute'],
@@ -339,7 +343,13 @@ class order extends base
             ];
 
             $subindex = 0;
+// Base8_wsPRO for ZC-2.0.1 - lookup att details
+    // do not need to rotate - static order record
+        // $tnt_tier_price_att = (WS_PRO_MASTER_SWI == 'ON') && ($_SESSION['tnt_ws']) ? get_tnt_tier_price_att($orders_products->fields['products_id']) : 'pa.options_values_price';
+        // $tnt_tier_price_att as options_values_price
+    // do not need to rotate - static order record
             $attributes_query = "SELECT products_options_id, products_options_values_id, products_options, products_options_values,
+            										 attribute_base_cost,
                                  options_values_price, price_prefix, product_attribute_is_free,
                                  products_attributes_weight, products_attributes_weight_prefix
                                  FROM " . TABLE_ORDERS_PRODUCTS_ATTRIBUTES . "
@@ -357,6 +367,7 @@ class order extends base
                         'option_id' => $attributes->fields['products_options_id'],
                         'value_id' => $attributes->fields['products_options_values_id'],
                         'prefix' => $attributes->fields['price_prefix'],
+                            'abase_cost' => $attributes->fields['attribute_base_cost'],
                         'price' => $attributes->fields['options_values_price'],
                         'product_attribute_is_free' => (int)$attributes->fields['product_attribute_is_free'],
                         'weight' => $attributes->fields['products_attributes_weight'],
@@ -544,7 +555,8 @@ class order extends base
                 unset($_SESSION['shipping']);
             }
         }
-
+// bof Twitch Delivery Information Additional Input Fields
+// Base8_Obsidian for ZC-2.0.1
         $this->info = [
             'order_status' => DEFAULT_ORDERS_STATUS_ID,
             'currency' => $_SESSION['currency'],
@@ -567,9 +579,15 @@ class order extends base
             'tax' => 0,
             'total' => 0,
             'tax_groups' => [],
+                        'twi_delivery_res_com' => (isset($_SESSION['twi_delivery_res_com']) ? $_SESSION['twi_delivery_res_com'] : ''),
+                        'twi_delivery_date' => (isset($_SESSION['twi_delivery_date']) ? $_SESSION['twi_delivery_date'] : ''),
+                        'twi_delivery_time' => (isset($_SESSION['twi_delivery_time']) ? $_SESSION['twi_delivery_time'] : ''),
+                        'twi_delivery_phone' => (isset($_SESSION['twi_delivery_phone']) ? $_SESSION['twi_delivery_phone'] : ''),
+                        'twi_delivery_card_message' => (isset($_SESSION['twi_delivery_card_message']) ? $_SESSION['twi_delivery_card_message'] : ''),
             'comments' => (isset($_SESSION['comments']) ? $_SESSION['comments'] : ''),
             'ip_address' => $_SESSION['customers_ip_address'] . ' - ' . $_SERVER['REMOTE_ADDR'],
         ];
+// eof Twitch Delivery Information Additional Input Fields
 
 
         if ($customer_address->RecordCount() > 0) {
@@ -654,6 +672,7 @@ class order extends base
         // and/or the country/zone information used to determine the order's products' tax rate.
         $this->notify('NOTIFY_ORDER_CART_AFTER_ADDRESSES_SET', '', $taxCountryId, $taxZoneId);
 
+// Base8_wsPRO for ZC-2.0.1
         $index = 0;
         $products = $_SESSION['cart']->get_products();
         for ($i = 0, $n = count($products); $i < $n; $i++) {
@@ -663,7 +682,10 @@ class order extends base
                 'qty' => $products[$i]['quantity'],
                 'name' => $products[$i]['name'],
                 'model' => $products[$i]['model'],
+                  'model_spoon' => $products[$i]['model_spoon'],
+                  'base_cost' => $products[$i]['base_cost'],
                 'price' => $products[$i]['price'],
+				  'product_mlist' => $products[$i]['product_mlist'],
                 'tax' => null, // calculated later
                 'tax_groups' => null, // calculated later
                 'final_price' => $products_final_price_without_tax,
@@ -695,8 +717,11 @@ class order extends base
                 $subindex = 0;
                 foreach ($products[$i]['attributes'] as $option => $value) {
 
+// Base8_wsPRO for ZC-2.0.1 - lookup att details
+      $tnt_tier_price_att = (WS_PRO_MASTER_SWI == 'ON') && ($_SESSION['tnt_ws']) ? get_tnt_tier_price_att($products[$i]['id']) : 'pa.options_values_price';
+
                     $sql = "SELECT popt.products_options_name, poval.products_options_values_name,
-                                   pa.options_values_price, pa.price_prefix
+                                   pa.attribute_base_cost, $tnt_tier_price_att as options_values_price, pa.price_prefix
                             FROM " . TABLE_PRODUCTS_OPTIONS . " popt,
                                  " . TABLE_PRODUCTS_OPTIONS_VALUES . " poval,
                                  " . TABLE_PRODUCTS_ATTRIBUTES . " pa
@@ -1016,14 +1041,22 @@ class order extends base
             $this->notify('NOTIFY_ORDER_DURING_CREATE_ADDED_ORDERTOTAL_LINE_ITEM', $sql_data_array, $ot_insert_id);
         }
 
+// bof Twitch Delivery Information Additional Input Fields
+// Base8_Obsidian for ZC-2.0.1
         $customer_notification = (SEND_EMAILS == 'true') ? '1' : '0';
         $sql_data_array = [
             'orders_id' => $this->orderId,
             'orders_status_id' => $this->info['order_status'],
             'date_added' => 'now()',
             'customer_notified' => $customer_notification,
+            	'twi_delivery_res_com' => $this->info['twi_delivery_res_com'],
+            	'twi_delivery_date' => $this->info['twi_delivery_date'],
+            	'twi_delivery_time' => $this->info['twi_delivery_time'],
+            	'twi_delivery_phone' => $this->info['twi_delivery_phone'],
+            	'twi_delivery_card_message' => $this->info['twi_delivery_card_message'],
             'comments' => $this->info['comments'],
         ];
+// eof Twitch Delivery Information Additional Input Fields
 
         // -----
         // emp_admin mod support:
@@ -1073,13 +1106,15 @@ class order extends base
             // Stock Update - Joao Correia
             if ($this->doStockDecrement) {
                 if (DOWNLOAD_ENABLED == 'true') {
+// Base8_wsPRO for ZC-2.0.1
                     $stock_query_raw = "SELECT p.*, pad.products_attributes_filename
                               FROM " . TABLE_PRODUCTS . " p
                               LEFT JOIN " . TABLE_PRODUCTS_ATTRIBUTES . " pa
                                ON p.products_id=pa.products_id
                               LEFT JOIN " . TABLE_PRODUCTS_ATTRIBUTES_DOWNLOAD . " pad
                                ON pa.products_attributes_id=pad.products_attributes_id
-                              WHERE p.products_id = " . zen_get_prid($this->products[$i]['id']);
+                              WHERE p.products_id = " . zen_get_prid($this->products[$i]['id']) . "
+                              " . $_SESSION['prod_ws_rt_switch']." ";
 
                     // Will work with only one option for downloadable products
                     // otherwise, we have to build the query dynamically with a loop
@@ -1090,8 +1125,12 @@ class order extends base
                     }
                     $stock_values = $db->ExecuteNoCache($stock_query_raw . ' LIMIT 1');
                 } else {
+// Base8_wsPRO for ZC-2.0.1 - boots downloads (approved known untested)
+        if (WS_PRO_MASTER_SWI == 'ON') {
+          $stock_values = $db->ExecuteNoCache("SELECT * FROM " . TABLE_PRODUCTS . " p WHERE p.products_id = '" . zen_get_prid($this->products[$i]['id']) . "' ".$_SESSION['prod_ws_rt_switch'] . " LIMIT 1");
+        } else { // stock
                     $stock_values = $db->ExecuteNoCache("SELECT * FROM " . TABLE_PRODUCTS . " WHERE products_id = " . zen_get_prid($this->products[$i]['id']) . " LIMIT 1");
-                }
+                }}
 
                 $this->notify('NOTIFY_ORDER_PROCESSING_STOCK_DECREMENT_BEGIN', $i, $stock_values);
 
@@ -1126,13 +1165,16 @@ class order extends base
             }
 
             $this->notify('NOTIFY_ORDER_PROCESSING_STOCK_DECREMENT_END', $i);
-
+// Base8_wsPRO for ZC-2.0.1
             $sql_data_array = [
                 'orders_id' => $zf_insert_id,
                 'products_id' => zen_get_prid($this->products[$i]['id']),
                 'products_model' => $this->products[$i]['model'],
+                	'products_model_spoon' => $this->products[$i]['model_spoon'],
                 'products_name' => $this->products[$i]['name'],
+                	'product_base_cost' => $this->products[$i]['base_cost'],
                 'products_price' => $this->products[$i]['price'],
+                	'product_mlist' => $this->products[$i]['product_mlist'],
                 'final_price' => $this->products[$i]['final_price'],
                 'onetime_charges' => $this->products[$i]['onetime_charges'],
                 'products_tax' => $this->products[$i]['tax'],
@@ -1169,8 +1211,11 @@ class order extends base
                 $attributes_exist = '1';
                 for ($j = 0, $n2 = sizeof($this->products[$i]['attributes']); $j < $n2; $j++) {
                     if (DOWNLOAD_ENABLED == 'true') {
+// Base8_wsPRO for ZC-2.0.1 - lookup att details
+      $tnt_tier_price_att = (WS_PRO_MASTER_SWI == 'ON') && ($_SESSION['tnt_ws']) ? get_tnt_tier_price_att($this->products[$i]['id']) : 'pa.options_values_price';
+
                         $attributes_query = "SELECT popt.products_options_name, poval.products_options_values_name,
-                                 pa.options_values_price, pa.price_prefix,
+                                 pa.attribute_base_cost, $tnt_tier_price_att as options_values_price, pa.price_prefix,
                                  pa.product_attribute_is_free, pa.products_attributes_weight, pa.products_attributes_weight_prefix,
                                  pa.attributes_discounted, pa.attributes_price_base_included, pa.attributes_price_onetime,
                                  pa.attributes_price_factor, pa.attributes_price_factor_offset,
@@ -1193,8 +1238,11 @@ class order extends base
 
                         $attributes_values = $db->Execute($attributes_query);
                     } else {
+// Base8_wsPRO for ZC-2.0.1 - lookup att details
+      $tnt_tier_price_att = (WS_PRO_MASTER_SWI == 'ON') && ($_SESSION['tnt_ws']) ? get_tnt_tier_price_att($this->products[$i]['id']) : 'pa.options_values_price';
+
                         $attributes_values = $db->Execute("SELECT popt.products_options_name, poval.products_options_values_name,
-                                 pa.options_values_price, pa.price_prefix,
+                                 pa.attribute_base_cost, $tnt_tier_price_att as options_values_price, pa.price_prefix,
                                  pa.product_attribute_is_free, pa.products_attributes_weight, pa.products_attributes_weight_prefix,
                                  pa.attributes_discounted, pa.attributes_price_base_included, pa.attributes_price_onetime,
                                  pa.attributes_price_factor, pa.attributes_price_factor_offset,
@@ -1214,6 +1262,7 @@ class order extends base
                                  AND poval.language_id = '" . $_SESSION['languages_id'] . "'");
                     }
 
+// Base8_wsPRO for ZC-2.0.1
                     //clr 030714 update insert query.  changing to use values form $order->products for products_options_values.
                     // -----
                     // A couple of the 'products_attributes' fields' values might be `NULL` and zen_db_perform's processing
@@ -1229,6 +1278,7 @@ class order extends base
 
                         // 'products_options_values' => $attributes_values->fields['products_options_values_name'],
                         'products_options_values' => $this->products[$i]['attributes'][$j]['value'],
+                        	'attribute_base_cost' => $attributes_values->fields['attribute_base_cost'],
                         'options_values_price' => $attributes_values->fields['options_values_price'],
                         'price_prefix' => $attributes_values->fields['price_prefix'],
                         'product_attribute_is_free' => $attributes_values->fields['product_attribute_is_free'],
@@ -1271,9 +1321,15 @@ class order extends base
                         $opd_insert_id = $db->insert_ID();
                         $this->notify('NOTIFY_ORDER_DURING_CREATE_ADDED_ATTRIBUTE_DOWNLOAD_LINE_ITEM', $sql_data_array, $opd_insert_id);
                     }
+// email - attribute detail
+if (BASE8_MASTER_SWI == 'ON' && TWI_SHOW_ORDER_DETAILS_EMAIL == 'Show') {
+// Twitch this sets the output value to two decimal places, adds a $ symbol and multiplies the displayed price of the core charge by the product quantity
+$this->products_ordered_attributes .= "\n\t" . $attributes_values->fields['products_options_name'] . ' ' . zen_decode_specialchars($this->products[$i]['attributes'][$j]['value']) . ' [+$' . number_format($attributes_values->fields['options_values_price'],2). ']';
+} else { // stock
                     $this->products_ordered_attributes .= "\n\t" . $attributes_values->fields['products_options_name'] . ' ' . zen_decode_specialchars($this->products[$i]['attributes'][$j]['value']);
                 }
             }
+      }
             //------eof: insert customer-chosen options ----
             $this->notify('NOTIFY_ORDER_PROCESSING_ATTRIBUTES_EXIST', $attributes_exist);
 
@@ -1406,7 +1462,16 @@ class order extends base
 
         $storepickup = (strpos($this->info['shipping_module_code'], "storepickup") !== false);
         if ($this->content_type != 'virtual' && !$storepickup) {
-            $html_msg['ADDRESS_DELIVERY_DETAIL'] = zen_address_label($_SESSION['customer_id'], $_SESSION['sendto'], true, '', "<br>");
+
+     if (BASE8_MASTER_SWI == 'ON') { // Base8_Obsidian for ZC-2.0.1
+          if (TWI_SHOW_SHIPPING_ADDRESS_IN_EMAIL == 'Show') {
+          $html_msg['ADDRESS_DELIVERY_DETAIL']    = zen_address_label($_SESSION['customer_id'], $_SESSION['sendto'], true, '', "<br />");
+          } else { // Twitch print n/a just in case
+          $html_msg['ADDRESS_DELIVERY_DETAIL']    = 'N/A'; }
+      } else { // stock
+           $html_msg['ADDRESS_DELIVERY_DETAIL'] = zen_address_label($_SESSION['customer_id'], $_SESSION['sendto'], true, '', "<br>");
+      }
+
         } else {
             $html_msg['ADDRESS_DELIVERY_DETAIL'] = 'n/a';
         }
@@ -1420,12 +1485,75 @@ class order extends base
         }
         $email_order .= EMAIL_TEXT_TELEPHONE . $this->customer['telephone'] . "\n\n";
 
+// Base8_Obsidian for ZC-2.0.1 - pass the customer data
+if (BASE8_MASTER_SWI == 'ON' && TWI_SHOW_EXTRA_DELIVERY_INFO == 'Show') {
+// bof Twitch Delivery Information Additional Input Fields
+
+// bof Twitch Delivery Information - Residential Commercial Switch
+	// delivery res_com
+    $html_msg['ORDER_TWI_DELIVERY_RES_COM'] = '';
+    if ($this->info['twi_delivery_res_com']) {
+      $email_order .= RES_COM_TEXT_LABEL . zen_output_string_protected($this->info['twi_delivery_res_com']) . "\n\n";
+      $html_msg['ORDER_TWI_DELIVERY_RES_COM'] = RES_COM_TEXT_LABEL . nl2br(zen_output_string_protected($this->info['twi_delivery_res_com']));
+    } else {
+      $html_msg['ORDER_TWI_DELIVERY_RES_COM'] = '';
+    }
+// eof Twitch Delivery Information - Residential Commercial Switch
+
+	// delivery date
+    $html_msg['ORDER_TWI_DELIVERY_DATE'] = '';
+    if ($this->info['twi_delivery_date']) {
+      $email_order .= DELIVERY_INFO_DATE_TEXT_LABEL . zen_output_string_protected($this->info['twi_delivery_date']) . "\n\n";
+      $html_msg['ORDER_TWI_DELIVERY_DATE'] = DELIVERY_INFO_DATE_TEXT_LABEL . nl2br(zen_output_string_protected($this->info['twi_delivery_date']));
+    } else {
+      $html_msg['ORDER_TWI_DELIVERY_DATE'] = '';
+    }
+	// delivery time
+    $html_msg['ORDER_TWI_DELIVERY_TIME'] = '';
+    if ($this->info['twi_delivery_time']) {
+      $email_order .= DELIVERY_INFO_TIMEAMPM_TEXT . zen_output_string_protected($this->info['twi_delivery_time']) . "\n\n";
+      $html_msg['ORDER_TWI_DELIVERY_TIME'] = DELIVERY_INFO_TIMEAMPM_TEXT . nl2br(zen_output_string_protected($this->info['twi_delivery_time']));
+    } else {
+      $html_msg['ORDER_TWI_DELIVERY_TIME'] = '';
+    }
+	// recipient's phone
+    $html_msg['ORDER_TWI_DELIVERY_PHONE'] = '';
+    if ($this->info['twi_delivery_phone']) {
+      $email_order .= RECIPIENT_PHONE_TEXT_LABEL . zen_output_string_protected($this->info['twi_delivery_phone']) . "\n\n";
+      $html_msg['ORDER_TWI_DELIVERY_PHONE'] = RECIPIENT_PHONE_TEXT_LABEL . nl2br(zen_output_string_protected($this->info['twi_delivery_phone']));
+    } else {
+      $html_msg['ORDER_TWI_DELIVERY_PHONE'] = '';
+    }
+	// flower card message
+    $html_msg['ORDER_TWI_DELIVERY_CARD_MESSAGE'] = '';
+    if ($this->info['twi_delivery_card_message']) {
+      $email_order .= GIFT_MSG_TEXT_LABEL . zen_output_string_protected($this->info['twi_delivery_card_message']) . "\n\n";
+      $html_msg['ORDER_TWI_DELIVERY_CARD_MESSAGE'] = GIFT_MSG_TEXT_LABEL . nl2br(zen_output_string_protected($this->info['twi_delivery_card_message']));
+    } else {
+      $html_msg['ORDER_TWI_DELIVERY_CARD_MESSAGE'] = '';
+    }
+} else { // send placeholders in stock email template (php will not allow switches)
+    $html_msg['ORDER_TWI_DELIVERY_RES_COM'] = '';
+    $html_msg['ORDER_TWI_DELIVERY_DATE'] = '';
+    $html_msg['ORDER_TWI_DELIVERY_TIME'] = '';
+    $html_msg['ORDER_TWI_DELIVERY_PHONE'] = '';
+    $html_msg['ORDER_TWI_DELIVERY_CARD_MESSAGE'] = '';
+} // eof Twitch Delivery Information Additional Input Fields
+
         //addresses area: Billing
         $email_order .= "\n" . EMAIL_TEXT_BILLING_ADDRESS . "\n" .
             EMAIL_SEPARATOR . "\n" .
             zen_address_label($_SESSION['customer_id'], $_SESSION['billto'], false, '', "\n") . "\n\n";
         $html_msg['ADDRESS_BILLING_TITLE'] = EMAIL_TEXT_BILLING_ADDRESS;
+
+     if (BASE8_MASTER_SWI == 'ON') { // Base8_Obsidian for ZC-2.0.1
+          if (TWI_SHOW_BILLING_ADDRESS_IN_EMAIL == 'Show') {
+          $html_msg['ADDRESS_BILLING_DETAIL']  = zen_address_label($_SESSION['customer_id'], $_SESSION['billto'], true, '', "<br />");
+          } else { // Twitch print n/a just in case
+          $html_msg['ADDRESS_BILLING_DETAIL']    = 'N/A'; }
+    } else { // stock
         $html_msg['ADDRESS_BILLING_DETAIL'] = zen_address_label($_SESSION['customer_id'], $_SESSION['billto'], true, '', "<br>");
+    }
 
         if (!empty($_SESSION['payment']) && is_object($GLOBALS[$_SESSION['payment']])) {
             $cc_num_display = (isset($this->info['cc_number']) && $this->info['cc_number'] != '') ? /*substr($this->info['cc_number'], 0, 4) . */

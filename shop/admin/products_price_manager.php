@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: lat9 2023 Dec 10 Modified in v2.0.0-alpha1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 require 'includes/application_top.php';
 
@@ -235,10 +236,10 @@ if (!empty($action)) {
     <!-- header //-->
     <?php require DIR_WS_INCLUDES . 'header.php'; ?>
     <!-- header_eof //-->
-    <div class="container">
+    <div class="container BlackRaven">
       <!-- body //-->
       <div class="row">
-        <h1 class="col-sm-8"><?php echo HEADING_TITLE; ?></h1>
+        <h1 class="col-sm-8 BlackRaven"><?php echo HEADING_TITLE; ?></h1>
         <div class="col-sm-4">
           <?php if (!empty($products_filter) && $products_filter !== 0) { ?>
             <div class="dropdown">
@@ -256,7 +257,7 @@ if (!empty($action)) {
         </div>
       </div>
       <!-- body_text //-->
-      <div class="row text-center"><?php echo zen_draw_separator('pixel_black.gif', '90%', '2'); ?></div>
+      <div class="row text-center"><?php echo zen_draw_separator('pixel_black.gif', '100%', '2'); ?></div>
       <?php
       if ($action != 'edit_update') {
         ?>
@@ -270,7 +271,7 @@ if (!empty($action)) {
           <?php
           if (!empty($_GET['products_filter'])) {
             ?>
-            <div class="form-group">
+            <div class="form-group BlackRaven">
               <div class="col-xs-offset-2 col-offset-sm-1 col-xs-7 col-sm-7"><?php echo TEXT_PRODUCT_TO_VIEW; ?></div>
             </div>
             <div class="form-group">
@@ -519,8 +520,8 @@ if (!empty($action)) {
         ?>
 
         <?php if (isset($pInfo->products_id) && $pInfo->products_id != '') { ?>
-          <div class="row"><?php echo zen_draw_separator('pixel_black.gif', '100%', '2'); ?></div>
-          <h2><?php echo TEXT_PRODUCT_INFO; ?> #<?php echo $pInfo->products_id; ?>&nbsp;&nbsp;<?php echo $pInfo->products_name; ?>&nbsp;&nbsp;&nbsp;<?php echo TEXT_PRODUCTS_MODEL; ?> <?php echo $pInfo->products_model; ?></h2>
+          <div class="row"><?php // echo zen_draw_separator('pixel_black.gif', '100%', '2'); ?></div>
+          <h2 class="BlackRaven"><?php echo TEXT_PRODUCT_INFO; ?> #<?php echo $pInfo->products_id; ?>&nbsp;&nbsp;<?php echo $pInfo->products_name; ?>&nbsp;&nbsp;&nbsp;<?php echo TEXT_PRODUCTS_MODEL; ?> <?php echo $pInfo->products_model; ?></h2>
           <div class="row"><?php echo zen_draw_separator('pixel_black.gif', '100%', '2'); ?></div>
           <?php
           switch ($action) {
@@ -534,7 +535,7 @@ if (!empty($action)) {
                   <td class="main">
                     <?php echo zen_draw_form('delete_special', FILENAME_PRODUCTS_PRICE_MANAGER, 'action=delete_special_confirm' . '&products_filter=' . $_GET['products_filter'] . '&current_category_id=' . $_GET['current_category_id']); ?>
                     <?php echo zen_draw_hidden_field('product_id', $_GET['products_filter']); ?>
-                    <button type="submit" class="btn btn-danger"><?php echo IMAGE_REMOVE_SPECIAL; ?></button>&nbsp;<a href="<?php echo zen_href_link(FILENAME_PRODUCTS_PRICE_MANAGER, 'products_filter=' . $_GET['products_filter'] . '&current_category_id=' . $_GET['current_category_id']); ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a>
+                    <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i>&nbsp;<?php echo IMAGE_REMOVE_SPECIAL; ?></button>&nbsp;<a href="<?php echo zen_href_link(FILENAME_PRODUCTS_PRICE_MANAGER, 'products_filter=' . $_GET['products_filter'] . '&current_category_id=' . $_GET['current_category_id']); ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a>
                   </td>
                 </tr>
               </table>
@@ -548,7 +549,7 @@ if (!empty($action)) {
                   <td class="main">
                     <?php echo zen_draw_form('delete_featured', FILENAME_PRODUCTS_PRICE_MANAGER, 'action=delete_featured_confirm&products_filter=' . $_GET['products_filter'] . '&current_category_id=' . $_GET['current_category_id']); ?>
                     <?php echo zen_draw_hidden_field('product_id', $_GET['products_filter']); ?>
-                    <button type="submit" class="btn btn-danger"><?php echo IMAGE_REMOVE_FEATURED; ?></button>&nbsp;<a href="<?php echo zen_href_link(FILENAME_PRODUCTS_PRICE_MANAGER, 'products_filter=' . $_GET['products_filter'] . '&current_category_id=' . $_GET['current_category_id']); ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a>
+                    <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i>&nbsp;<?php echo IMAGE_REMOVE_FEATURED; ?></button>&nbsp;<a href="<?php echo zen_href_link(FILENAME_PRODUCTS_PRICE_MANAGER, 'products_filter=' . $_GET['products_filter'] . '&current_category_id=' . $_GET['current_category_id']); ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a>
                   </td>
                 </tr>
               </table>
@@ -585,7 +586,7 @@ if (!empty($action)) {
                   <?php if ($action == '') { ?>
                     <a href="<?php echo zen_href_link(FILENAME_PRODUCTS_PRICE_MANAGER, 'action=edit' . '&products_filter=' . $products_filter . '&current_category_id=' . $current_category_id); ?>" class="btn btn-primary" role="button"><?php echo IMAGE_EDIT_PRODUCT; ?></a><br><?php echo TEXT_INFO_EDIT_CAUTION; ?>
                   <?php } else { ?>
-                    <button type="submit" class="btn btn-primary"><?php echo IMAGE_UPDATE_PRICE_CHANGES; ?></button>&nbsp;<a href="<?php echo zen_href_link(FILENAME_PRODUCTS_PRICE_MANAGER, 'action=cancel' . '&products_filter=' . $products_filter . '&current_category_id=' . $current_category_id); ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a><br><?php echo TEXT_UPDATE_COMMIT; ?>
+                    <button type="submit" class="btn btn-primary"><?php echo IMAGE_UPDATE_PRICE_CHANGES; ?></button>&nbsp;<a href="<?php echo zen_href_link(FILENAME_PRODUCTS_PRICE_MANAGER, 'action=cancel' . '&products_filter=' . $products_filter . '&current_category_id=' . $current_category_id); ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a><br><?php echo TEXT_UPDATE_COMMIT; ?>
                   <?php } ?>
                 </div>
               </div>
@@ -1071,7 +1072,7 @@ if (!empty($action)) {
                     <?php if ($action == '') { ?>
                       <a href="<?php echo zen_href_link(FILENAME_PRODUCTS_PRICE_MANAGER, 'action=edit' . '&products_filter=' . $products_filter . '&current_category_id=' . $current_category_id); ?>" class="btn btn-primary" role="button"><?php echo IMAGE_EDIT_PRODUCT; ?></a><br><?php echo TEXT_INFO_EDIT_CAUTION; ?>
                     <?php } else { ?>
-                      <button type="submit" class="btn btn-primary"><?php echo IMAGE_UPDATE_PRICE_CHANGES; ?></button> <a href="<?php echo zen_href_link(FILENAME_PRODUCTS_PRICE_MANAGER, 'action=cancel' . '&products_filter=' . $products_filter . '&current_category_id=' . $current_category_id); ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a><br><?php echo TEXT_UPDATE_COMMIT; ?>
+                      <button type="submit" class="btn btn-primary"><?php echo IMAGE_UPDATE_PRICE_CHANGES; ?></button> <a href="<?php echo zen_href_link(FILENAME_PRODUCTS_PRICE_MANAGER, 'action=cancel' . '&products_filter=' . $products_filter . '&current_category_id=' . $current_category_id); ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a><br><?php echo TEXT_UPDATE_COMMIT; ?>
                     <?php } ?>
                   </div>
                 </div>

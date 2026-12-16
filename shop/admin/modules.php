@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: lat9 2024 Feb 14 Modified in v2.0.0-beta1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 require('includes/application_top.php');
 if (file_exists(DIR_FS_CATALOG . 'includes/classes/dbencdata.php')) {
@@ -139,9 +140,9 @@ if (!empty($action)) {
     <!-- header_eof //-->
 
     <!-- body //-->
-    <div class="container-fluid">
+    <div class="container-fluid BlackRaven">
       <!-- body_text //-->
-      <h1><?php echo HEADING_TITLE; ?></h1>
+      <h1 class="BlackRaven"><?php echo HEADING_TITLE; ?></h1>
       <div class="row">
           <?php require_once(DIR_WS_MODULES . 'notificationsDisplay.php');?>
         <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9 configurationColumnLeft">
@@ -295,7 +296,7 @@ if (!empty($action)) {
               $contents[] = ['text' => zen_draw_hidden_field('module', (isset($_GET['module']) ? $_GET['module'] : ''))];
               $contents[] = ['text' => '<h5>' . TEXT_DELETE_INTRO . '</h5>'];
 
-              $contents[] = ['align' => 'text-center', 'text' => '<button type="submit" class="btn btn-danger" id="removeButton">' . IMAGE_MODULE_REMOVE . '</button>&nbsp;<a href="' . zen_href_link(FILENAME_MODULES, 'set=' . $set . ($_GET['module'] != '' ? '&module=' . $_GET['module'] : ''), 'SSL') . '" class="btn btn-default" role="button" id="cancelButton">' . IMAGE_CANCEL . '</a>'];
+              $contents[] = ['align' => 'text-center', 'text' => '<button type="submit" class="btn btn-danger" id="removeButton"><i class="fa-solid fa-trash"></i>&nbsp;' . IMAGE_MODULE_REMOVE . '</button>&nbsp;<a href="' . zen_href_link(FILENAME_MODULES, 'set=' . $set . ($_GET['module'] != '' ? '&module=' . $_GET['module'] : ''), 'SSL') . '" class="btn btn-default" role="button" id="cancelButton"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'];
               break;
             case 'edit':
               if (!$is_ssl_protected && in_array($_GET['module'], ['paypaldp', 'authorizenet_aim', 'authorizenet_echeck'])) {
@@ -322,7 +323,7 @@ if (!empty($action)) {
                 $contents[] = ['text' => '<strong>Module code: ' . $mInfo->code . '</strong><br>'];
               }
               $contents[] = ['text' => $keys];
-              $contents[] = ['align' => 'text-center', 'text' => '<button type="submit" class="btn btn-danger" id="saveButton">' . IMAGE_UPDATE . '</button>&nbsp;<a href="' . zen_href_link(FILENAME_MODULES, 'set=' . $set . ($_GET['module'] != '' ? '&module=' . $_GET['module'] : ''), 'SSL') . '" class="btn btn-default" role="button" id="cancelButton">' . IMAGE_CANCEL . '</a>'];
+              $contents[] = ['align' => 'text-center', 'text' => '<button type="submit" class="btn btn-danger" id="saveButton">' . IMAGE_UPDATE . '</button>&nbsp;<a href="' . zen_href_link(FILENAME_MODULES, 'set=' . $set . ($_GET['module'] != '' ? '&module=' . $_GET['module'] : ''), 'SSL') . '" class="btn btn-default" role="button" id="cancelButton"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'];
               break;
             default:
               $heading[] = ['text' => '<h4>' . $mInfo->title . '</h4>'];

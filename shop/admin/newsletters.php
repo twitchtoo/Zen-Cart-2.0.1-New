@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: neekfenwick 2023 Dec 09 Modified in v2.0.0-alpha1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 require('includes/application_top.php');
 
@@ -137,12 +138,18 @@ if (!empty($action)) {
     <!-- header //-->
     <?php require(DIR_WS_INCLUDES . 'header.php'); ?>
     <!-- header_eof //-->
-    <div class="container-fluid">
+    <div class="container-fluid BlackRaven">
       <!-- body //-->
 
-      <h1 class="pageHeading"><?php echo HEADING_TITLE; ?></h1>
+      <h1 class="pageHeading BlackRaven"><?php echo HEADING_TITLE; ?></h1>
+<?php if ($action == 'new') { ?>
+<br>
+<span class="BlackRaven">Select Text Editor -> FIRST, then create your email.</span>
+<br><br>
+<br>
+<?php } ?>
       <div class="row">
-        <div class="col-sm-offset-6 col-sm-6">
+        <div class="col-sm-9 col-md-6">
             <?php if ($action == 'new') { ?>
             <!-- // toggle switch for editor -->
             <?php echo zen_draw_form('set_editor_form', FILENAME_NEWSLETTERS, '', 'get', 'class="form-horizontal"'); ?>
@@ -156,6 +163,7 @@ if (!empty($action)) {
           <?php } ?>
         </div>
       </div>
+<br><br>
       <!-- body_text //-->
 
       <?php
@@ -222,9 +230,11 @@ if (!empty($action)) {
               <?php echo zen_draw_textarea_field('content', 'soft', '', '20', htmlspecialchars($nInfo->content, ENT_COMPAT, CHARSET, TRUE), 'class="noEditor form-control"'); ?>
           </div>
         </div>
-        <div class="main row text-right">
-          <button type="submit" class="btn btn-primary"><?php echo (($form_action == 'insert') ? IMAGE_SAVE : IMAGE_UPDATE); ?></button>&nbsp;<a href="<?php echo zen_href_link(FILENAME_NEWSLETTERS, (isset($_GET['page']) ? 'page=' . $_GET['page'] . '&' : '') . (isset($_GET['nID']) ? 'nID=' . $_GET['nID'] : '')); ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a>
+        <div class="main row text-center">
+          <button type="submit" class="btn btn-primary"><?php echo (($form_action == 'insert') ? IMAGE_SAVE : IMAGE_UPDATE); ?></button>&nbsp;<a href="<?php echo zen_href_link(FILENAME_NEWSLETTERS, (isset($_GET['page']) ? 'page=' . $_GET['page'] . '&' : '') . (isset($_GET['nID']) ? 'nID=' . $_GET['nID'] : '')); ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a>
         </div>
+        <br><br>
+
         <?php
       } elseif ($action == 'preview') {
         $nID = zen_db_prepare_input($_GET['nID']);
@@ -235,7 +245,7 @@ if (!empty($action)) {
 
         $nInfo = new objectInfo($newsletter->fields);
         ?>
-        <div class="row text-right">
+        <div class="row text-center">
           <a href="<?php echo zen_href_link(FILENAME_NEWSLETTERS, 'page=' . $_GET['page'] . '&nID=' . $_GET['nID']); ?>" class="btn btn-default" role="button"><?php echo IMAGE_BACK; ?></a>
         </div>
         <div class="row"><?php echo zen_draw_separator(); ?></div>
@@ -248,7 +258,7 @@ if (!empty($action)) {
           <div class="col-sm-9 col-md-6 tt"><?php echo nl2br($nInfo->content); ?></div>
         </div>
         <div class="row"><?php echo zen_draw_separator(); ?></div>
-        <div class="row text-right">
+        <div class="row text-center">
           <a href="<?php echo zen_href_link(FILENAME_NEWSLETTERS, 'page=' . $_GET['page'] . '&nID=' . $_GET['nID']); ?>" class="btn btn-default" role="button"><?php echo IMAGE_BACK; ?></a>
         </div>
         <?php
@@ -353,7 +363,7 @@ if (!empty($action)) {
 
                     if (isset($nInfo) && is_object($nInfo) && ($newsletter['newsletters_id'] == $nInfo->newsletters_id)) {
                       ?>
-                    <tr id="defaultSelected" class="dataTableRowSelected" onclick="document.location.href = '<?php echo zen_href_link(FILENAME_NEWSLETTERS, 'page=' . $_GET['page'] . '&nID=' . $nInfo->newsletters_id . '&action=preview'); ?>'">
+                    <tr id="defaultSelected" class="dataTableRowSelected <?php if ($newsletter['status'] == '0' || $newsletter['status'] == '') { echo 'largeRavenFont boldRavenFont';} ?>" onclick="document.location.href = '<?php echo zen_href_link(FILENAME_NEWSLETTERS, 'page=' . $_GET['page'] . '&nID=' . $nInfo->newsletters_id . '&action=preview'); ?>'">
                       <?php } else { ?>
                     <tr class="dataTableRow" onclick="document.location.href = '<?php echo zen_href_link(FILENAME_NEWSLETTERS, 'page=' . $_GET['page'] . '&nID=' . $newsletter['newsletters_id']); ?>'">
                       <?php } ?>
@@ -392,7 +402,7 @@ if (!empty($action)) {
                   $contents = array('form' => zen_draw_form('newsletters', FILENAME_NEWSLETTERS, 'page=' . $_GET['page'] . '&action=deleteconfirm') . zen_draw_hidden_field('nID', $nInfo->newsletters_id));
                   $contents[] = array('text' => TEXT_INFO_DELETE_INTRO);
                   $contents[] = array('text' => '<br><strong>' . $nInfo->title . '</strong>');
-                  $contents[] = array('align' => 'center', 'text' => '<br><button type="submit" class="btn btn-danger">' . IMAGE_DELETE . '</button> <a href="' . zen_href_link(FILENAME_NEWSLETTERS, 'page=' . $_GET['page'] . '&nID=' . $_GET['nID']) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>');
+                  $contents[] = array('align' => 'center', 'text' => '<br><button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i>&nbsp;' . IMAGE_DELETE . '</button> <a href="' . zen_href_link(FILENAME_NEWSLETTERS, 'page=' . $_GET['page'] . '&nID=' . $_GET['nID']) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>');
                   break;
                 default:
                   if (!empty($nInfo) && is_object($nInfo)) {
@@ -415,7 +425,7 @@ if (!empty($action)) {
               ?>
           </div>
         </div>
-        <div class="row">
+        <div class="row WhiteRaven">
           <table class="table">
             <tr>
               <td><?php echo $newsletters_split->display_count($newsletters_query_numrows, MAX_DISPLAY_SEARCH_RESULTS, $_GET['page'], TEXT_DISPLAY_NUMBER_OF_NEWSLETTERS); ?></td>

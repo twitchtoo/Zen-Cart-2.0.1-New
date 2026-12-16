@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: torvista 2022 Jun 12 New in v1.5.8-alpha $
+ * Base8_Obsidian for ZC-2.0.1
 */
 
 $define = [
@@ -25,8 +26,8 @@ You should save this data for use in fraud investigations in case your site is c
 <li>Click Save to proceed.</li>
 <li>Choose whether to save or open the file, depending on what your browser offers.</li></ol>
 ',
-    'TEXT_INFO_ADMIN_ACTIVITY_LOG' => '<strong>Empty Admin Activity Log table from the database<br>WARNING: BE SURE TO BACKUP YOUR DATABASE before running this update!</strong><br>The Admin Activity Log is a tracking method that records activity in the Admin. <br>Due to its nature it can become very large, very quickly and does need to be cleaned out from time to time.<br>Warnings are given at 50,000 records or 60 days, which ever happens first.<br><span class="alert">NOTE: For PCI Compliance, you are required to retain admin activity log history for 12 months.<br>It is best to archive your logs by choosing EXPORT TO CSV and clicking Save, above, *BEFORE* purging log data.</span>',
-    'TEXT_ADMIN_LOG_PLEASE_CONFIRM_ERASE' => '<strong><span class="alert">WARNING!: You are about to DELETE *important* audit trail records from your database.</span></strong><br>You should FIRST confirm that you have a reliable BACKUP of your database before proceeding.<br>By proceeding you accept that this information will be deleted and understand your legal responsibilities regarding this data.<br><br>I understand my responsibilities, and wish to proceed with the deletion by clicking Reset:<br>',
+    'TEXT_INFO_ADMIN_ACTIVITY_LOG' => '<strong>Empty Admin Activity Log table from the database<br>WARNING: BE SURE TO BACKUP YOUR DATABASE before running this update!</strong><br>The Admin Activity Log is a tracking method that records activity in the Admin. <br>Due to its nature it can become very large, very quickly and does need to be cleaned out from time to time.<br>Warnings are given at 50,000 records or 60 days, which ever happens first.<br><span class="TAP_alert">NOTE: For PCI Compliance, you are required to retain admin activity log history for 12 months.<br>It is best to archive your logs by choosing EXPORT TO CSV and clicking Save, above, *BEFORE* purging log data.</span>',
+    'TEXT_ADMIN_LOG_PLEASE_CONFIRM_ERASE' => '<strong><span class="TAP_alert">WARNING!: You are about to DELETE *important* audit trail records from your database.</span></strong><br>You should FIRST confirm that you have a reliable BACKUP of your database before proceeding.<br>By proceeding you accept that this information will be deleted and understand your legal responsibilities regarding this data.<br><br>I understand my responsibilities, and wish to proceed with the deletion by clicking Reset:<br>',
     'SUCCESS_CLEAN_ADMIN_ACTIVITY_LOG' => '<strong>Completed</strong> erasure of the Admin Activity log',
     'TEXT_NO_RECORDS_FOUND' => 'No Records Found using the filter you selected.',
     'TEXT_EXPORTFORMAT0' => 'Export as HTML (ideal for on-screen viewing)',

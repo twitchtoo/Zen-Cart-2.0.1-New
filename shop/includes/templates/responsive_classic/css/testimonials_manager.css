@@ -1,0 +1,23 @@
+/*
+ * 
+ * @copyright Copyright 2018 davewest
+ * Testimonials Manager
+ *
+ * @package Template System
+ * @copyright 2007 Clyde Jones
+ * @copyright Copyright 2003-2018 Zen Cart Development Team
+ * @copyright Portions Copyright 2003 osCommerce
+ * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
+ * @version $Id: Testimonials Manager v3.0.1 Twitch 2026 $
+ * Base8_Obsidian for ZC-2.0.1
+ * Font Awesome Pro 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license (Commercial License) Copyright 2022 Fonticons, Inc. 
+ */
+ 
+
+.coms_mid {color:rgba(0,0,0,0.9);font-size:14px;text-align:left;padding: 1em;}
+.coms_text {font-size:14px;}
+.coms_text img {float:left;margin-right:10px;margin-bottom:5px;}
+section {clear:both;}
+.upimage {float:right;}
+.coms_extra {display:table-cell; vertical-align:middle;}
+.dateline {line-height:2;}

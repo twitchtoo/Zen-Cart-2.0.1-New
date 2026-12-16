@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: DrByte 2024 Feb 22 Modified in v2.0.0-beta1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 if (!defined('IS_ADMIN_FLAG')) {
     die('Illegal Access');
@@ -165,7 +166,7 @@ if (defined('MODULE_ORDER_TOTAL_GV_SHOW_QUEUE_IN_ADMIN') && MODULE_ORDER_TOTAL_G
 ?>
 <!-- All HEADER_ definitions in the columns below are defined in includes/languages/lang.english.php //-->
   <div class="row">
-    <div class="col-xs-8 col-sm-3" id="adminHeaderLogo">
+    <div class="col-xs-8 col-sm-3 noprint" id="adminHeaderLogo">
         <?php echo '<a href="' . zen_href_link(FILENAME_DEFAULT) . '">' . zen_image(DIR_WS_IMAGES . HEADER_LOGO_IMAGE, HEADER_ALT_TEXT, HEADER_LOGO_WIDTH, HEADER_LOGO_HEIGHT) . '</a>'; ?>
     </div>
 
@@ -225,6 +226,29 @@ if (defined('MODULE_ORDER_TOTAL_GV_SHOW_QUEUE_IN_ADMIN') && MODULE_ORDER_TOTAL_G
     </div>
     <div class="col-xs-12 col-sm-12 col-md-4 col-lg-4 noprint">
         <ul class="nav nav-pills upperMenu">
+            <li><a href="<?php echo zen_href_link(FILENAME_BASE8_CONFIGURATION, 'gID=' . '50'); ?>" class="headerLink">
+        <?php if (BASE8_ADMIN_TOOLS == 'Show' || BASE8_ADMIN_TOOLS_LIVE == 'Show') { echo zen_image(DIR_WS_IMAGES . 'icon_status_twitched.png', IMAGE_ICON_STATUS_ON).'&nbsp;'; }
+				// display button status to ensure admin tools are not left ON the live site
+        echo 'Base 8';
+
+        if (BASE8_MASTER_SWI == 'ON') { // Base8_Obsidian for ZC-2.0.1 ?>
+                <i class="fa fa-square fa-lg txt-status-on" title="<?php echo IMAGE_ICON_STATUS_ON; ?>"></i>
+        <?php } else { ?>
+                <i class="fa fa-square fa-lg txt-status-off" title="<?php echo IMAGE_ICON_STATUS_OFF; ?>"></i>
+        <?php } ?></a>
+            </li>
+
+            <li><a href="<?php echo zen_href_link(FILENAME_WS_PRO, 'gID=' . '41'); ?>" class="headerLink">
+        <?php if (WS_PRO_ADMIN_TOOLS == 'Show' || WS_PRO_ADMIN_TOOLS_LIVE == 'Show') { echo zen_image(DIR_WS_IMAGES . 'icon_status_twitched.png', IMAGE_ICON_STATUS_ON).'&nbsp;'; }
+
+        echo 'wsPRO'; // [Obsidian]
+
+        if (WS_PRO_MASTER_SWI == 'ON') { // Base8_wsPRO for ZC-2.0.1 ?>
+                <i class="fa fa-square fa-lg txt-status-on" title="<?php echo IMAGE_ICON_STATUS_ON; ?>"></i>
+        <?php } else { ?>
+                <i class="fa fa-square fa-lg txt-status-off" title="<?php echo IMAGE_ICON_STATUS_OFF; ?>"></i>
+        <?php } ?></a>
+            </li>
             <li><a href="<?php echo zen_href_link(FILENAME_DEFAULT, '', 'NONSSL'); ?>" class="headerLink"><?php echo HEADER_TITLE_TOP; ?></a></li>
             <li><a href="<?php echo zen_catalog_href_link(FILENAME_DEFAULT); ?>" class="headerLink" rel="noopener" target="_blank"><?php echo HEADER_TITLE_ONLINE_CATALOG; ?></a></li>
             <li><a href="https://www.zen-cart.com/forum" class="headerLink" rel="noopener" target="_blank"><?php echo HEADER_TITLE_SUPPORT_SITE; ?></a></li>

@@ -6,6 +6,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: neekfenwick 2023 Dec 09 New in v2.0.0-alpha1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 
 namespace Zencart\Search;
@@ -239,7 +240,9 @@ class Search extends \base
 
         $from_str = "FROM (" . TABLE_PRODUCTS . " p
                     LEFT JOIN " . TABLE_MANUFACTURERS . " m
-                    USING(manufacturers_id), " . TABLE_PRODUCTS_DESCRIPTION . " pd, " . TABLE_CATEGORIES . " c, " . TABLE_PRODUCTS_TO_CATEGORIES . " p2c )";
+                    USING(manufacturers_id), " . TABLE_PRODUCTS_DESCRIPTION . " pd, " . TABLE_CATEGORIES . " c, " . TABLE_PRODUCTS_TO_CATEGORIES . " p2c 
+                    " . ($_SESSION['prod_ws_rt_switch'] ?? '') ."
+                    )";
 
         if (ADVANCED_SEARCH_INCLUDE_METATAGS == 'true') {
             $from_str .=

@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: piloujp 2023 May 26 Modified in v2.0.0-alpha1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 require('includes/application_top.php');
 
@@ -181,9 +182,11 @@ if ($action == 'preview') {
     <!-- header_eof //-->
 
     <!-- body //-->
-    <div class="container-fluid">
-      <h1><?php echo HEADING_TITLE; ?></h1>
-      <div class="row text-right">
+    <div class="container-fluid BlackRaven">
+      <h1 class="BlackRaven"><?php echo HEADING_TITLE; ?></h1>
+      
+<?php if ($action != 'preview') { // Base8_Obsidian for ZC-2.0.1 ?>
+      <div class="row text-right greyText">
           <?php
           // toggle switch for editor
           echo TEXT_EDITOR_INFO . zen_draw_form('set_editor_form', FILENAME_MAIL, '', 'get') . '&nbsp;&nbsp;' . zen_draw_pull_down_menu('reset_editor', $editors_pulldown, $current_editor_key, 'onChange="this.form.submit();"') .
@@ -192,12 +195,29 @@ if ($action == 'preview') {
           '</form>';
           ?>
       </div>
+<?php } ?>
       <div class="row"><?php echo zen_draw_separator('pixel_trans.gif', '100%', '1'); ?></div>
       <?php
       if (($action == 'preview') && isset($_POST['customers_email_address'])) {
         $audience_select = get_audience_sql_query(zen_db_input($_POST['customers_email_address']));
         $mail_sent_to = $audience_select['query_name'];
         ?>
+<div class="row">
+<?php 
+// bof Twitch Master Responsive Logo
+if (BASE8_MASTER_SWI == 'ON' && TWI_MASTER_LOGO_CONTROL_EMAIL == 'Show') { ?>
+<div class="col-sm-3 text-right"><?php echo TWI_TEXT_EMAIL_LOGO ?></div>
+<div class="col-sm-9"><?php echo zen_image(DIR_WS_IMAGES . HEADER_LOGO_IMAGE, HEADER_ALT_TEXT); ?> </div>
+<div class="row">&nbsp;</div>
+
+<?php } else { // no show email [stock] ?>
+
+<div class="col-sm-3 text-right"><?php echo TWI_TEXT_EMAIL_LOGO ?></div>
+<div class="col-sm-9"><?php echo TWI_MASTER_LOGO_CONTROL_EMAIL; ?> </div>
+<div class="row">&nbsp;</div>
+
+<?php } ?>
+</div>
         <div class="row">
           <div class="col-sm-3 text-right"><b><?php echo TEXT_CUSTOMER; ?></b></div>
           <div class="col-sm-9"><?php echo $mail_sent_to; ?></div>
@@ -251,7 +271,7 @@ if ($action == 'preview') {
             <button type="submit" name="back" value="back" class="btn btn-default"><?php echo IMAGE_BACK; ?></button>
           </div>
           <div class="col-sm-6 text-right">
-            <a href="<?php echo zen_href_link(FILENAME_MAIL, (isset($_GET['cID']) ? 'cID=' . (int)$_GET['cID'] : '') . (isset($_GET['customer']) ? '&customer=' . zen_output_string_protected(urldecode(str_replace("+", "%2B",urlencode($_GET['customer'])))) : '') . (isset($_GET['origin']) ? '&origin=' . zen_output_string_protected($_GET['origin']) : '')); ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a> <button type="submit" class="btn btn-primary"><?php echo IMAGE_SEND_EMAIL; ?></button>
+            <a href="<?php echo zen_href_link(FILENAME_MAIL, (isset($_GET['cID']) ? 'cID=' . (int)$_GET['cID'] : '') . (isset($_GET['customer']) ? '&customer=' . zen_output_string_protected(urldecode(str_replace("+", "%2B",urlencode($_GET['customer'])))) : '') . (isset($_GET['origin']) ? '&origin=' . zen_output_string_protected($_GET['origin']) : '')); ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a> <button type="submit" class="btn btn-primary"><?php echo IMAGE_SEND_EMAIL; ?></button>
           </div>
           <?php echo '</form>'; ?>
         </div>
@@ -320,8 +340,8 @@ if ($action == 'preview') {
           $origin = FILENAME_DEFAULT;
         }
         ?>
-        <div class="row text-right">
-          <button type="submit" class="btn btn-primary"><?php echo IMAGE_PREVIEW; ?></button> <a href="<?php echo zen_href_link($origin, (!empty($_GET['cID']) ? 'cID=' . (int)$_GET['cID'] : ''), $request_type); ?>" class="btn btn-default"><?php echo IMAGE_CANCEL; ?></a>
+        <div class="row text-center">
+          <button type="submit" class="btn btn-primary"><?php echo IMAGE_PREVIEW; ?></button> <a href="<?php echo zen_href_link($origin, (!empty($_GET['cID']) ? 'cID=' . (int)$_GET['cID'] : ''), $request_type); ?>" class="btn btn-default"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a>
         </div>
         <?php
       }

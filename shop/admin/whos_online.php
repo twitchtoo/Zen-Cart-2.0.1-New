@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: DrByte 2023 Dec 18 Modified in v2.0.0-alpha1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 // Default refresh interval (0=off).  NOTE: Using automated refresh may put you in breach of PCI Compliance
 $defaultRefreshInterval = 0;
@@ -79,9 +80,9 @@ $listingURL = zen_href_link(FILENAME_WHOS_ONLINE, zen_get_all_get_params(['q', '
     <!-- header //-->
     <?php require(DIR_WS_INCLUDES . 'header.php'); ?>
     <!-- header_eof //-->
-    <div class="container-fluid">
+    <div class="container-fluid BlackRaven">
       <!-- body //-->
-      <h1 class="pageHeading"><?php echo HEADING_TITLE; ?></h1>
+      <h1 class="pageHeading BlackRaven"><?php echo HEADING_TITLE; ?></h1>
 
       <!-- body_text //-->
       <div class="row">

@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: Steve 2023 Jul 23 Modified in v2.0.0-alpha1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 if (!defined('IS_ADMIN_FLAG')) {
   die('Illegal Access');
@@ -13,11 +14,14 @@ if (empty($products_description)) $products_description = [];
 if (empty($products_name)) $products_name = [];
 if (empty($products_url)) $products_url = [];
 
+
 if (!empty($_POST)) {
   $pInfo = new objectInfo($_POST);
   $products_name = $_POST['products_name'];
   $products_description = $_POST['products_description'];
   $products_url = $_POST['products_url'];
+  
+  
   foreach ($products_url as &$url){ // remove protocol
       $url = str_replace(array('http://', 'https://'), '', $url);
   }
@@ -39,10 +43,11 @@ if (!empty($_POST)) {
     $products_url[$prod['language_id']] = $prod['products_url'];
   }
 }
-
-$form_action = (isset($_GET['pID'])) ? 'update_product' : 'insert_product';
 ?>
-<div class="container-fluid">
+
+<?php $form_action = (isset($_GET['pID'])) ? 'update_product' : 'insert_product'; ?>
+
+<div class="container-fluid BlackRaven">
     <?php
     if (!isset($_GET['read']) || ($_GET['read'] !== 'only')) {
       echo zen_draw_form($form_action, FILENAME_PRODUCT, 'cPath=' . $cPath . (isset($_GET['pID']) ? '&pID=' . $_GET['pID'] : '') . '&action=' . $form_action . (isset($_GET['page']) ? '&page=' . $_GET['page'] : ''), 'post', 'enctype="multipart/form-data"');
@@ -53,19 +58,30 @@ $form_action = (isset($_GET['pID'])) ? 'update_product' : 'insert_product';
         $pInfo->products_name = zen_get_products_name($pInfo->products_id, $languages[$i]['id']);
         $pInfo->products_description = zen_get_products_description($pInfo->products_id, $languages[$i]['id']);
         $pInfo->products_url = zen_get_products_url($pInfo->products_id, $languages[$i]['id']);
+
+      
       } else {
         $pInfo->products_name = zen_db_prepare_input($products_name[$languages[$i]['id']]);
         $pInfo->products_description = zen_db_prepare_input($products_description[$languages[$i]['id']]);
         $pInfo->products_url = zen_db_prepare_input($products_url[$languages[$i]['id']]);
+        
+      
       }
 
       if (isset($_GET['pID'])) {
         $specials_price = zen_get_products_special_price($_GET['pID']);
       }
       ?>
-<div class="row table-bordered">
-    <div class="row"><?php echo zen_draw_separator('pixel_trans.gif', '1', '10'); ?></div>
-    <div class="row img">
+
+    <div class="row">
+        <p class="col-sm-4 control-label text-right"><?php echo zen_image(DIR_WS_CATALOG_LANGUAGES . $languages[$i]['directory'] . '/images/' . $languages[$i]['image'], $languages[$i]['name']) ?></p>
+        <div class="col-sm-9 col-md-6 pageHeading BlackRaven">
+          <?php echo zen_output_string_protected($pInfo->products_name); ?>
+      </div></div>
+
+    <div class="row">
+        <p class="col-sm-4 control-label text-right"></p>
+        <div class="col-sm-9 col-md-6">
         <?php
 //auto replace with defined missing image
         if (isset($_POST['products_image_manual']) && $_POST['products_image_manual'] != '') {
@@ -73,38 +89,60 @@ $form_action = (isset($_GET['pID'])) ? 'update_product' : 'insert_product';
           $pInfo->products_name = $products_image_name;
         }
         if ((isset($_POST['image_delete']) && $_POST['image_delete'] == '1') || ($products_image_name == '' && PRODUCTS_IMAGE_NO_IMAGE_STATUS == '1')) {
-          echo zen_image(DIR_WS_CATALOG_IMAGES . PRODUCTS_IMAGE_NO_IMAGE, $pInfo->products_name, SMALL_IMAGE_WIDTH, SMALL_IMAGE_HEIGHT, 'class="img-thumbnail pull-right"');
+          echo zen_image(DIR_WS_CATALOG_IMAGES . PRODUCTS_IMAGE_NO_IMAGE, $pInfo->products_name, SMALL_IMAGE_WIDTH, SMALL_IMAGE_HEIGHT, 'class="img-thumbnail pull-left"');
         } else {
-          echo zen_image(DIR_WS_CATALOG_IMAGES . $products_image_name, $pInfo->products_name, SMALL_IMAGE_WIDTH, SMALL_IMAGE_HEIGHT, 'class="img-thumbnail pull-right"');
+          echo zen_image(DIR_WS_CATALOG_IMAGES . $products_image_name, $pInfo->products_name, SMALL_IMAGE_WIDTH, SMALL_IMAGE_HEIGHT, 'class="img-thumbnail pull-left"');
         }
-        echo str_replace('src="images/', 'src="' . DIR_WS_CATALOG_IMAGES, $pInfo->products_description);
         ?>
+    </div></div>
+<br>
+
+<div class="row BlackRaven">
+<?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_WS_RT_PCONTROL == 'Show') { ?>
+        <div class="row p_grey_owl DarkBack">
+        <?php echo zen_display_grey_owl($pInfo->product_ws_rt_switch); // .$pInfo->product_ws_rt_switch; // Raven preview ws_rt group name.number?>
     </div>
+<?php } ?>
+</div>
+
+<div id="zoomBlock" class="largeRavenFont">
+<div class="row">&nbsp;</div>
+
+        <div class="row">
+        <p class="col-sm-4 control-label text-right"><?php echo TEXT_PRODUCTS_DESCRIPTION; ?></p>
+        <div class="col-sm-9 col-md-6">
+        <?php echo str_replace('src="images/', 'src="' . DIR_WS_CATALOG_IMAGES, $pInfo->products_description); ?>
+        </div></div>
+
     <?php
     if ($pInfo->products_url) {
       ?>
-      <div class="row"><?php echo zen_draw_separator('pixel_trans.gif', '1', '10'); ?></div>
-      <div class="row"><?php echo sprintf(TEXT_PRODUCT_MORE_INFORMATION, $pInfo->products_url); ?></div>
+        <div class="row">
+        <p class="col-sm-4 control-label text-right"><?php echo TEXT_PRODUCTS_URL; ?></p>
+        <div class="col-sm-9 col-md-6">
+        <?php echo sprintf(TEXT_PRODUCT_MORE_INFORMATION, $pInfo->products_url); ?>
+        </div></div>
       <?php
     }
     ?>
-    <div class="row"><?php echo zen_draw_separator('pixel_trans.gif', '1', '10'); ?></div>
+        <div class="row">
+        <p class="col-sm-4 control-label text-right"><?php echo TEXT_PRODUCTS_DATE_AVAILABLE; ?></p>
     <?php
     if ($pInfo->products_date_available > date('Y-m-d')) {
       ?>
-      <div class="row"><?php echo sprintf(TEXT_PRODUCT_DATE_AVAILABLE, zen_date_long($pInfo->products_date_available)); ?></div>
+      <div class="col-sm-9 col-md-6"><?php echo sprintf(TEXT_PRODUCT_DATE_AVAILABLE, zen_date_long($pInfo->products_date_available)); ?></div>
       <?php
     } else {
       ?>
-      <div class="row"><?php echo sprintf(TEXT_PRODUCT_DATE_ADDED, zen_date_long($pInfo->products_date_added)); ?></div>
+      <div class="col-sm-9 col-md-6"><?php echo sprintf(TEXT_PRODUCT_DATE_ADDED, zen_date_long($pInfo->products_date_added)); ?></div>
       <?php
     }
     ?>
-    <div class="row"><?php echo zen_draw_separator('pixel_trans.gif', '1', '10'); ?></div>
+    
 </div>
-<div class="row"><?php echo zen_draw_separator('pixel_trans.gif', '5', '10'); ?></div>
+
     <?php
-  }
+  } // languages loop ends
 
   if (isset($_GET['read']) && ($_GET['read'] == 'only')) {
     if (isset($_GET['origin'])) {
@@ -156,7 +194,7 @@ $form_action = (isset($_GET['pID'])) ? 'update_product' : 'insert_product';
         <?php
       }
       ?>
-      <a href="<?php echo zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING, 'cPath=' . $cPath . (isset($_GET['pID']) ? '&pID=' . $_GET['pID'] : '') . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '') . (isset($_GET['search']) ? '&search=' . $_GET['search'] : '')); ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a>
+      <a href="<?php echo zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING, 'cPath=' . $cPath . (isset($_GET['pID']) ? '&pID=' . $_GET['pID'] : '') . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '') . (isset($_GET['search']) ? '&search=' . $_GET['search'] : '')); ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a>
     </div>
       <?php
   }
@@ -165,3 +203,5 @@ $form_action = (isset($_GET['pID'])) ? 'update_product' : 'insert_product';
   }
   ?>
 </div>
+</div> <!-- zoomBlock ends -->
+<?php // } // Raven // stock code ends not in use on doc_gen ?>

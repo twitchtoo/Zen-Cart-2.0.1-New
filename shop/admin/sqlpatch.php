@@ -4,6 +4,8 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: DrByte 2024 Mar 09 Modified in v2.0.0-rc2 $
+ * Base8_Obsidian for ZC-2.0.1
+/*
  */
 require('includes/application_top.php');
 
@@ -815,24 +817,28 @@ if (!empty($action)) {
       <!-- header //-->
       <?php require(DIR_WS_INCLUDES . 'header.php'); ?>
       <!-- header_eof //-->
-      <div class="container-fluid">
+      <div class="container-fluid BlackRaven">
         <!-- body //-->
 
-        <h1 class="pageHeading"><?php echo HEADING_TITLE; ?></h1>
+        <h1 class="pageHeading BlackRaven"><?php echo HEADING_TITLE; ?></h1>
+<?php // Base8_wsPRO for ZC-2.0.1
+if (WS_PRO_ADMIN_TOOLS == 'Show') { echo '<div align="center"> <a href="' . zen_href_link(FILENAME_WS_PRO, 'gID=' . '41') . '" class="btn btn-primary" align="center" role="button">wsPRO</a> </div><br/>'; } ?>
+<?php // Base8_Obsidian for ZC-2.0.1
+if (BASE8_ADMIN_TOOLS == 'Show') { echo '<div align="center"> <a href="' . zen_href_link(FILENAME_BASE8_CONFIGURATION, 'gID=' . '50') . '" class="btn btn-primary" align="center" role="button">Base8</a> </div><br/>'; } ?>
           <div class="row">
-              <div class="col-sm-12"><?php echo HEADING_INFO; ?></div>
+              <div class="col-sm-12 text-center"><?php echo HEADING_INFO; ?></div>
           </div>
         <div class="row">
-          <div class="col-sm-12 text-danger font-weight-bold"><?php echo HEADING_WARNING; ?></div>
+          <div class="col-sm-12 text-danger font-weight-bold text-center BlackRaven"><?php echo HEADING_WARNING; ?></div>
         </div>
         <?php
         if ($action == 'execute' && !empty($_POST['query_string'])) {
           ?>
           <div class="row">
-            <div class="col-sm-12 text-danger"><strong><?php echo TEXT_QUERY_RESULTS; ?></strong></div>
+            <div class="col-sm-12 text-danger text-center BlackRaven"><strong><?php echo TEXT_QUERY_RESULTS; ?></strong></div>
           </div>
           <div class="row">
-            <div class="col-sm-12 text-danger"><?php echo nl2br(zen_output_string_protected(preg_replace('~<br[ /]*>~', "\n", $query_results['string']))); ?></div>
+            <div class="col-sm-12 text-danger text-center BlackRaven"><?php echo nl2br(zen_output_string_protected(preg_replace('~<br[ /]*>~', "\n", $query_results['string']))); ?></div>
           </div>
           <?php
         }
@@ -844,12 +850,12 @@ if (!empty($action)) {
           <div class="col-sm-9 col-md-6"><?php echo zen_draw_textarea_field('query_string', 'soft', '80', '10', '', 'id="query_string" class="form-control noEditor"', false); ?></div>
         </div>
         <div class="form-group">
-          <div class="col-sm-12 text-right"><button type="submit" class="btn btn-primary"><?php echo IMAGE_SEND; ?></button></div>
+          <div class="col-sm-12 text-center"><button type="submit" class="btn btn-primary"><?php echo IMAGE_SEND; ?></button></div>
         </div>
         <?php echo '</form>'; ?>
 
         <div class="row">
-          <div class="col-sm-12 text-danger"><?php echo HEADING_WARNING_INSTALLSCRIPTS; ?></div>
+          <div class="col-sm-12 text-danger text-center BlackRaven"><?php echo HEADING_WARNING_INSTALLSCRIPTS; ?></div>
         </div>
         <div class="row">&nbsp;</div>
         <?php echo zen_draw_form('getqueryfile', FILENAME_SQLPATCH, 'action=uploadquery' . (($debug == true) ? '&debug=ON' : '') . (($skip_stripslashes == true) ? '&keepslashes=1' : ''), 'post', 'enctype="multipart/form-data" class="form-horizontal"'); ?>
@@ -863,7 +869,7 @@ if (!empty($action)) {
           <div class="col-sm-9 col-md-6"><?php echo zen_draw_file_field('sql_file', '', 'class="form-control" id="sql_file"'); ?></div>
         </div>
         <div class="form-group">
-          <div class="col-sm-12 text-right"><button type="submit" class="btn btn-primary"><?php echo IMAGE_UPLOAD; ?></button></div>
+          <div class="col-sm-12 text-center"><button type="submit" class="btn btn-primary"><?php echo IMAGE_UPLOAD; ?></button></div>
         </div>
   <?php echo '</form>'; ?>
 

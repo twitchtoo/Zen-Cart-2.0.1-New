@@ -3,6 +3,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: Scott Wilson 2024 Apr 07 Modified in v2.0.1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 
 body {
@@ -44,7 +45,7 @@ h6, .h6 {
 }
 
 a {
-    color: #0000ff;
+    color: #3F3F3F; /* Raven stock #0000ff */
     text-decoration: none;
 }
 
@@ -81,8 +82,8 @@ td.main {
 }
 
 a:hover {
-    color: #0000ff;
-    text-decoration: underline;
+    color: #AFBBA0; /* Raven stock #0000ff */
+    text-decoration: none;
 }
 
 a.headerLink:link {
@@ -181,7 +182,7 @@ a.splitPageLinkCurrent {
 }
 
 body {
-    background-color: #ffffff;
+    background-color: #595959; /* Base8_Obsidian for ZC-2.0.1 Raven stock Body Background #ffffff */
     color: #333333;
 }
 
@@ -471,7 +472,7 @@ tr.attributeBoxContent {
 }
 
 div.copyrightrow {
-    background: #ffffff;
+    /* background: #ffffff; */
     clear: both;
     font-size: 9px;
     padding: 25px;
@@ -489,7 +490,7 @@ div.header {
 }
 
 div.warrantyrow {
-    background: #ffffff;
+    /* background: #ffffff; */
     clear: both;
     font-size: 9px;
     text-align: center;
@@ -952,4 +953,12 @@ tbody>tr>td.align-bottom {
 .mt-5 {
     margin-top: 3rem !important;
 }
+
+
+/* Force text to be visible in CKEditor 5 */
+.ck-editor__editable {
+    color: #000000 !important; /* Sets text to black */
+    background-color: #ffffff !important; /* Sets background to white */
+}
+
 /**/

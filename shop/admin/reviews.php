@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: neekfenwick 2023 Dec 09 Modified in v2.0.0-alpha1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 require 'includes/application_top.php';
 
@@ -87,8 +88,8 @@ if (!empty($action)) {
     <!-- header_eof //-->
 
     <!-- body //-->
-    <div class="container-fluid">
-      <h1><?php echo HEADING_TITLE; ?></h1>
+    <div class="container-fluid BlackRaven">
+      <h1 class="BlackRaven"><?php echo HEADING_TITLE; ?></h1>
       <!-- body_text //-->
       <?php
       if ($action == 'edit' || $action == 'preview') {
@@ -168,7 +169,7 @@ if (!empty($action)) {
           <div class="form-group">
             <div class="col-sm-12 text-right">
               <?php echo zen_draw_hidden_field('reviews_id', $rInfo->reviews_id); ?>
-              <button type="submit" class="btn btn-primary"><?php echo IMAGE_UPDATE; ?></button>&nbsp;<a href="<?php echo zen_href_link(FILENAME_REVIEWS, ($currentPage != 0 ? 'page=' . $currentPage . '&' : '') . ($status != 0 ? 'status=' . $status . '&' : '') . 'rID=' . $_GET['rID']); ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a>
+              <button type="submit" class="btn btn-primary"><?php echo IMAGE_UPDATE; ?></button>&nbsp;<a href="<?php echo zen_href_link(FILENAME_REVIEWS, ($currentPage != 0 ? 'page=' . $currentPage . '&' : '') . ($status != 0 ? 'status=' . $status . '&' : '') . 'rID=' . $_GET['rID']); ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a>
             </div>
           </div>
           <?php echo '</form>'; ?>
@@ -390,7 +391,7 @@ if (!empty($action)) {
                 $contents = array('form' => zen_draw_form('reviews', FILENAME_REVIEWS, ($currentPage != 0 ? 'page=' . $currentPage . '&' : '') . ($status != 0 ? 'status=' . $status . '&' : '') . 'action=deleteconfirm') . zen_draw_hidden_field('rID', $rInfo->reviews_id));
                 $contents[] = array('text' => TEXT_INFO_DELETE_REVIEW_INTRO);
                 $contents[] = array('text' => '<b>' . $rInfo->products_name . '</b>');
-                $contents[] = array('align' => 'text-center', 'text' => '<button type="submit" class="btn btn-danger">' . IMAGE_DELETE . '</button> <a href="' . zen_href_link(FILENAME_REVIEWS, ($currentPage != 0 ? 'page=' . $currentPage . '&' : '') . ($status != 0 ? 'status=' . $status . '&' : '') . 'rID=' . $rInfo->reviews_id) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>');
+                $contents[] = array('align' => 'text-center', 'text' => '<button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i>&nbsp;' . IMAGE_DELETE . '</button> <a href="' . zen_href_link(FILENAME_REVIEWS, ($currentPage != 0 ? 'page=' . $currentPage . '&' : '') . ($status != 0 ? 'status=' . $status . '&' : '') . 'rID=' . $rInfo->reviews_id) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>');
                 break;
               default:
                 if (isset($rInfo) && is_object($rInfo)) {
@@ -422,7 +423,7 @@ if (!empty($action)) {
             ?>
           </div>
         </div>
-        <div class="row">
+        <div class="row WhiteRaven">
           <table class="table">
             <tr>
               <td><?php echo $reviews_split->display_count($reviews_query_numrows, MAX_DISPLAY_SEARCH_RESULTS, $_GET['page'], TEXT_DISPLAY_NUMBER_OF_REVIEWS); ?></td>

@@ -1,0 +1,277 @@
+/**
+ * All Twitch Modules CSS Master for ZC-2.0.1
+ *
+ * Twitch Base8 Admin eye saving colour changes should be reversed before release
+ * -> body {  stylesheet.css
+        background-color: #737373;
+ */
+
+/* bof Twitch TAP Thumb */
+.tapButton_LIVE {
+
+    }
+.tapButton_HOME {
+    text-align: left; 
+    font-weight: normal; 
+    background: #FFF; 
+    display: inline-block;
+    margin: 0 0 .5em 0;
+    padding: .5em;
+    border-radius: 1em 1em 1em 0;
+    }
+.tapButton_HOME a {
+    font-size: 1.3em; 
+    color: #666;
+    text-decoration: none;
+    padding: .5em;
+    }
+.tapButton_HOME a:hover {
+    color: #000; 
+/*    background: #D7D6CC; 
+    border: thin solid #333; */
+    padding: .5em;
+    text-decoration: none;
+    }
+
+.TAP_attIMG {
+    text-align: left;
+    display: inline-block;
+    margin: 0 .5em;
+    }
+
+.TAP_catIMG {
+    text-align: left;
+    display: inline-block;
+    margin: 0 .5em;
+    }
+
+.TAP_catText {
+    text-align: left;
+    display: inline-block;
+    margin: 0 .5em;
+    font-weight:bold;
+    font-size: 1.5em;
+    line-height: 1.1;
+    }
+
+
+.TAP_alert {color: darkred;}
+/* eof Twitch TAP Thumb */
+.TAP_green {color: green;}
+
+
+
+
+
+/* bof  Base7 Base8 conversion area  -- > Twitch Admin CSS Advanced Adds*/
+
+/* Twitch Admin Breadcrumbs */
+.twiButton_HOME a{
+    text-align: center; 
+    font-size: 1em; 
+    font-weight: normal; 
+    color: #666; 
+    background: #FFF; 
+    display:inline-block; 
+    width: 35%; 
+    border: thin solid #333; 
+    text-decoration:none;
+    padding: .5em;
+    
+    }
+.twiButton_HOME a:hover {
+    color: #FFF; 
+    background: #666;
+    }
+    
+/* eof Twitch Admin CSS Advanced Adds */
+
+#TwitchWSAccSwitch {padding: .5em;}
+
+.redAlert {color: #8b0000;}
+
+/* Twitch WS|RT Product Control Switch */
+.twitch_ws_rt_switch {
+	color: #ffffff;
+	font-weight: normal;
+    padding: .5em;
+}
+.twitch_ws_rt_switch_set {
+	color: #CCCCCC;
+	font-weight: normal;
+}
+.twitch_ws_rt_blue {
+	color: #3366CC;
+	font-weight: bold;
+}
+
+/* Twitch margin Calculator */
+#twiMarginCal_table td{padding: .5em;}
+.textLTbrn {color: #A69B89;}
+.marCal_border {border: solid thin #444;}
+
+
+/* Twitch Order Processing Pick List  */
+.twi_opMatch {
+    background-color: beige;
+}
+.twi_opProducts {
+    background-color: #CBD507;
+}
+/* Twitch Admin Breadcrumbs */
+.twiButton_HOME a{
+    text-align: center; 
+    font-size: 1em; 
+    font-weight: normal; 
+    color: #666; 
+    background: #FFF; 
+    display:inline-block; 
+    width: 35%; 
+    border: thin solid #333; 
+    text-decoration:none;
+    padding: .5em;
+    
+    }
+.twi_ooProducts {
+    background-color: #A69B89;
+	}
+.twiButton_HOME a:hover {
+    color: #FFF; 
+    background: #666;
+    }
+.twi_opProducts_quantity {
+    font-size: 2.4em;
+    background-color: #64BC1E;
+    color: white;
+    width: 2em;
+}
+.twi_opMatch_quantity {
+    font-size: 2em;
+    background-color: green;
+    color: white;
+}
+.twi_opProducts_orderTotal {
+    font-size: 1.2em;
+    font-weight: bold;
+    line-height: 1.5em;
+    border: .3em solid #64BC1E;
+    border-radius: 1em;
+    background-color: #FFFFFF;
+    color: #23272B;
+}
+
+#twiOrdersPro {
+    text-align: center;
+    background-color: #E7E6E0;
+}
+.btn-dark {
+  color: #fff;
+  background-color: #343a40;
+  border-color: #343a40;
+}
+
+.btn-dark:hover {
+  color: #fff;
+  background-color: #23272b;
+  border-color: #1d2124;
+}
+
+.btn-dark:focus, .btn-dark.focus {
+  box-shadow: 0 0 0 0.2rem rgba(82, 88, 93, 0.5);
+}
+
+#loginBlock {background-repeat: repeat; background-image: url("../../images/index/wood_texture.jpg"); background-size: cover; width:100%!important;}
+#headerBlock {/* background: #000; */ background-repeat: repeat; background-image: url("../../images/index/wood_texture.jpg"); background-size: cover; width:100%!important; }
+/* bof Twitch Admin CSS Advanced Adds Base7 Base8 conversion area */
+
+/* Base8_wsPRO for ZC-2.0.1 */
+.logic_block_right {float: right;}
+.logic_block{border: solid .3em #FFF; padding: .5em; background: #E7E6DF;}
+
+.twitch_ws_rt_orange {color: #CC7F11; font-weight: bold;}
+.twitch_ws_rt_oranger {color: #D9534F; font-weight: bold;}
+.twitch_ws_rt_red {color: #D41919; font-weight: normal;}
+.twitch_ws_rt_green {color: #209C0F; font-weight: bold;}
+.twitch_ws_rt_blue {color: #3366CC; font-weight: bold;}
+.twitch_ws_rt_purple {color: #57337A; font-weight: bold;}
+
+.twi_alert {margin: 0 auto; width: 100%; text-align: center; color: #E7E6E0; text-decoration: none;}
+.twi_alert a {color: #E7E6E0; text-decoration: none;}
+a.twi_alert_red, .twi_alert_red {color: #D41919; text-decoration: none;}
+a.twi_alert_red:hover {color: grey; text-decoration: none;}
+
+.p_grey_owl {color: #000000;font-size: 1.2em;font-weight: bold; background: #D7D6CC; border: solid .3em #55688A; padding: .5em; line-height: 1.5em; text-align: center;}
+.greyText {color: #999; text-decoration: none;}
+
+.control-label_left {text-align:left;}
+
+.dataTableContent_MasterSwi {background: #65744F; color: #FFF; font-weight:bold;}
+.dataTableContent_MasterSwi_OFF {background: darkred; color:white;}
+
+.adminTEXTTiered {color:#337AB7;}
+.adminTEXTShow {color: #65744F;}
+
+
+.panel-default, .header { border-radius: 1em 1em 0 0 !important; }
+table { border-collapse: separate !important;
+        border: .3em solid transparent !important;
+        border-radius: 1em 1em 0 0; 
+        background-color: #E7E6E0;
+      } /* all admin tables border colour and rounded */
+.table tr td { border-top: none !important; } /* Raven overwrite default bootstrap line */
+
+.display_count_links {background-color: #E7E6E0; padding: 0.2em 0;}
+
+
+.twi_top {margin: 0 auto; width: 100%; text-align: center; color: #E7E6E0; text-decoration: none;}
+.twi_top a {color: #E7E6E0; text-decoration: none;}
+
+.BlackRaven {color: #E7E6E0;}
+.BlackRaven.heading {font-size:1.3em; font-weight:bold;}
+
+.WhiteRaven {color: #333333;}
+.WhiteRaven.heading {font-size:1.3em; font-weight:bold;}
+
+.largeRavenFont {font-size:1.3em;}
+.boldRavenFont {font-weight:bold;}
+
+.table_twitched {color:#333333; background-color:#E7E6E0;}
+.table_twitched img { border-radius: 1em; } 
+.LightBack {background-color:#E7E6E0;}
+.DarkBack {background-color:#595959;}
+.disabled_grey {background-color:#B6B6B6 !important;}
+
+.category-listing-row.disabled_grey {
+    opacity: 0.65;
+    /* Optional: ensures background and borders also look disabled */
+    filter: alpha(opacity=65); /* For older IE support */
+}
+.product-listing-row.disabled_grey {
+    opacity: 0.65;
+    /* Optional: ensures background and borders also look disabled */
+    filter: alpha(opacity=65); /* For older IE support */
+}
+
+#attribute_legend {width: 80%;margin:0 auto; background-color:#999999; text-align:center; }
+
+/* Raven testing */
+.twitch_margin {margin:0 auto; background-color: #000; /* text-align:center; */}
+.twitch_margin_centered {margin:0 auto; background-color: #000; text-align:center; }
+.waffles {float: right;}
+
+
+.dataTableContent img { border-radius: 1em; }
+.downEh { vertical-align: bottom !important; }
+.thebottomLine { border:.3em solid transparent; }
+
+.Fleft {float: left;}
+.Fright {float: right;}
+
+.Tleft {text-align: left;}
+.Tright {text-align: right;}
+
+.SomePadding {padding: .5em; border-radius: .3em;}
+#store_managerBlock, eh_class {margin: 0 auto; text-align: center;}
+/* Base8_wsPRO for ZC-2.0.1 */
+
+

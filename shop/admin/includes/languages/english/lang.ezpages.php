@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: Scott C Wilson 2022 Nov 13 Modified in v1.5.8a $
+ 
 */
 
 $define = [
@@ -61,6 +62,11 @@ $define = [
     'TEXT_SORT_PAGE_ID_TITLE' => 'Page ID, Title',
     'TEXT_PAGE_TITLE' => 'Title:',
     'TEXT_WARNING_MULTIPLE_SETTINGS' => 'WARNING: Multiple Link Definition',
+    
+    'TEXT_EZ_META_TAGS_TITLE' => 'Meta Tag Title:',
+    'TEXT_EZ_META_TAGS_DESC' => 'Meta Tag Description:',
+    'TEXT_EZ_META_TAGS_KEYWORDS' => 'Meta Tag Keywords:',
+
 ];
 
 return $define;

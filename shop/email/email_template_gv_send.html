@@ -1,3 +1,4 @@
+<!doctype html>
 <html>
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=$CHARSET"/>
@@ -15,7 +16,8 @@ $EMAIL_COMMON_CSS
 
   <!-- Header Section -->
   <div class="header">
-    <img src="$EMAIL_LOGO_FILE" alt="$EMAIL_LOGO_ALT_TEXT" title="$EMAIL_LOGO_ALT_TEXT" width="$EMAIL_LOGO_WIDTH" height="$EMAIL_LOGO_HEIGHT" border="0"/>
+    <!-- <img src="$EMAIL_LOGO_FILE" alt="$EMAIL_LOGO_ALT_TEXT" title="$EMAIL_LOGO_ALT_TEXT" width="$EMAIL_LOGO_WIDTH" height="$EMAIL_LOGO_HEIGHT" border="0"/> -->
+    $THE_EMAIL_LOGO
     $EXTRA_HEADER_INFO
   </div>
 
@@ -23,14 +25,21 @@ $EMAIL_COMMON_CSS
   <!-- Content Section -->
   <div class="content">
     <div><img src="email/gv.gif" width="100" height="80"><span class="gv-amount">$EMAIL_GV_AMOUNT</span> - <span class="gv-code">$GV_REDEEM_CODE</span></div>
+	<br/>
     <div class="store-name">$EMAIL_STORE_NAME</div>
-    <div class="content-line">$EMAIL_GV_TEXT_HEADER $EMAIL_GV_AMOUNT</div>
+    <div class="content-line">$EMAIL_GV_TEXT_HEADER <strong>$EMAIL_GV_AMOUNT</strong></div>
+    <br/>
     <div class="content-line">$EMAIL_GV_FROM $EMAIL_GV_MESSAGE</div>
 
     <div class="content-line"><tt>$EMAIL_GV_SEND_TO</tt></div>
     <div class="content-line"><tt>$EMAIL_MESSAGE_HTML</tt></div>
+    <br/>
+   <hr />
+    <br/>
+    <div class="content-line">$GV_REDEEM_HOW<br />$GV_REDEEM_URL</div>
+    <br/>
    <hr/>
-    <div class="content-line">$GV_REDEEM_HOW<br>$GV_REDEEM_URL</div>
+    <br/>
     <div class="content-line">$EMAIL_GV_FIXED_FOOTER</div>
     <div class="content-line">$EMAIL_GV_SHOP_FOOTER</div>
   </div>

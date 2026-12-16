@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: neekfenwick 2023 Dec 09 Modified in v2.0.0-alpha1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 
   require 'includes/application_top.php';
@@ -190,13 +191,13 @@
 <!-- header_eof //-->
 
 <!-- body //-->
-<table>
+<table id="store_managerBlock">
   <tr>
 <!-- body_text //-->
     <td><table>
       <tr>
         <td class="pageHeading"><?php echo HEADING_TITLE; ?></td>
-        <td class="pageHeading"><?php echo zen_draw_separator('pixel_trans.gif', HEADING_IMAGE_WIDTH, HEADING_IMAGE_HEIGHT); ?></td>
+        
       </tr>
 
 <?php

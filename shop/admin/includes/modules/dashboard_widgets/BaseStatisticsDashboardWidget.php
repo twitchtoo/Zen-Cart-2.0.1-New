@@ -3,6 +3,7 @@
  * @copyright Copyright 2003-2022 Zen Cart Development Team
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: lat9 2022 May 05 Modified in v1.5.8-alpha $
+ * Base8_Obsidian for ZC-2.0.1
  */
 
 // to disable this module for everyone, uncomment the following "return" statement so the rest of this file is ignored
@@ -71,7 +72,7 @@ if ($result->RecordCount()) {
       <?php if (REVIEWS_APPROVAL == '1') { ?>
         <tr>
           <td><a href="<?php echo zen_href_link(FILENAME_REVIEWS, 'status=1'); ?>"><?php echo BOX_ENTRY_REVIEWS_PENDING; ?></a></td>
-          <td class="text-right"><?php echo $reviews_pending; ?></td>
+          <td class="text-right"><?php if ($reviews_pending >= 1) { echo '~ <b class="twitch_ws_rt_blue">'.$reviews_pending.'</b> ~'; } else { echo $reviews_pending; } ?></td>
         </tr>
       <?php } ?>
       <tr>

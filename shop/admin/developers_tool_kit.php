@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: proseLA 2023 Oct 24 Modified in v2.0.0-alpha1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 require('includes/application_top.php');
 
@@ -770,8 +771,8 @@ if ($found == false) {
     <?php
     echo $output;
     ?>
-    <div class="container-fluid">
-      <h1 class="pageHeading"><?php echo HEADING_TITLE; ?></h1>
+    <div class="container-fluid BlackRaven">
+      <h1 class="pageHeading BlackRaven"><?php echo HEADING_TITLE; ?></h1>
       <!-- body //-->
 
       <!-- body_text //-->
@@ -854,7 +855,7 @@ if ($found == false) {
                   }
                 }
                 ?>
-                <?php echo '<a href="' . zen_href_link(FILENAME_DEVELOPERS_TOOL_KIT) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>'; ?>
+                <?php echo '<a href="' . zen_href_link(FILENAME_DEVELOPERS_TOOL_KIT) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'; ?>
             </td>
           </tr>
           <tr class="infoBoxContent">

@@ -4,12 +4,18 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license https://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: proseLA 2023 Aug 19 Modified in v2.0.0-alpha1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 require('includes/application_top.php');
 // To override the $show_* or $attr_img_width values, see
 // https://docs.zen-cart.com/user/admin/site_specific_overrides/
+if (BASE8_MASTER_SWI == 'ON') {
+if (TWI_PIMAGE_INVOICE == 'Show') { $show_product_images = true; } else { $show_product_images = false; }
+if (TWI_AIMAGE_INVOICE == 'Show') { $show_attrib_images = true; } else { $show_attrib_images = false; }
+} else { // stock 
 $show_product_images = $show_product_images ?? true;
 $show_attrib_images =  $show_attrib_images ?? true;
+}
 $attr_img_width = $attr_img_width ?? '25';
 $show_product_tax = $show_product_tax ?? true;
 
@@ -38,6 +44,15 @@ if (isset($order->delivery['street_address']) && $order->billing['street_address
   $show_customer = true;
 }
 ?>
+<?php // Base8_Obsidian for ZC-2.0.1 - show the customer data
+if (BASE8_MASTER_SWI == 'ON' && TWI_SHOW_EXTRA_DELIVERY_INFO == 'Show') {
+// bof Twitch Delivery Information Additional Input Fields
+        $orders_history = $db->Execute("SELECT orders_status_id, date_added, twi_delivery_res_com, twi_delivery_date, twi_delivery_time, twi_delivery_phone, twi_delivery_card_message
+                                    FROM " . TABLE_ORDERS_STATUS_HISTORY . "
+                                    WHERE orders_id = '" . zen_db_input($oID) . "'
+                                    ORDER BY date_added");
+} // eof Twitch Delivery Information Additional Input Fields ?>
+
 <!doctype html>
 <html <?php echo HTML_PARAMS; ?>>
   <head>
@@ -47,7 +62,7 @@ if (isset($order->delivery['street_address']) && $order->billing['street_address
     </script>
   </head>
   <body>
-    <div class="container">
+    <div class="container table_twitched">
       <!-- body_text //-->
       <table class="table">
         <tr>
@@ -108,6 +123,34 @@ if (isset($order->delivery['street_address']) && $order->billing['street_address
               <tr>
                 <td class="main"><?php echo (!empty($order->delivery) ? zen_address_format($order->delivery['format_id'], $order->delivery, 1, '', '<br>') : TEXT_NONE); ?></td>
               </tr>
+<?php // Base8_Obsidian for ZC-2.0.1 - show the customer data
+if (BASE8_MASTER_SWI == 'ON' && TWI_SHOW_EXTRA_DELIVERY_INFO == 'Show') {
+// bof Twitch Delivery Information Additional Input Fields 
+// Redoc Note: Only commonly required information has been added to the invoice, To add see example below - twi_delivery_card_message ?>
+    <?php if (SHOW_DELIVERY_INFO_RES_COM == 'Show') { ?> <tr>
+           <td class="main"><?php echo RES_COM_TEXT_LABEL; ?></td>
+           <td class="deliveryText"><?php echo '<b>' . (empty($orders_history->fields['twi_delivery_res_com']) ? TEXT_NOT_SELECTED : nl2br('<b>' . zen_output_string_protected($orders_history->fields['twi_delivery_res_com']) . '</b>') . zen_draw_hidden_field('twi_delivery_res_com', $orders_history->fields['twi_delivery_res_com'])) . '</b>'; ?></td>
+           </tr> <?php } ?>
+           
+    <?php if (SHOW_DELIVERY_INFO_DATE == 'Show') { ?> <tr>
+           <td class="main"><?php echo DELIVERY_INFO_DATE_TEXT_LABEL; ?></td>
+           <td class="deliveryText"><?php echo '<b>' . (empty($orders_history->fields['twi_delivery_date']) ? TEXT_NOT_SELECTED : nl2br('<b>' . zen_output_string_protected($orders_history->fields['twi_delivery_date']) . '</b>') . zen_draw_hidden_field('twi_delivery_date', $orders_history->fields['twi_delivery_date'])) . '</b>'; ?></td>
+           </tr> <?php } ?>
+    <?php  if (SHOW_DELIVERY_INFO_TIMEAMPM == 'Show') { ?> <tr>
+           <td class="main"><?php echo DELIVERY_INFO_TIMEAMPM_TEXT; ?></td>
+           <td class="deliveryText"><?php echo '<b>' . (empty($orders_history->fields['twi_delivery_time']) ? TEXT_NOT_SELECTED : nl2br('<b>' . zen_output_string_protected($orders_history->fields['twi_delivery_time']) . '</b>') . zen_draw_hidden_field('twi_delivery_time', $orders_history->fields['twi_delivery_time'])) . '</b>'; ?></td>
+           </tr> <?php } ?>
+
+    <?php if (SHOW_DELIVERY_INFO_RECIPIENT_PHONE == 'Show') { ?> <tr>
+           <td class="main"><?php echo RECIPIENT_PHONE_TEXT_LABEL; ?></td>
+           <td class="deliveryText"><?php echo '<b>' . (empty($orders_history->fields['twi_delivery_phone']) ? TEXT_NOT_SELECTED : nl2br('<b>' . zen_output_string_protected($orders_history->fields['twi_delivery_phone']) . '</b>') . zen_draw_hidden_field('twi_delivery_phone', $orders_history->fields['twi_delivery_phone'])) . '</b>'; ?></td>
+           </tr> <?php } ?>
+    <?php  if (SHOW_DELIVERY_INFO_GIFT_MSG == 'Show') { ?> <tr>
+           <td class="main"><?php echo GIFT_MSG_TEXT_LABEL; ?></td>
+           <td class="deliveryText"><?php echo '<b>' . (empty($orders_history->fields['twi_delivery_card_message']) ? TEXT_NOT_SELECTED : nl2br('<b>' . zen_output_string_protected($orders_history->fields['twi_delivery_card_message']) . '</b>') . zen_draw_hidden_field('twi_delivery_card_message', $orders_history->fields['twi_delivery_card_message'])) . '</b>'; ?></td>
+           </tr> <?php } ?>
+<?php } // eof Twitch Delivery Information Additional Input Fields ?>
+
             </table>
           </td>
         </tr>
@@ -173,6 +216,12 @@ if (isset($order->delivery['street_address']) && $order->billing['street_address
 <?php if ($show_including_tax)  { ?>
             <th class="dataTableHeadingContent text-right"><?php echo TABLE_HEADING_PRICE_INCLUDING_TAX; ?></th>
 <?php } ?>
+
+            <?php // Base8_wsPRO for ZC-2.0.1
+            if (WS_PRO_MASTER_SWI == 'ON' && SHOW_MLIST_PRICE == 'Show' && SHOW_MLIST_PRICE_ADMIN_INVOICE == 'Show') { ?>
+            <th class="dataTableHeadingContent text-right"><?php echo TABLE_HEADING_PRODUCT_MLIST_PRICE; ?></th>
+            <?php } ?>
+
             <th class="dataTableHeadingContent text-right"><?php echo ($show_including_tax) ? TABLE_HEADING_TOTAL_EXCLUDING_TAX : TABLE_HEADING_TOTAL; ?></th>
 <?php if ($show_including_tax)  { ?>
             <th class="dataTableHeadingContent text-right"><?php echo TABLE_HEADING_TOTAL_INCLUDING_TAX; ?></th>
@@ -281,7 +330,7 @@ if (isset($order->delivery['street_address']) && $order->billing['street_address
                 ?>
               </td>
               <td class="dataTableContent">
-                <?php echo $order->products[$i]['model']; ?>
+                <?php echo $order->products[$i]['model']; // Redoc note: potential model_spoon location on invoice for alternate uses ?>
               </td>
                             <?php
               // -----
@@ -326,6 +375,9 @@ if (isset($order->delivery['street_address']) && $order->billing['street_address
                 <strong><?php echo $currencies->format(zen_add_tax($order->products[$i]['final_price'], $order->products[$i]['tax']), true, $order->info['currency'], $order->info['currency_value']) . ($order->products[$i]['onetime_charges'] != 0 ? '<br>' . $currencies->format(zen_add_tax($order->products[$i]['onetime_charges'], $order->products[$i]['tax']), true, $order->info['currency'], $order->info['currency_value']) : ''); ?></strong>
               </td>
 <?php } ?>
+              <?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_MLIST_PRICE == 'Show' && SHOW_MLIST_PRICE_ADMIN_INVOICE == 'Show') { ?>
+              <td class="dataTableContent text-right"><?php echo $currencies->format(($order->products[$i]['product_mlist'] ?? '')); ?></td>
+              <?php } ?>
               <td class="dataTableContent text-right">
                 <strong><?php echo $currencies->format(zen_round($order->products[$i]['final_price'], $decimals) * $order->products[$i]['qty'], true, $order->info['currency'], $order->info['currency_value']) . ($order->products[$i]['onetime_charges'] != 0 ? '<br>' . $currencies->format($order->products[$i]['onetime_charges'], true, $order->info['currency'], $order->info['currency_value']) : ''); ?></strong>
               </td>

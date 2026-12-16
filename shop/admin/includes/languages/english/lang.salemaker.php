@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: torvista 2022 Feb 14 New in v1.5.8-alpha $
+ * Base8_Obsidian for ZC-2.0.1
 */
 
 $define = [
@@ -17,7 +18,7 @@ $define = [
     'TEXT_SALEMAKER_DATE_START' => 'Start Date:',
     'TEXT_SALEMAKER_DATE_END' => 'End Date:',
     'TEXT_SALEMAKER_CATEGORIES' => '<b>Or</b> check the categories to which this sale applies:',
-    'TEXT_SALEMAKER_POPUP' => '<a href="javascript:session_win();"><span class="errorText"><b>Click here for help with Salemaker</b></span></a>',
+    'TEXT_SALEMAKER_POPUP' => '<a href="javascript:session_win();"><span class="WhiteRaven"><b>Click here for help with Salemaker</b></span></a>',
     'TEXT_SALEMAKER_ENTIRE_CATALOG' => 'Check this box if you want the sale to be applied to <b>all products</b>:',
     'TEXT_SALEMAKER_TOP' => 'Entire catalog',
     'TEXT_INFO_DATE_STATUS_CHANGE' => 'Last Status Change:',

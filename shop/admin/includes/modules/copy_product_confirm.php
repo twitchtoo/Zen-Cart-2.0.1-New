@@ -5,6 +5,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: neekfenwick 2024 Mar 08 Modified in v2.0.0-rc1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 if (!defined('IS_ADMIN_FLAG')) {
     die('Illegal Access');
@@ -42,7 +43,7 @@ if (isset($_POST['products_id'], $_POST['categories_id'])) {
             $results = $db->Execute($sql, 1);
             $product->fields['products_quantity_order_min'] = 1;
         }
-
+// Base8_Obsidian for ZC-2.0.1 Raven kicks add base8 switch?
         $sql_data_array = [];
         $separately_updated_fields = [
             'products_id',
@@ -52,9 +53,22 @@ if (isset($_POST['products_id'], $_POST['categories_id'])) {
             'products_date_available',
         ];
         $casted_fields = [
-            'products_quantity' =>  'float',
-            'products_price' =>  'float',
-            'products_weight' =>  'float',
+          'products_quantity' =>  'float',
+          'inv_prev_qty' =>  'float',
+          'product_base_cost' =>  'float',
+          'products_price' =>  'float',
+          'product_p_tier1' =>  'float',
+          'product_p_tier2' =>  'float',
+          'product_p_tier3' =>  'float',
+          'product_p_tier4' =>  'float',
+          'product_p_tier5' =>  'float',
+          'product_p_tier6' =>  'float',
+          'product_p_tier7' =>  'float',
+          'product_p_tier8' =>  'float',
+          'product_p_tier9' =>  'float',
+          'product_p_tier10' =>  'float',
+          'product_mlist' =>  'float',
+          'products_weight' =>  'float',
 
             'products_length' =>  'float',
             'products_width' =>  'float',
@@ -99,12 +113,16 @@ if (isset($_POST['products_id'], $_POST['categories_id'])) {
 
         $sql_data_array['master_categories_id'] = $categories_id;
 
+// Base8_Obsidian for ZC-2.0.1 Raven kicks add base8 switch?
         // skip fields that belong to TABLE_PRODUCTS_DESCRIPTION and TABLE_PRODUCT_TYPES
         $fields_to_skip = [
             'language_id',
             'products_name',
             'products_description',
             'products_url',
+            'product_trait_one',
+            'product_trait_two',
+            'product_trait_three',
             'products_viewed', // old, but must be excluded if present
             'allow_add_to_cart',
             'type_handler',
@@ -118,8 +136,9 @@ if (isset($_POST['products_id'], $_POST['categories_id'])) {
 
         $dup_products_id = (int)$db->insert_ID();
 
+// Base8_Obsidian for ZC-2.0.1 Raven kicks add base8 switch?
         $descriptions = $db->Execute(
-            "SELECT language_id, products_name, products_description, products_url
+            "SELECT language_id, products_name, products_description, products_url, product_trait_one, product_trait_two, product_trait_three
                FROM " . TABLE_PRODUCTS_DESCRIPTION . "
               WHERE products_id = $products_id"
         );
@@ -135,6 +154,9 @@ if (isset($_POST['products_id'], $_POST['categories_id'])) {
                   'products_name' => $name,
                   'products_description' => $description['products_description'],
                   'products_url' => $description['products_url'],
+				  'product_trait_one' => $description['product_trait_one'],
+				  'product_trait_two' => $description['product_trait_two'],
+				  'product_trait_three' => $description['product_trait_three'],
             ];
             zen_db_perform(TABLE_PRODUCTS_DESCRIPTION, $sql_data_array);
         }

@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: neekfenwick 2023 Dec 09 Modified in v2.0.0-alpha1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 //
 define('AUTOCHECK', 'False');
@@ -98,7 +99,9 @@ if (!empty($action)) {
 
       // update prices for products in sale
       zen_update_salemaker_product_prices($_POST['sID']);
-
+      
+      $page = $_GET['page'] ?? '1'; // Default to page 1 if not defined Raven fix
+      
       zen_redirect(zen_href_link(FILENAME_SALEMAKER, 'page=' . $_GET['page'] . '&sID=' . $_POST['sID']));
       break;
     case 'copyconfirm':
@@ -253,7 +256,7 @@ if (!empty($action)) {
   <!-- header_eof //-->
   <div class="container-fluid">
     <!-- body //-->
-    <h1 class="pageHeading"><?php echo HEADING_TITLE; ?></h1>
+    <h1 class="pageHeading BlackRaven"><?php echo HEADING_TITLE; ?></h1>
 
     <!-- body_text //-->
     <?php
@@ -283,15 +286,15 @@ if (!empty($action)) {
       <div class="row">
         <div class="col-sm-6"><?php echo TEXT_SALEMAKER_POPUP; ?></div>
         <div class="col-sm-6 text-right">
-          <button type="submit" class="btn btn-primary"><?php echo (($form_action == 'insert') ? IMAGE_INSERT : IMAGE_UPDATE); ?></button> <a href="<?php echo zen_href_link(FILENAME_SALEMAKER, 'page=' . $_GET['page'] . (!empty($_GET['sID']) ? '&sID=' . $_GET['sID'] : '')); ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a></div>
+          <button type="submit" class="btn btn-primary"><?php echo (($form_action == 'insert') ? IMAGE_INSERT : IMAGE_UPDATE); ?></button> <a href="<?php echo zen_href_link(FILENAME_SALEMAKER, 'page=' . $_GET['page'] . (!empty($_GET['sID']) ? '&sID=' . $_GET['sID'] : '')); ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a></div>
       </div>
-      <div class="form-group">
+      <div class="form-group BlackRaven">
           <?php echo zen_draw_label(TEXT_SALEMAKER_NAME, 'name', 'class="col-sm-3 control-label"'); ?>
         <div class="col-sm-9 col-md-6">
             <?php echo zen_draw_input_field('name', htmlspecialchars(($sInfo->sale_name ?? ''), ENT_COMPAT, CHARSET, TRUE), 'size="37" class="form-control" autofocus'); ?>
         </div>
       </div>
-      <div class="form-group">
+      <div class="form-group BlackRaven">
           <?php echo zen_draw_label(TEXT_SALEMAKER_DEDUCTION, 'deduction', 'class="col-sm-3 control-label"'); ?>
         <div class="col-sm-9 col-md-6">
           <div class="col-sm-5"><?php echo zen_draw_input_field('deduction', $sInfo->sale_deduction_value, 'size="8" class="form-control"'); ?></div>
@@ -299,7 +302,7 @@ if (!empty($action)) {
           <div class="col-sm-5"><?php echo zen_draw_pull_down_menu('type', $deduction_type_array, $sInfo->sale_deduction_type, 'class="form-control"'); ?></div>
         </div>
       </div>
-      <div class="form-group">
+      <div class="form-group BlackRaven">
           <?php echo zen_draw_label(TEXT_SALEMAKER_PRICERANGE_FROM, 'from', 'class="col-sm-3 control-label"'); ?>
         <div class="col-sm-9 col-md-6">
           <div class="col-sm-5"><?php echo zen_draw_input_field('from', $sInfo->sale_pricerange_from, 'size="8" class="form-control"'); ?></div>
@@ -307,13 +310,13 @@ if (!empty($action)) {
           <div class="col-sm-5"><?php echo zen_draw_input_field('to', $sInfo->sale_pricerange_to, 'size="8" class="form-control"'); ?></div>
         </div>
       </div>
-      <div class="form-group">
+      <div class="form-group BlackRaven">
           <?php echo zen_draw_label(TEXT_SALEMAKER_SPECIALS_CONDITION, 'condition', 'class="col-sm-3 control-label"'); ?>
         <div class="col-sm-9 col-md-6">
             <?php echo zen_draw_pull_down_menu('condition', $specials_condition_array, $sInfo->sale_specials_condition, 'class="form-control"'); ?>
         </div>
       </div>
-      <div class="form-group">
+      <div class="form-group BlackRaven">
           <?php echo zen_draw_label(TEXT_SALEMAKER_DATE_START, 'start', 'class="col-sm-3 control-label"'); ?>
         <div class="col-sm-9 col-md-6">
           <script>
@@ -322,7 +325,7 @@ if (!empty($action)) {
           </script>
         </div>
       </div>
-      <div class="form-group">
+      <div class="form-group BlackRaven">
           <?php echo zen_draw_label(TEXT_SALEMAKER_DATE_END, 'end', 'class="col-sm-3 control-label"'); ?>
         <div class="col-sm-9 col-md-6">
           <script>
@@ -384,19 +387,19 @@ if (!empty($action)) {
         $zc_check_all_cats = 0;
       }
       ?>
-      <div class="form-group">
+      <div class="form-group BlackRaven">
         <div class="col-sm-offset-3">
           <?php echo zen_icon('caret-right', size: 'lg'); ?>&nbsp;<?php echo TEXT_SALEMAKER_ENTIRE_CATALOG; ?>
         </div>
       </div>
-      <div class="form-group" onClick="RowClick('0')">
+      <div class="form-group WhiteRaven" onClick="RowClick('0')">
         <div class="col-sm-offset-3">
           <div>
             <label><?php echo zen_draw_checkbox_field('categories[]', '0', $zc_check_all_cats); ?>&nbsp;<?php echo TEXT_SALEMAKER_TOP; ?></label>
           </div>
         </div>
       </div>
-      <div class="form-group">
+      <div class="form-group BlackRaven">
         <div class="col-sm-offset-3">
           <?php echo zen_icon('caret-right', size: 'lg'); ?>&nbsp;<?php echo TEXT_SALEMAKER_CATEGORIES; ?>
         </div>
@@ -518,7 +521,7 @@ if (!empty($action)) {
                 $contents = array('form' => zen_draw_form('sales', FILENAME_SALEMAKER, 'page=' . $_GET['page'] . '&sID=' . $sInfo->sale_id . '&action=copyconfirm'));
                 $contents[] = array('text' => zen_draw_label(sprintf(TEXT_INFO_COPY_INTRO, $sInfo->sale_name), 'newname', 'class="control-label"'));
                 $contents[] = array('text' => zen_draw_input_field('newname', htmlspecialchars($sInfo->sale_name . '_', ENT_COMPAT, CHARSET, TRUE), 'size="31" class="form-control"'));
-                $contents[] = array('align' => 'center', 'text' => '<button type="submit" class="btn btn-primary">' . IMAGE_COPY . '</button>&nbsp;<a href="' . zen_href_link(FILENAME_SALEMAKER, 'page=' . $_GET['page'] . '&sID=' . $sInfo->sale_id) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>');
+                $contents[] = array('align' => 'center', 'text' => '<button type="submit" class="btn btn-primary">' . IMAGE_COPY . '</button>&nbsp;<a href="' . zen_href_link(FILENAME_SALEMAKER, 'page=' . $_GET['page'] . '&sID=' . $sInfo->sale_id) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>');
                 break;
               case 'delete':
                 $heading[] = array('text' => '<h4>' . TEXT_INFO_HEADING_DELETE_SALE . '</h4>');
@@ -526,7 +529,7 @@ if (!empty($action)) {
                 $contents = array('form' => zen_draw_form('sales', FILENAME_SALEMAKER, 'page=' . $_GET['page'] . '&action=deleteconfirm') . zen_draw_hidden_field('sID', $sInfo->sale_id));
                 $contents[] = array('text' => TEXT_INFO_DELETE_INTRO);
                 $contents[] = array('text' => '<br><b>' . $sInfo->sale_name . '</b>');
-                $contents[] = array('align' => 'center', 'text' => '<br>' . '<button type="submit" class="btn btn-danger">' . IMAGE_DELETE . '</button>' . '&nbsp;<a href="' . zen_href_link(FILENAME_SALEMAKER, 'page=' . $_GET['page'] . '&sID=' . $sInfo->sale_id) . '"' . ' class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>');
+                $contents[] = array('align' => 'center', 'text' => '<br>' . '<button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i>&nbsp;' . IMAGE_DELETE . '</button>' . '&nbsp;<a href="' . zen_href_link(FILENAME_SALEMAKER, 'page=' . $_GET['page'] . '&sID=' . $sInfo->sale_id) . '"' . ' class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>');
                 break;
               default:
                 if (!empty($sInfo) && is_object($sInfo)) {

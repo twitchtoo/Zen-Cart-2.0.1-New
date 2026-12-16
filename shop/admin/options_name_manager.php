@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: lat9 2023 Jul 10 Modified in v2.0.0-alpha1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 require 'includes/application_top.php';
 $languages = zen_get_languages();
@@ -414,7 +415,7 @@ function translate_type_to_name($opt_type)
 </head>
 <body>
 <?php require DIR_WS_INCLUDES . 'header.php'; ?>
-<div class="container-fluid">
+<div class="container-fluid table_twitched">
     <h1><?php echo HEADING_TITLE; ?></h1>
     <div class="row text-right">
         <a href="<?php echo zen_href_link(FILENAME_ATTRIBUTES_CONTROLLER) ?>" class="btn btn-default" role="button"><?php echo TEXT_ATTRIBUTES_CONTROLLER; ?></a>&nbsp;
@@ -449,7 +450,7 @@ function translate_type_to_name($opt_type)
             <div class="row">
                 <div class="col-sm-10 errorText"><h3><?php echo TEXT_WARNING_OF_DELETE; ?></h3></div>
                 <div class="col-sm-2">
-                    <a href="<?php echo zen_href_link(FILENAME_OPTIONS_NAME_MANAGER, zen_get_all_get_params(['action', 'page']) . ($currentPage !== 0 ? '&page=' . $currentPage : '')); ?>" class="btn btn-default" role="button"><?php echo TEXT_CANCEL; ?></a>
+                    <a href="<?php echo zen_href_link(FILENAME_OPTIONS_NAME_MANAGER, zen_get_all_get_params(['action', 'page']) . ($currentPage !== 0 ? '&page=' . $currentPage : '')); ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo TEXT_CANCEL; ?></a>
                 </div>
             </div>
             <table class="table table-striped">
@@ -476,9 +477,8 @@ function translate_type_to_name($opt_type)
             <div class="row">
                 <div class="col-sm-9"><?php echo TEXT_OK_TO_DELETE; ?></div>
                 <div class="col-sm-3 text-right">
-                    <a href="<?php echo zen_href_link(FILENAME_OPTIONS_NAME_MANAGER, 'action=delete_option&option_id=' . $_GET['option_id'] . ($currentPage !== 0 ? '&page=' . $currentPage . '&' : '') . 'option_order_by=' . $option_order_by); ?>" class="btn btn-danger" role="button"><?php echo IMAGE_DELETE; ?></a>
-                    <a href="<?php echo zen_href_link(FILENAME_OPTIONS_NAME_MANAGER, ($currentPage !== 0 ? 'page=' . $currentPage . '&' : '') . 'option_order_by=' . $option_order_by); ?>" class="btn btn-default"
-                       role="button"><?php echo TEXT_CANCEL; ?></a>
+                    <a href="<?php echo zen_href_link(FILENAME_OPTIONS_NAME_MANAGER, 'action=delete_option&option_id=' . $_GET['option_id'] . ($currentPage !== 0 ? '&page=' . $currentPage . '&' : '') . 'option_order_by=' . $option_order_by); ?>" class="btn btn-danger" role="button"><i class="fa-solid fa-trash"></i>&nbsp;<?php echo IMAGE_DELETE; ?></a>
+                    <a href="<?php echo zen_href_link(FILENAME_OPTIONS_NAME_MANAGER, ($currentPage !== 0 ? 'page=' . $currentPage . '&' : '') . 'option_order_by=' . $option_order_by); ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo TEXT_CANCEL; ?></a>
                 </div>
             </div>
         <?php }
@@ -607,7 +607,7 @@ function translate_type_to_name($opt_type)
                                     <td><?php echo zen_draw_label(TABLE_HEADING_OPTION_TYPE . ':', 'edit_options_type', 'class="control-label"') . zen_draw_pull_down_menu('option_type', $optionTypeValuesArray, $options_name['products_options_type'], 'class="form-control" id="edit_options_type"'); ?></td>
                                     <td class="text-center align-bottom">
                                         <button type="submit" class="btn btn-primary"><?php echo IMAGE_UPDATE; ?></button>
-                                        <a href="<?php echo zen_href_link(FILENAME_OPTIONS_NAME_MANAGER, ($currentPage !== 0 ? 'page=' . $currentPage . '&' : '') . 'option_order_by=' . $option_order_by); ?>" class="btn btn-default" role="button"><?php echo TEXT_CANCEL; ?></a>
+                                        <a href="<?php echo zen_href_link(FILENAME_OPTIONS_NAME_MANAGER, ($currentPage !== 0 ? 'page=' . $currentPage . '&' : '') . 'option_order_by=' . $option_order_by); ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo TEXT_CANCEL; ?></a>
                                     </td>
                                 </tr>
                                 <tr>
@@ -640,7 +640,7 @@ function translate_type_to_name($opt_type)
                             ?>
                             <td class="text-center">
                                 <a href="<?php echo zen_href_link(FILENAME_OPTIONS_NAME_MANAGER, 'action=update_option&option_id=' . $options_name['products_options_id'] . '&option_order_by=' . $option_order_by . ($currentPage !== 0 ? '&page=' . $currentPage : '')); ?>" class="btn btn-primary" role="button"><?php echo IMAGE_EDIT; ?></a>
-                                <a href="<?php echo zen_href_link(FILENAME_OPTIONS_NAME_MANAGER, 'action=delete_product_option&option_id=' . $options_name['products_options_id'] . ($currentPage !== 0 ? '&page=' . $currentPage . '&' : '') . 'option_order_by=' . $option_order_by, 'NONSSL'); ?>" class="btn btn-default" role="button"><?php echo IMAGE_DELETE; ?></a>
+                                <a href="<?php echo zen_href_link(FILENAME_OPTIONS_NAME_MANAGER, 'action=delete_product_option&option_id=' . $options_name['products_options_id'] . ($currentPage !== 0 ? '&page=' . $currentPage . '&' : '') . 'option_order_by=' . $option_order_by, 'NONSSL'); ?>" class="btn btn-danger" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_DELETE; ?></a>
                             </td>
                             <?php
                         }
@@ -846,7 +846,7 @@ function translate_type_to_name($opt_type)
                         </div>
                         <div class="col-sm-7">&nbsp;</div>
                         <div class="col-sm-2">
-                            <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i> <?php echo IMAGE_DELETE; ?></button>
+                            <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i>&nbsp;<?php echo IMAGE_DELETE; ?></button>
                         </div>
                     </div>
                     <?php echo '</form>'; ?>
@@ -881,7 +881,7 @@ function translate_type_to_name($opt_type)
                             } ?>
                         </div>
                         <div class="col-sm-2">
-                            <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i> <?php echo IMAGE_DELETE; ?></button>
+                            <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i>&nbsp;<?php echo IMAGE_DELETE; ?></button>
                         </div>
                     </div>
                     <?php echo '</form>'; ?>
@@ -916,7 +916,7 @@ function translate_type_to_name($opt_type)
                             } ?>
                         </div>
                         <div class="col-sm-2">
-                            <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i> <?php echo IMAGE_DELETE; ?></button>
+                            <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i>&nbsp;<?php echo IMAGE_DELETE; ?></button>
                         </div>
                     </div>
                     <?php echo '</form>'; ?>

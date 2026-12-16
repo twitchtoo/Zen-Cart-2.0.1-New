@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: mc12345678 2023 Jul 09 Modified in v2.0.0-alpha1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 require('includes/application_top.php');
 
@@ -115,7 +116,7 @@ $userList = zen_get_users();
 <!-- body //-->
 <div class="container-fluid" id="pageWrapper">
 
-    <h1><?php echo HEADING_TITLE ?></h1>
+    <h1 class="BlackRaven"><?php echo HEADING_TITLE ?></h1>
     <?php if (($action != '') && $action != 'delete') { // Hide this form when delete selected
         echo zen_draw_form('users', FILENAME_USERS);
         if (isset($formAction)) {
@@ -150,12 +151,16 @@ $userList = zen_get_users();
                 <td class="confirm"><?php echo zen_draw_input_field('confirm', isset($_POST['confirm']) ? $_POST['confirm'] : '', 'class="form-control" autocomplete="off"', true, 'password'); ?></td>
                 <td class="actions">
                     <button type="submit" class="btn btn-primary"><?php echo IMAGE_INSERT; ?></button>
-                    <a href="<?php echo zen_href_link(FILENAME_USERS) ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a></td>
+                    <a href="<?php echo zen_href_link(FILENAME_USERS) ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a></td>
             </tr>
         <?php } ?>
         <?php if (count($userList) > 0) { ?>
             <?php foreach ($userList as $userDetails) { ?>
-                <tr>
+
+                <?php if (BASE8_MASTER_SWI == 'ON' && $action == 'add') { echo '<tr class="BlackRaven">'; 
+                } else { // stock 
+                echo '<tr>'; }?>
+                
                 <?php if (($action == 'edit' || $action == 'password') && $user == $userDetails['id']) { ?>
                     <td class="id"><?php echo $userDetails['id'] ?><?php echo zen_draw_hidden_field('id', $userDetails['id']) ?></td>
                 <?php } else { ?>
@@ -184,7 +189,7 @@ $userList = zen_get_users();
                     <?php if ($action != 'add' && $user == $userDetails['id']) { ?>
                         <td class="actions">
                             <button type="submit" class="btn btn-primary"><?php echo IMAGE_UPDATE; ?></button>
-                            <a href="<?php echo zen_href_link(FILENAME_USERS) ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a>
+                            <a href="<?php echo zen_href_link(FILENAME_USERS) ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a>
                         </td>
                     <?php } else { ?>
                         <td class="actions">&nbsp;</td>
@@ -208,7 +213,7 @@ $userList = zen_get_users();
                             <?php echo zen_draw_hidden_field('user', $userDetails['id']); ?>
                             <?php echo ($action == 'delete' && $userDetails['id'] == $user ? TEXT_CONFIRM_DELETE : '') . ($btn_class == '' ? '' : '<button class="' . $btn_class . '">' . IMAGE_DELETE . '</button>') ?>
                             <?php if ($action == 'delete' && $userDetails['id'] == $user) { ?>
-                                <a href="<?php echo zen_href_link(FILENAME_USERS) ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a>
+                                <a href="<?php echo zen_href_link(FILENAME_USERS) ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a>
                             <?php } ?>
                             <?php echo '</form>'; ?>
                         <?php } ?>

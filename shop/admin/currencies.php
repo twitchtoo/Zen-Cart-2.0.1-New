@@ -224,7 +224,7 @@ require DIR_WS_INCLUDES . 'header.php'; ?>
                     $contents[] = ['text' => '<br>' . zen_draw_label(TEXT_INFO_CURRENCY_DECIMAL_PLACES, 'decimal_places', 'class="control-label"') . zen_draw_input_field('decimal_places', '', zen_set_field_length(TABLE_CURRENCIES, 'decimal_places', '1') . ' class="form-control"')];
                     $contents[] = ['text' => '<br>' . zen_draw_label(TEXT_INFO_CURRENCY_VALUE, 'value', 'class="control-label"') . zen_draw_input_field('value', '', 'size="15" maxlength="14" class="form-control"')];
                     $contents[] = ['text' => '<br>' . zen_draw_checkbox_field('default') . ' ' . TEXT_INFO_SET_AS_DEFAULT];
-                    $contents[] = ['align' => 'center', 'text' => '<br><button type="submit" class="btn btn-primary">' . IMAGE_INSERT . '</button> <a href="' . zen_href_link(FILENAME_CURRENCIES, 'page=' . $_GET['page'] . '&cID=' . $_GET['cID']) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>'];
+                    $contents[] = ['align' => 'center', 'text' => '<br><button type="submit" class="btn btn-primary">' . IMAGE_INSERT . '</button> <a href="' . zen_href_link(FILENAME_CURRENCIES, 'page=' . $_GET['page'] . '&cID=' . $_GET['cID']) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'];
                     break;
                 case 'edit':
                     $heading[] = ['text' => '<h4>' . TEXT_INFO_HEADING_EDIT_CURRENCY . '</h4>'];
@@ -244,7 +244,7 @@ require DIR_WS_INCLUDES . 'header.php'; ?>
                     }
                     $contents[] = [
                         'align' => 'text-center',
-                        'text' => '<br><button type="submit" class="btn btn-primary">' . IMAGE_UPDATE . '</button> <a href="' . zen_href_link(FILENAME_CURRENCIES, 'page=' . $_GET['page'] . '&cID=' . $cInfo->currencies_id) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>'];
+                        'text' => '<br><button type="submit" class="btn btn-primary">' . IMAGE_UPDATE . '</button> <a href="' . zen_href_link(FILENAME_CURRENCIES, 'page=' . $_GET['page'] . '&cID=' . $cInfo->currencies_id) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'];
                     break;
                 case 'delete':
                     $heading[] = ['text' => '<h4>' . TEXT_INFO_HEADING_DELETE_CURRENCY . '</h4>'];
@@ -252,7 +252,7 @@ require DIR_WS_INCLUDES . 'header.php'; ?>
                     $contents[] = ['text' => TEXT_INFO_DELETE_INTRO];
                     $contents[] = [
                         'align' => 'text-center',
-                        'text' => (($remove_currency) ? '<button type="submit" class="btn btn-danger">' . IMAGE_DELETE . '</button>' : '') . ' <a href="' . zen_href_link(FILENAME_CURRENCIES, 'page=' . $_GET['page'] . '&cID=' . $_GET['cID']) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>'];
+                        'text' => (($remove_currency) ? '<button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i>&nbsp;' . IMAGE_DELETE . '</button>' : '') . ' <a href="' . zen_href_link(FILENAME_CURRENCIES, 'page=' . $_GET['page'] . '&cID=' . $_GET['cID']) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'];
                     $contents[] = ['text' => '<br><b>' . $cInfo->title . '</b>'];
                     break;
                 default:

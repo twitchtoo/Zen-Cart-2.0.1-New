@@ -6,6 +6,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: Scott C Wilson 2022 Oct 16 Modified in v1.5.8a $
+ * Base8_wsPRO for ZC-2.0.1
  */
 if (!defined('IS_ADMIN_FLAG')) {
   die('Illegal Access');
@@ -32,6 +33,9 @@ class category_tree extends base {
 
   function zen_category_tree($product_type = "all") {
     global $db, $cPath, $cPath_array;
+
+if (WS_PRO_MASTER_SWI == 'OFF') {$_SESSION['the_cat_ws_rt_switch'] = '';} // Raven - when master is off
+
     if ($product_type != 'all') {
       $sql = "select type_master_type from " . TABLE_PRODUCT_TYPES . "
               where type_master_type = " . $product_type;
@@ -40,15 +44,16 @@ class category_tree extends base {
     }
     $this->tree = array();
     if ($product_type == 'all') {
-      $categories_query = "select c.categories_id, cd.categories_name, c.parent_id, c.categories_image
+      $categories_query = "select c.categories_id, cd.categories_name, c.parent_id, c.categories_image, c.category_ws_rt_switch
                              from " . TABLE_CATEGORIES . " c, " . TABLE_CATEGORIES_DESCRIPTION . " cd
                              where c.parent_id = " . (int)TOPMOST_CATEGORY_PARENT_ID . "
                              and c.categories_id = cd.categories_id
                              and cd.language_id='" . (int)$_SESSION['languages_id'] . "'
                              and c.categories_status= 1
+                             ".$_SESSION['the_cat_ws_rt_switch']."
                              order by sort_order, cd.categories_name";
     } else {
-      $categories_query = "select ptc.category_id as categories_id, cd.categories_name, c.parent_id, c.categories_image
+      $categories_query = "select ptc.category_id as categories_id, cd.categories_name, c.parent_id, c.categories_image, c.category_ws_rt_switch
                              from " . TABLE_CATEGORIES . " c, " . TABLE_CATEGORIES_DESCRIPTION . " cd, " . TABLE_PRODUCT_TYPES_TO_CATEGORY . " ptc
                              where c.parent_id = " . (int)TOPMOST_CATEGORY_PARENT_ID . "
                              and ptc.category_id = cd.categories_id
@@ -56,6 +61,7 @@ class category_tree extends base {
                              and c.categories_id = ptc.category_id
                              and cd.language_id=" . (int)$_SESSION['languages_id'] ."
                              and c.categories_status= 1
+                             ".$_SESSION['the_cat_ws_rt_switch']."
                              order by sort_order, cd.categories_name";
     }
     $categories = $db->Execute($categories_query, '', true, 150);
@@ -86,12 +92,13 @@ class category_tree extends base {
         unset($parent_id);
         unset($first_id);
         if ($product_type == 'all') {
-          $categories_query = "select c.categories_id, cd.categories_name, c.parent_id, c.categories_image
+          $categories_query = "select c.categories_id, cd.categories_name, c.parent_id, c.categories_image, c.category_ws_rt_switch
                                from " . TABLE_CATEGORIES . " c, " . TABLE_CATEGORIES_DESCRIPTION . " cd
                                where c.parent_id = " . (int)$value . "
                                and c.categories_id = cd.categories_id
                                and cd.language_id=" . (int)$_SESSION['languages_id'] . "
                                and c.categories_status= 1
+                               ".$_SESSION['the_cat_ws_rt_switch']."
                                order by sort_order, cd.categories_name";
         } else {
           /*
@@ -104,7 +111,7 @@ class category_tree extends base {
           and c.categories_status= '1'
           order by sort_order, cd.categories_name";
           */
-          $categories_query = "select ptc.category_id as categories_id, cd.categories_name, c.parent_id, c.categories_image
+          $categories_query = "select ptc.category_id as categories_id, cd.categories_name, c.parent_id, c.categories_image, c.category_ws_rt_switch
                              from " . TABLE_CATEGORIES . " c, " . TABLE_CATEGORIES_DESCRIPTION . " cd, " . TABLE_PRODUCT_TYPES_TO_CATEGORY . " ptc
                              where c.parent_id = " . (int)$value . "
                              and ptc.category_id = cd.categories_id
@@ -112,6 +119,7 @@ class category_tree extends base {
                              and c.categories_id = ptc.category_id
                              and cd.language_id=" . (int)$_SESSION['languages_id'] ."
                              and c.categories_status= 1
+                             ".$_SESSION['the_cat_ws_rt_switch']."
                              order by sort_order, cd.categories_name";
         }
 
@@ -192,7 +200,8 @@ class category_tree extends base {
     } else {
       $this->box_categories_array[$ii]['has_sub_cat'] = false;
     }
-
+// var_dump ($_SESSION['prod_ws_rt_switch']);
+// var_dump ($_SESSION['the_cat_ws_rt_switch']);
     if (SHOW_COUNTS == 'true') {
       $products_in_category = zen_count_products_in_category($counter);
       if ($products_in_category > 0) {

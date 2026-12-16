@@ -1,0 +1,7 @@
+/* Base8_Obsidian for ZC-2.0.1 */
+/* CKEditor */
+.ck-editor__editable, .ck-source-editing-area {
+    min-height: 250px;
+    max-height: 650px;
+}
+

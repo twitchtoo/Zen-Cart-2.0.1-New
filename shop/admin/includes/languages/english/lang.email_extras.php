@@ -4,12 +4,13 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: Scott C Wilson 2022 Oct 20 Modified in v1.5.8a $
+ * Base8_Obsidian for ZC-2.0.1
 */
 
 $define = [
-    'EMAIL_LOGO_ALT_TITLE_TEXT' => 'Zen Cart! The Art of E-commerce',
-    'EMAIL_LOGO_FILENAME' => 'header.jpg',
-    'EMAIL_LOGO_WIDTH' => '550',
+    'EMAIL_LOGO_ALT_TITLE_TEXT' => 'Twitch Base8 Obsidian',
+    'EMAIL_LOGO_FILENAME' => 'email_header.png',
+    'EMAIL_LOGO_WIDTH' => '300', // 550 max
     'EMAIL_LOGO_HEIGHT' => '110',
     'EMAIL_EXTRA_HEADER_INFO' => '',
     'EMAIL_ORDER_UPDATE_MESSAGE' => '',
@@ -24,7 +25,9 @@ $define = [
     'OFFICE_DATE_TIME' => 'Date and Time:',
     'EMAIL_DISCLAIMER' => "\n" . 'This email address was given to us by you or by one of our customers. If you feel that you have received this email in error, please send an email to %s',
     'EMAIL_SPAM_DISCLAIMER' => '',
-    'EMAIL_FOOTER_COPYRIGHT' => 'Copyright (c) ' . date('Y') . ' <a href="https://www.zen-cart.com">Zen Cart</a>. Powered by <a href="https://www.zen-cart.com">Zen Cart</a>',
+    // 'EMAIL_FOOTER_COPYRIGHT' => 'Copyright (c) ' . date('Y') . ' <a href="https://www.zen-cart.com">Zen Cart</a>. Powered by <a href="https://www.zen-cart.com">Zen Cart</a>',
+    'EMAIL_FOOTER_COPYRIGHT' => 'Copyright &copy; ' . date('Y') . ' <a href="' . zen_href_link(FILENAME_DEFAULT) . '">' . STORE_NAME . '</a>. Developed by <a href="https://twitchtoo.com">Twitchtoo Media</a>',
+    // 
     'SEND_EXTRA_GV_ADMIN_EMAILS_TO_SUBJECT' => '[GV ADMIN SENT]',
     'SEND_EXTRA_DISCOUNT_COUPON_ADMIN_EMAILS_TO_SUBJECT' => '[DISCOUNT COUPONS]',
     'SEND_EXTRA_ORDERS_STATUS_ADMIN_EMAILS_TO_SUBJECT' => '[ORDERS STATUS]',

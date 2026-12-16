@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: DrByte 2024 Feb 22 Modified in v2.0.0-beta1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 require('includes/application_top.php');
 
@@ -106,9 +107,9 @@ switch ($_GET['action']) {
     <!-- header_eof //-->
 
     <!-- body //-->
-    <div class="container-fluid">
+    <div class="container-fluid BlackRaven">
 
-        <h1><?= HEADING_TITLE ?></h1>
+        <h1 class="BlackRaven"><?= HEADING_TITLE ?></h1>
         <!-- body_text //-->
         <?php
         if (empty($_GET['options_id'])) {
@@ -181,7 +182,7 @@ switch ($_GET['action']) {
                         <div class="radio"><label><?= zen_draw_radio_field('language', 'all', true) . TEXT_UPDATE_SORT_LANGUAGE_ALL ?></label></div> <?php
                     } ?>
                     <button type="submit" class="btn btn-warning"><?= TEXT_UPDATE_SUBMIT ?></button>
-                    <a href="<?= zen_href_link(FILENAME_PRODUCTS_OPTIONS_VALUES) ?>" class="btn btn-default" role="button"><?= IMAGE_CANCEL ?></a>
+                    <a href="<?= zen_href_link(FILENAME_PRODUCTS_OPTIONS_VALUES) ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?= IMAGE_CANCEL ?></a>
                 </div>
                 <?='</form>' ?>
             </div>

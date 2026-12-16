@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: lat9 2023 Oct 28 Modified in v2.0.0-alpha1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 require 'includes/application_top.php';
 
@@ -39,8 +40,14 @@ if (!empty($action)) {
             break;
 
         case 'new_product_preview':
+// Base8_Obsidian for ZC-2.0.1 - Product Traits Raven check the neccesity of the inline master switches below
+
             if (!isset($_POST['master_categories_id'])
-                || (($_POST['products_model'] ?? '') . implode('', $_POST['products_url'] ?? []) . implode('', $_POST['products_name'] ?? []) . implode('', $_POST['products_description'] ?? [])) === '')
+// || (($_POST['products_model'] ?? '') . implode('', $_POST['products_url'] ?? []) . ((BASE8_MASTER_SWI == 'ON' && SHOW_PRODUCT_INFO_PRODUCT_TRAITS == 'Show' && PRODUCT_TRAITS_ONE_TYPE == 'link' && isset($_POST['product_trait_one'])) ? implode('', $_POST['product_trait_one']) : '') . ((BASE8_MASTER_SWI == 'ON' && SHOW_PRODUCT_INFO_PRODUCT_TRAITS == 'Show' && PRODUCT_TRAITS_TWO_TYPE == 'link' && isset($_POST['product_trait_two'])) ? implode('', $_POST['product_trait_two']) : '') . ((BASE8_MASTER_SWI == 'ON' && SHOW_PRODUCT_INFO_PRODUCT_TRAITS == 'Show' && PRODUCT_TRAITS_THREE_TYPE == 'link' && isset($_POST['product_trait_three'])) ? implode('', $_POST['product_trait_three']) : '') . implode('', $_POST['products_name'] ?? []) . implode('', $_POST['products_description'] ?? [])) === '')
+
+// stock
+|| (($_POST['products_model'] ?? '') . implode('', $_POST['products_url'] ?? []) . implode('', $_POST['products_name'] ?? []) . implode('', $_POST['products_description'] ?? [])) === '')
+
             {
                 $messageStack->add(ERROR_NO_DATA_TO_SAVE, 'error');
                 $action = 'new_product';
@@ -98,12 +105,14 @@ if ($action !== 'new_product_meta_tags' && $editor_handler !== '') {
 ?>
   </head>
   <body>
+<a name="thetop"></a>
     <!-- header //-->
     <?php require DIR_WS_INCLUDES . 'header.php'; ?>
     <!-- header_eof //-->
 
     <!-- body //-->
     <!-- body_text //-->
+<div class="twi_alert noprint"> <a href="#thebottom">scroll to bottom</a> </div>
 <?php
 if ($action === 'new_product_meta_tags') {
     require zen_get_admin_module_from_directory($product_type, 'collect_info_metatags.php');
@@ -115,6 +124,8 @@ if ($action === 'new_product_meta_tags') {
     require zen_get_admin_module_from_directory($product_type, 'preview_info.php');
 }
 ?>
+<div class="twi_alert"> <a href="#thetop">back to top</a> </div>
+<a name="thebottom"></a>
     <!-- body_text_eof //-->
     <!-- body_eof //-->
     <!-- script for datepicker -->

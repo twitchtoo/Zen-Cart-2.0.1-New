@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: DrByte 2024 Jan 27 Modified in v2.0.0-alpha1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 require('includes/application_top.php');
 
@@ -14,13 +15,14 @@ $parameters = [
   'categories_description' => '',
   'categories_image' => '',
   'sort_order' => '',
+  'category_ws_rt_switch' => '',
 ];
 $cInfo = new objectInfo($parameters);
 
 $categoryId = (isset($_GET['cID']) ? (int)$_GET['cID'] : '');
 if (!empty($categoryId)) {
   $category = $db->Execute("SELECT c.categories_id, cd.categories_name, cd.categories_description, c.categories_image,
-                                   c.sort_order, c.date_added, c.last_modified
+                                   c.sort_order, c.date_added, c.last_modified, c.category_ws_rt_switch
                             FROM " . TABLE_CATEGORIES . " c
                             LEFT JOIN " . TABLE_CATEGORIES_DESCRIPTION . " cd ON (c.categories_id = cd.categories_id AND cd.language_id = " . (int)$_SESSION['languages_id'] . ")
                             WHERE c.categories_id = " . $categoryId);
@@ -94,6 +96,7 @@ if (!empty($action)) {
 
       $sql_data_array = [
          'sort_order' => (int)$_POST['sort_order'],
+         'category_ws_rt_switch' => (int)$_POST['category_ws_rt_switch'],
       ];
 
       if ($action === 'insert_category') {
@@ -301,12 +304,12 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
         break;
     }
     ?>
-    <div class="container-fluid">
+    <div class="container-fluid BlackRaven">
         <!-- body_text //-->
         <?php
         if ($action === 'new_category' || $action === 'edit_category') {
           ?>
-        <h1><?php echo HEADING_TITLE; ?></h1>
+        <h1 class="BlackRaven"><?php echo HEADING_TITLE; ?></h1>
         <?php
         echo zen_draw_form('categories', FILENAME_CATEGORIES, 'action=' . $formAction . '&cPath=' . $cPath . ((isset($_GET['search']) && !empty($_GET['search'])) ? '&search=' . $_GET['search'] : ''), 'post', 'enctype="multipart/form-data" class="form-horizontal"');
         echo zen_draw_hidden_field('categories_id', $cInfo->categories_id);
@@ -316,6 +319,44 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
             <div class="col-sm-12"><?php echo TEXT_INFO_EDIT_INTRO; ?></div>
           </div>
         <?php } ?>
+<?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_WS_RT_CATCONTROL == 'Show') { ?>
+  <div class="form-group p_grey_owl"> <?php echo zen_get_cat_ws_rt_switch($cInfo->categories_id); // show current setting ?></div>
+    <div class="form-group">
+      <?php echo zen_draw_label(TEXT_C_WS_RT_SWITCH, 'category_ws_rt_switch', 'class="col-sm-3 control-label"'); ?> 
+    <div class="col-sm-9 col-md-6">
+
+        <!-- Twitch optional static radio buttons
+        <label class="radio-inline"><?php // echo zen_draw_radio_field('category_ws_rt_switch', '1', ($cInfo->category_ws_rt_switch == 1)) . TEXT_C_IS_RETAIL; ?></label>
+        <label class="radio-inline"><?php // echo zen_draw_radio_field('category_ws_rt_switch', '2', ($cInfo->category_ws_rt_switch == 2)) . TEXT_C_IS_WHOLESALE; ?></label>
+        <label class="radio-inline"><?php // echo zen_draw_radio_field('category_ws_rt_switch', '3', ($cInfo->category_ws_rt_switch == 3)) . TEXT_C_IS_BOTH; ?></label>
+        <label class="radio-inline"><?php // echo zen_draw_radio_field('category_ws_rt_switch', '4', ($cInfo->category_ws_rt_switch == 4)) . TEXT_C_IS_ADMIN; ?></label>
+        <label class="radio-inline"><?php // echo zen_draw_radio_field('category_ws_rt_switch', '10', ($cInfo->category_ws_rt_switch == 10)) . TEXT_C_IS_CATGROUP; ?></label> -->
+
+<?php if (WS_PRO_USE_DEFAULT_CORE_LOGIC == 'ON') {
+        $catgroup_name_query = "SELECT cat_group_id, cat_group_name FROM " . TABLE_CATEGORY_GROUPS; // use wsPRO core logic
+      } else { 
+        $catgroup_name_query = "SELECT cat_group_id, cat_group_name FROM " . TABLE_CATEGORY_GROUPS . " WHERE cat_group_id >= 10";
+        // show previous catgroup if core logic switch has changed
+        $find_current_catgroup = "SELECT cat_group_id, cat_group_name FROM " . TABLE_CATEGORY_GROUPS . " WHERE cat_group_id = $cInfo->category_ws_rt_switch ";
+        $current_catgroup = $db->Execute($find_current_catgroup);
+        $category_array[] = array('id' => $cInfo->category_ws_rt_switch, 'text' => $current_catgroup->fields['cat_group_name'].'&nbsp;'.$current_catgroup->fields['cat_group_id'] );
+      }
+        $catgroups_found = $db->Execute($catgroup_name_query);
+
+        while (!$catgroups_found->EOF) {
+        $category_array[] = array('id' => $catgroups_found->fields['cat_group_id'], 'text' => $catgroups_found->fields['cat_group_name'].'&nbsp;'.$catgroups_found->fields['cat_group_id']);
+        $catgroups_found->MoveNext();
+        }
+
+        echo zen_draw_pull_down_menu('category_ws_rt_switch', $category_array, $cInfo->category_ws_rt_switch, 'class="form-control"');
+?>
+<br/>
+    <?php if (WS_PRO_USE_DEFAULT_CORE_LOGIC == 'ON') { echo '<div class="logic_block">'.WS_PRO_CATGROUP_LOGIC.'</div><br/>'; 
+    } else { echo '<div class="logic_block text-right"><a href="'.zen_href_link(FILENAME_B_TWITCH_WS_PRO, 'gID=' . '41') . '" class="twi_alert_red">'.WS_PRO_CUSTOM_CATGROUP_LOGIC.'</a>'.WS_PRO_CUSTOM_CATGROUP_LOGIC_OFF.'</div>'; } ?>
+    </div></div>
+<?php } else { // if switch is off pass data to prevent erasing it
+        echo zen_draw_hidden_field('category_ws_rt_switch', $cInfo->category_ws_rt_switch); } 
+?>
         <div class="form-group">
           <p class="col-sm-3 control-label"><strong><?php echo TEXT_EDIT_CATEGORIES_NAME; ?></strong></p>
           <div class="col-sm-9 col-md-6">
@@ -383,7 +424,60 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
           </div>
         </div>
         <hr>
-            <h2><?php echo TEXT_CATEGORIES_IMAGE; ?></h2>
+            <h2 class="BlackRaven"><?php echo TEXT_CATEGORIES_IMAGE; // Twitch TAP Thumb Edit Category - image display if found on server ?></h3>
+<?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') { ?>
+    <?php // Built in image checker - use file_exists() function
+    // use our own lookup as the stock one is blank at this point for a reason
+    /* Raven no longer in use - if ($categoryId != '') { // hide if new category (no category ID to find)
+        $tappie = $db->Execute("SELECT c.categories_id, c.categories_image
+                                FROM " . TABLE_CATEGORIES ." c
+                                WHERE c.categories_id = " . $categoryId); }
+        $twi_check_image = $<strong>tappie</strong>->fields['categories_image'] ?? ''; Raven this stops null error */
+    if ($cInfo->categories_image != '') { // this filter fixes - file_exists will report the blank directory as true
+            $tap_find_imgfile = DIR_FS_CATALOG_IMAGES . $cInfo->categories_image;
+            $tap_display_imgfile = DIR_WS_CATALOG_IMAGES . $cInfo->categories_image; // Display direct web path
+     // Image Check
+        if (file_exists($tap_find_imgfile)) { // found image file
+            $tap_image_found = 'true'; 
+            } else { // image file does not exist
+            $tap_image_found = 'false'; }
+        }
+    // Output switch
+    if ($cInfo->categories_image != '' && $tap_image_found == 'true') { // Image recorded in database image file found on server ?>
+            <div class="form-group">
+            <p class="col-sm-3 control-label"><?php echo TAP_ACTUAL_IMG; ?></p>
+            <div class="col-sm-9 col-md-6">
+    <?php echo zen_info_image($cInfo->categories_image, $cInfo->categories_name, '', '', ''); // actual image will display on screen
+    // Alternate image display constrain image size - echo zen_image(DIR_WS_CATALOG_IMAGES . $cInfo->categories_image, ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT) . '</a>';
+        echo '<br/>';
+        list($width, $height) = getimagesize(DIR_FS_CATALOG_IMAGES . $cInfo->categories_image);
+        $kb = filesize(DIR_FS_CATALOG_IMAGES . $cInfo->categories_image)/1024;
+        echo sprintf(TEXT_FILENAME,   '/images/' . $cInfo->categories_image, $width, $height, $kb); ?>
+        </div></div>
+    <?php } elseif ($cInfo->categories_image != '' && $tap_image_found == 'false') { // image in db - not found on server ?>
+            <div class="form-group">
+              <p class="col-sm-3 control-label"><?php echo '<span class="TAP_alert">'.TAP_NOIMG_WARNING.'</span>'; ?></p>
+                <div class="col-sm-9 col-md-6">
+            <?php echo '<span class="TAP_alert">'.TAP_MISSING_IMGFILE.'</span><br/><br/><b>'.TAP_MISSING_IMGFILE_HELP.'</b><br/><br/><b>'.TAP_OUTPUT_DISPLAY_LOC.'</b>' . $tap_find_imgfile . '<br/><b>'.TAP_OUTPUT_DISPLAY_LIV.'</b>' . $tap_display_imgfile; ?>
+                </div>
+            </div>
+            <div class="form-group">
+              <p class="col-sm-3 control-label"><?php echo TAP_IMAGE_DELETE_CAT.'<br/><br/>'; ?></p>
+                <div class="col-sm-9 col-md-6">
+            <label class="radio-inline"><?php echo zen_draw_radio_field('image_delete', '0', true) . TABLE_HEADING_NO; ?></label>
+            <label class="radio-inline"><?php echo zen_draw_radio_field('image_delete', '1', false) . TABLE_HEADING_YES; ?></label>
+            <label class="radio-inline"><?php echo TAP_IMAGE_DELETE_CAT_TEXT; ?></label>
+                </div>
+            </div>
+    <?php } else { // no image found show - no_picture image ?>
+            <div class="form-group">
+              <p class="col-sm-3 control-label"><?php echo TAP_NOIMG_FOUND; ?></p>
+                <div class="col-sm-9 col-md-6">
+              <?php echo zen_image(DIR_WS_CATALOG_IMAGES . PRODUCTS_IMAGE_NO_IMAGE, $cInfo->categories_image, ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT) . '</a>'; ?>
+              </div>
+            </div>
+    <?php } ?>
+<?php } else { // stock ?>   
             <?php
             if (!empty($cInfo->categories_image)) { ?>
                 <div class="form-group">
@@ -408,6 +502,7 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
                 </div>
             <?php }
             ?>
+<?php } ?>
         <div class="form-group">
             <p class="col-sm-3 control-label"><strong><?php echo TEXT_EDIT_CATEGORIES_IMAGE; ?></strong></p>
           <div class="col-sm-9 col-md-6">
@@ -442,7 +537,7 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
           </div>
         </div>
         <div class="floatButton">
-          <button type="submit" class="btn btn-primary"><?php echo IMAGE_SAVE; ?></button> <a href="<?php echo zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING, 'cPath=' . $cPath . '&cID=' . $cInfo->categories_id . ((isset($_GET['search']) && !empty($_GET['search'])) ? '&search=' . $_GET['search'] : '')); ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a>
+          <button type="submit" class="btn btn-primary"><?php echo IMAGE_SAVE; ?></button> <a href="<?php echo zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING, 'cPath=' . $cPath . '&cID=' . $cInfo->categories_id . ((isset($_GET['search']) && !empty($_GET['search'])) ? '&search=' . $_GET['search'] : '')); ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a>
         </div>
         <?php
         if ($action === 'edit_category') {
@@ -494,7 +589,15 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
       } elseif ($action === 'edit_category_meta_tags') {
         ?>
         <h1><?php echo TEXT_INFO_HEADING_EDIT_CATEGORY_META_TAGS; ?></h1>
+<?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') { ?>
+<div class="form-group"><div class="text-center">
+    <?php echo ($cInfo->categories_image != '' ? zen_image(DIR_WS_CATALOG_IMAGES . $cInfo->categories_image, $cInfo->categories_name, ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT) : zen_image(DIR_WS_CATALOG_IMAGES . PRODUCTS_IMAGE_NO_IMAGE, $cInfo->categories_name, ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT) ); ?>
+    <br/><br/>
+    <div class="TAP_catText"><?php echo sprintf(TEXT_EDIT_CATEGORIES_META_TAGS_INTRO, $cInfo->categories_id, $cInfo->categories_name); ?> </div>
+    </div></div>
+<?php } else { // stock ?>
         <h2><?php echo sprintf(TEXT_EDIT_CATEGORIES_META_TAGS_INTRO, $cInfo->categories_id, $cInfo->categories_name); ?></h2>
+<?php } ?>
         <?php echo zen_draw_form('categories', FILENAME_CATEGORIES, 'action=update_category_meta_tags&cPath=' . $cPath, 'post', 'enctype="multipart/form-data" class="form-horizontal"'); ?>
         <?php echo zen_draw_hidden_field('categories_id', $cInfo->categories_id); ?>
         <div class="form-group">
@@ -549,7 +652,7 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
           </div>
         </div>
         <div class="floatButton">
-          <button type="submit" class="btn btn-primary"><?php echo IMAGE_SAVE; ?></button> <a href="<?php echo zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING, 'cPath=' . $cPath . '&cID=' . $cInfo->categories_id); ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a>
+          <button type="submit" class="btn btn-primary"><?php echo IMAGE_SAVE; ?></button> <a href="<?php echo zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING, 'cPath=' . $cPath . '&cID=' . $cInfo->categories_id); ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a>
         </div>
         <?php echo '</form>'; ?>
         <?php

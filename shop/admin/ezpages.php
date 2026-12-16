@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: neekfenwick 2023 Dec 09 Modified in v2.0.0-alpha1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 require 'includes/application_top.php';
 
@@ -128,11 +129,22 @@ if (!empty($action)) {
           $pages_id = $db->insert_ID();
           $pages_title_array = zen_db_prepare_input($_POST['pages_title']);
           $pages_html_text_array = zen_db_prepare_input($_POST['pages_html_text']);
+
+          $ez_meta_tags_title_array = zen_db_prepare_input($_POST['ez_meta_tags_title']);
+          $ez_meta_tags_desc_array = zen_db_prepare_input($_POST['ez_meta_tags_desc']);
+          $ez_meta_tags_keywords_array = zen_db_prepare_input($_POST['ez_meta_tags_keywords']);
+
+
           for ($i = 0, $n = sizeof($languages); $i < $n; $i++) {
             $language_id = $languages[$i]['id'];
             $sql_data_array = [
               'pages_title' => $pages_title_array[$language_id],
               'pages_html_text' => $pages_html_text_array[$language_id],
+
+              'ez_meta_tags_title' => $ez_meta_tags_title_array[$language_id],
+              'ez_meta_tags_desc' => $ez_meta_tags_desc_array[$language_id],
+              'ez_meta_tags_keywords' => $ez_meta_tags_keywords_array[$language_id],
+
               'languages_id' => (int)$language_id,
               'pages_id' => (int)$pages_id,
             ];
@@ -147,11 +159,20 @@ if (!empty($action)) {
           zen_db_perform(TABLE_EZPAGES, $sql_data_array, 'update', "pages_id = " . (int)$pages_id);
           $pages_title_array = zen_db_prepare_input($_POST['pages_title']);
           $pages_html_text_array = zen_db_prepare_input($_POST['pages_html_text']);
+
+          $ez_meta_tags_title_array = zen_db_prepare_input($_POST['ez_meta_tags_title']);
+          $ez_meta_tags_desc_array = zen_db_prepare_input($_POST['ez_meta_tags_desc']);
+          $ez_meta_tags_keywords_array = zen_db_prepare_input($_POST['ez_meta_tags_keywords']);
+
           for ($i = 0, $n = sizeof($languages); $i < $n; $i++) {
             $language_id = $languages[$i]['id'];
             $sql_data_array = [
               'pages_title' => $pages_title_array[$language_id],
               'pages_html_text' => $pages_html_text_array[$language_id],
+
+              'ez_meta_tags_title' => $ez_meta_tags_title_array[$language_id],
+              'ez_meta_tags_desc' => $ez_meta_tags_desc_array[$language_id],
+              'ez_meta_tags_keywords' => $ez_meta_tags_keywords_array[$language_id],
             ];
 
             $zco_notifier->notify('NOTIFY_ADMIN_EZPAGES_UPDATE_LANG_UPDATE', array('pages_id' => (int)$pages_id, 'languages_id' => $language_id), $sql_data_array);
@@ -198,8 +219,8 @@ if (!empty($action)) {
     <?php require DIR_WS_INCLUDES . 'header.php'; ?>
     <!-- header_eof //-->
     <!-- body //-->
-    <div class="container-fluid">
-      <h1><?php echo HEADING_TITLE . ' ' . (!empty($_GET['ezID']) ? TEXT_INFO_PAGES_ID . $_GET['ezID'] : TEXT_INFO_PAGES_ID_SELECT); ?></h1>
+    <div class="container-fluid BlackRaven">
+      <h1 class="BlackRaven"><?php echo HEADING_TITLE . ' ' . (!empty($_GET['ezID']) ? TEXT_INFO_PAGES_ID . $_GET['ezID'] : TEXT_INFO_PAGES_ID_SELECT); ?></h1>
       <div class="row">
         <!-- body_text //-->
         <?php
@@ -215,7 +236,7 @@ if (!empty($action)) {
           );
           ?>
           <div class="col-sm-offset-4 col-sm-4">
-            <?php echo zen_draw_form('set_ez_sort_order_form', FILENAME_EZPAGES_ADMIN, '', 'get', 'class="form-horizontal"'); ?>
+            <?php echo zen_draw_form('set_ez_sort_order_form', FILENAME_EZPAGES_ADMIN, '', 'get', 'class="form-horizontal BlackRaven"'); ?>
             <div class="form-group">
               <?php echo zen_draw_label(TEXT_SORT_CHAPTER_TOC_TITLE_INFO, 'reset_ez_sort_order', 'class="control-label col-sm-3"'); ?>
               <div class="col-sm-9">
@@ -230,7 +251,7 @@ if (!empty($action)) {
           <div class="col-sm-4">
             <?php
 // toggle switch for editor
-            echo zen_draw_form('set_editor_form', FILENAME_EZPAGES_ADMIN, '', 'get', 'class="form-horizontal"');
+            echo zen_draw_form('set_editor_form', FILENAME_EZPAGES_ADMIN, '', 'get', 'class="form-horizontal BlackRaven"');
             ?>
             <div class="form-group">
               <?php echo zen_draw_label(TEXT_EDITOR_INFO, 'reset_editor', 'class="control-label col-sm-3"'); ?>
@@ -251,6 +272,11 @@ if (!empty($action)) {
         $parameters = [
           'pages_title' => '',
           'pages_html_text' => '',
+          
+          'ez_meta_tags_title' => '',
+          'ez_meta_tags_desc' => '',
+          'ez_meta_tags_keywords' => '',
+
           'alt_url' => '',
           'alt_url_external' => '',
           'header_sort_order' => '',
@@ -275,7 +301,7 @@ if (!empty($action)) {
 
           $ezID = (int)$_GET['ezID'];
 
-          $page_query = "SELECT e.*, ec.pages_title, ec.pages_html_text
+          $page_query = "SELECT e.*, ec.pages_title, ec.pages_html_text, ec.ez_meta_tags_title, ec.ez_meta_tags_desc, ec.ez_meta_tags_keywords
                          FROM " . TABLE_EZPAGES . " e
                          INNER JOIN " . TABLE_EZPAGES_CONTENT . " ec ON (e.pages_id=ec.pages_id AND ec.languages_id = " . (int)$_SESSION['languages_id'] . ")
                          WHERE e.pages_id = " . (int)$_GET['ezID'];
@@ -285,15 +311,16 @@ if (!empty($action)) {
           $ezInfo->updateObjectInfo($_POST);
         }
 
-        echo zen_draw_form('new_page', FILENAME_EZPAGES_ADMIN, ($currentPage != 0 ? 'page=' . $currentPage . '&' : '') . 'action=' . $form_action, 'post', 'enctype="multipart/form-data" class="form-horizontal"');
+        echo zen_draw_form('new_page', FILENAME_EZPAGES_ADMIN, ($currentPage != 0 ? 'page=' . $currentPage . '&' : '') . 'action=' . $form_action, 'post', 'enctype="multipart/form-data" class="form-horizontal BlackRaven"');
         if ($form_action == 'update') {
           echo zen_draw_hidden_field('pages_id', $ezID);
         }
         ?>
 
         <div class="form-group">
-          <div class="col-sm-12">
-            <?php echo (($form_action == 'insert') ? '<button type="submit" class="btn btn-primary">' . IMAGE_INSERT . '</button>' : '<button type="submit" class="btn btn-primary">' . IMAGE_UPDATE . '</button>') . ' <a href="' . zen_href_link(FILENAME_EZPAGES_ADMIN, ($currentPage != 0 ? 'page=' . $currentPage . '&' : '') . (isset($_GET['ezID']) ? 'ezID=' . $_GET['ezID'] : '')) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>'; ?>
+          <!-- <div class="col-sm-12"> -->
+          <div class="floatButton text-right">
+            <?php echo (($form_action == 'insert') ? '<button type="submit" class="btn btn-primary">' . IMAGE_INSERT . '</button>' : '<button type="submit" class="btn btn-primary">' . IMAGE_UPDATE . '</button>') . ' <a href="' . zen_href_link(FILENAME_EZPAGES_ADMIN, ($currentPage != 0 ? 'page=' . $currentPage . '&' : '') . (isset($_GET['ezID']) ? 'ezID=' . $_GET['ezID'] : '')) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'; ?>
           </div>
         </div>
         <div class="form-group">
@@ -324,6 +351,103 @@ if (!empty($action)) {
             <?php } ?>
           </div>
         </div>
+
+
+
+        <div class="form-group">
+          <div class="col-sm-3">
+            <p class="control-label"><?php echo TEXT_EZ_META_TAGS_TITLE; ?></p>
+          </div>
+          <div class="col-sm-9 col-md-6">
+            <?php
+            $ez_meta_tags_title = '';
+            for ($i = 0, $n = sizeof($languages); $i < $n; $i++) {
+              if (!empty($_GET['ezID'])) {
+                $title_query_sql = "SELECT ez_meta_tags_title
+                                    FROM " . TABLE_EZPAGES_CONTENT . "
+                                    WHERE pages_id = " . (int)$_GET['ezID'] . "
+                                    AND languages_id = " . (int)$languages[$i]['id'];
+                $title_query = $db->Execute($title_query_sql);
+                $ez_meta_tags_title = $title_query->fields['ez_meta_tags_title'];
+              } else {
+                $ez_meta_tags_title = '';
+              }
+              ?>
+              <div class="input-group">
+                <span class="input-group-addon"><?php echo zen_image(DIR_WS_CATALOG_LANGUAGES . $languages[$i]['directory'] . '/images/' . $languages[$i]['image'], $languages[$i]['name']); ?></span>
+                <?php echo zen_draw_input_field('ez_meta_tags_title[' . $languages[$i]['id'] . ']', htmlspecialchars($ez_meta_tags_title, ENT_COMPAT, CHARSET, TRUE), zen_set_field_length(TABLE_EZPAGES_CONTENT, 'ez_meta_tags_title') . ' class="form-control" id="ez_meta_tags_title[' . $languages[$i]['id'] . ']" ', false); ?>
+                
+              </div>
+              <br>
+            <?php } ?>
+          </div>
+        </div>
+
+
+
+        <div class="form-group">
+          <div class="col-sm-3">
+            <p class="control-label"><?php echo TEXT_EZ_META_TAGS_DESC; ?></p>
+          </div>
+          <div class="col-sm-9 col-md-6">
+            <?php
+            $ez_meta_tags_desc = '';
+            for ($i = 0, $n = sizeof($languages); $i < $n; $i++) {
+              if (!empty($_GET['ezID'])) {
+                $title_query_sql = "SELECT ez_meta_tags_desc
+                                    FROM " . TABLE_EZPAGES_CONTENT . "
+                                    WHERE pages_id = " . (int)$_GET['ezID'] . "
+                                    AND languages_id = " . (int)$languages[$i]['id'];
+                $title_query = $db->Execute($title_query_sql);
+                $ez_meta_tags_desc = $title_query->fields['ez_meta_tags_desc'];
+              } else {
+                $ez_meta_tags_desc = '';
+              }
+              ?>
+              <div class="input-group">
+                <span class="input-group-addon"><?php echo zen_image(DIR_WS_CATALOG_LANGUAGES . $languages[$i]['directory'] . '/images/' . $languages[$i]['image'], $languages[$i]['name']); ?></span>
+
+                <?php echo zen_draw_textarea_field('ez_meta_tags_desc[' . $languages[$i]['id'] . ']', 'soft', '100', '3', htmlspecialchars($ez_meta_tags_desc ?? '', ENT_COMPAT, CHARSET, TRUE), 'class="form-control noEditor" id="ez_meta_tags_desc[' . $languages[$i]['id'] . ']"');
+                ?>
+
+              </div>
+              <br>
+            <?php } ?>
+          </div>
+        </div>
+
+
+        <div class="form-group">
+          <div class="col-sm-3">
+            <p class="control-label"><?php echo TEXT_EZ_META_TAGS_KEYWORDS; ?></p>
+          </div>
+          <div class="col-sm-9 col-md-6">
+            <?php
+            $ez_meta_tags_keywords = '';
+            for ($i = 0, $n = sizeof($languages); $i < $n; $i++) {
+              if (!empty($_GET['ezID'])) {
+                $title_query_sql = "SELECT ez_meta_tags_keywords
+                                    FROM " . TABLE_EZPAGES_CONTENT . "
+                                    WHERE pages_id = " . (int)$_GET['ezID'] . "
+                                    AND languages_id = " . (int)$languages[$i]['id'];
+                $title_query = $db->Execute($title_query_sql);
+                $ez_meta_tags_keywords = $title_query->fields['ez_meta_tags_keywords'];
+              } else {
+                $ez_meta_tags_keywords = '';
+              }
+              ?>
+              <div class="input-group">
+                <span class="input-group-addon"><?php echo zen_image(DIR_WS_CATALOG_LANGUAGES . $languages[$i]['directory'] . '/images/' . $languages[$i]['image'], $languages[$i]['name']); ?></span>
+                <?php echo zen_draw_input_field('ez_meta_tags_keywords[' . $languages[$i]['id'] . ']', htmlspecialchars($ez_meta_tags_keywords ?? '', ENT_COMPAT, CHARSET, TRUE), 'maxlength="128" class="form-control" id="ez_meta_tags_keywords[' . $languages[$i]['id'] . ']" ', false); ?>
+
+
+              </div>
+              <br>
+            <?php } ?>
+          </div>
+        </div>
+
+
         <?php
         // -----
         // Give an observer the chance to supply some additional ezpages-related inputs.  Each
@@ -377,6 +501,7 @@ if (!empty($action)) {
           </div>
         </div>
         <div class="row"><?php echo zen_draw_separator('pixel_black.gif', '100%', '1'); ?></div>
+        <div class="twitch_margin_centered BlackRaven largeRavenFont"><br>Be sure to enter a sort order to display the ez page. The code is strict here. <br><br></div>
         <div class="form-group">
           <div class="col-sm-3">
             <p class="control-label"><?php echo TABLE_HEADING_STATUS_HEADER; ?></p>
@@ -490,20 +615,22 @@ if (!empty($action)) {
         <div class="form-group">
           <?php echo zen_draw_label(TEXT_ALT_URL, 'alt_url', 'class="col-sm-3 control-label"'); ?>
           <div class="col-sm-9 col-md-6"><?php echo zen_draw_input_field('alt_url', $ezInfo->alt_url, 'size="100" class="form-control" id="alt_url"'); ?>
-            <span class="help-block"><?php echo TEXT_ALT_URL_EXPLAIN; ?></span>
+            <span class="help-block BlackRaven"><?php echo TEXT_ALT_URL_EXPLAIN; ?></span>
           </div>
         </div>
         <div class="form-group">
           <?php echo zen_draw_label(TEXT_ALT_URL_EXTERNAL, 'alt_url_external', 'class="col-sm-3 control-label"'); ?>
           <div class="col-sm-9 col-md-6">
             <?php echo zen_draw_input_field('alt_url_external', $ezInfo->alt_url_external, 'size="100" class="form-control" id="alt_url_external"'); ?>
-            <span class="help-block"><?php echo TEXT_ALT_URL_EXTERNAL_EXPLAIN; ?></span>
+            <span class="help-block BlackRaven"><?php echo TEXT_ALT_URL_EXTERNAL_EXPLAIN; ?></span>
           </div>
         </div>
+        <!-- Raven replaced with floating update, code at top of page 
         <div class="form-group">
-          <div class="col-sm-12"><?php echo (($form_action == 'insert') ? '<button type="submit" class="btn btn-primary">' . IMAGE_INSERT . '</button>' : '<button type="submit" class="btn btn-primary">' . IMAGE_UPDATE . '</button>') . ' <a href="' . zen_href_link(FILENAME_EZPAGES_ADMIN, ($currentPage != 0 ? 'page=' . $currentPage . '&' : '') . (isset($_GET['ezID']) ? 'ezID=' . $_GET['ezID'] : '')) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>'; ?></div>
-        </div>
-        <?php echo '</form>'; ?>
+          <div class="col-sm-12"><?php // echo (($form_action == 'insert') ? '<button type="submit" class="btn btn-primary">' . IMAGE_INSERT . '</button>' : '<button type="submit" class="btn btn-primary">' . IMAGE_UPDATE . '</button>') . ' <a href="' . zen_href_link(FILENAME_EZPAGES_ADMIN, ($currentPage != 0 ? 'page=' . $currentPage . '&' : '') . (isset($_GET['ezID']) ? 'ezID=' . $_GET['ezID'] : '')) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'; ?></div>
+        </div> -->
+        <?php // echo '</form>'; ?>
+
       <?php } else { ?>
 <?php
         // Additional notification, allowing admin-observers to include additional legend icons
@@ -558,7 +685,7 @@ if (!empty($action)) {
                     break;
                 }
 
-                $pages_query_raw = "SELECT e.*, ec.pages_title, ec.pages_html_text
+                $pages_query_raw = "SELECT e.*, ec.pages_title, ec.pages_html_text, ec.ez_meta_tags_title, ec.ez_meta_tags_desc, ec.ez_meta_tags_keywords
                                     FROM " . TABLE_EZPAGES . " e
                                     INNER JOIN " . TABLE_EZPAGES_CONTENT . " ec ON (e.pages_id=ec.pages_id AND ec.languages_id = " . (int)$_SESSION['languages_id'] . ")
                                     " . $ez_order_by;
@@ -599,6 +726,17 @@ if (!empty($action)) {
                   if ($page['pages_html_text'] != '' && strlen(trim($page['pages_html_text'])) > 6) {
                     $zv_link_method_cnt++;
                   }
+
+                  if ($page['ez_meta_tags_title'] != '' && strlen(trim($page['ez_meta_tags_title'])) > 6) {
+                    $zv_link_method_cnt++;
+                  }
+                  if ($page['ez_meta_tags_desc'] != '' && strlen(trim($page['ez_meta_tags_desc'])) > 6) {
+                    $zv_link_method_cnt++;
+                  }
+                  if ($page['ez_meta_tags_keywords'] != '' && strlen(trim($page['ez_meta_tags_keywords'])) > 6) {
+                    $zv_link_method_cnt++;
+                  }
+
                   if (isset($ezInfo) && is_object($ezInfo) && ($page['pages_id'] == $ezInfo->pages_id)) {
                     ?>
                     <tr id="defaultSelected" class="dataTableRowSelected" onclick="document.location.href = '<?php echo zen_href_link(FILENAME_EZPAGES_ADMIN, ($currentPage != 0 ? 'page=' . $currentPage . '&' : '') . 'ezID=' . $page['pages_id']); ?>'" role="option" aria-selected="true">
@@ -607,6 +745,8 @@ if (!empty($action)) {
                     <?php } ?>
                     <td class="dataTableContent text-right"><?php echo ($zv_link_method_cnt > 1 ? zen_icon('status-red', IMAGE_ICON_STATUS_RED_EZPAGES) : '') . '&nbsp;' . $page['pages_id']; ?></td>
                     <td class="dataTableContent"><?php echo $page['pages_title']; ?></td>
+                    
+                    
                     <td class="dataTableContent text-center">
                       <?php echo zen_draw_form('page_open_new_window', FILENAME_EZPAGES_ADMIN, 'action=update_status'); ?>
                       <button type="submit" class="btn btn-status">
@@ -761,7 +901,7 @@ if (!empty($action)) {
                 $contents[] = array('text' => TEXT_INFO_DELETE_INTRO);
                 $contents[] = array('text' => '<br><b>' . $ezInfo->pages_title . '</b>');
 
-                $contents[] = array('align' => 'center', 'text' => '<br><button type="submit" class="btn btn-danger">' . IMAGE_DELETE . '</button> <a href="' . zen_href_link(FILENAME_EZPAGES_ADMIN, 'page=' . $_GET['page'] . '&ezID=' . $_GET['ezID']) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>');
+                $contents[] = array('align' => 'center', 'text' => '<br><button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i>&nbsp;' . IMAGE_DELETE . '</button> <a href="' . zen_href_link(FILENAME_EZPAGES_ADMIN, 'page=' . $_GET['page'] . '&ezID=' . $_GET['ezID']) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>');
                 break;
               default:
                 if (!empty($ezInfo) && is_object($ezInfo)) {
@@ -785,8 +925,17 @@ if (!empty($action)) {
                   $contents[] = array('text' => TEXT_ALT_URL . (empty($ezInfo->alt_url) ? '&nbsp;' . TEXT_NONE : '<br>' . $ezInfo->alt_url));
                   $contents[] = array('text' => TEXT_ALT_URL_EXTERNAL . (empty($ezInfo->alt_url_external) ? '&nbsp;' . TEXT_NONE : '<br>' . $ezInfo->alt_url_external));
                   $ez_content = strip_tags($ezInfo->pages_html_text);
+
+                  $ez_meta_title = strip_tags($ezInfo->ez_meta_tags_title);
+                  $ez_meta_desc = strip_tags($ezInfo->ez_meta_tags_desc);
+                  $ez_meta_keywords = strip_tags($ezInfo->ez_meta_tags_keywords);
+
                   $ez_sub_content = zen_trunc_string($ez_content, MAX_PREVIEW);
                   $contents[] = array('text' => TEXT_PAGES_HTML_TEXT . '<br>' . $ez_sub_content);
+// Raven kicks now
+                  $contents[] = array('text' => TEXT_EZ_META_TAGS_TITLE . '<br>' . $ez_meta_title);
+                  $contents[] = array('text' => TEXT_EZ_META_TAGS_DESC . '<br>' . $ez_meta_desc);
+                  $contents[] = array('text' => TEXT_EZ_META_TAGS_KEYWORDS . '<br>' . $ez_meta_keywords);
 
                   $contents[] = array('align' => 'text-center', 'text' => '<br><a href="' . zen_href_link(FILENAME_EZPAGES_ADMIN, 'page=' . $_GET['page'] . '&ezID=' . $ezInfo->pages_id . '&action=new') . '" class="btn btn-primary" role="button">' . IMAGE_EDIT . '</a> <a href="' . zen_href_link(FILENAME_EZPAGES_ADMIN, 'page=' . $_GET['page'] . '&ezID=' . $ezInfo->pages_id . '&action=delete') . '" class="btn btn-warning" role="button">' . IMAGE_DELETE . '</a>');
 
@@ -805,7 +954,7 @@ if (!empty($action)) {
           </div>
         </div>
         <div class="row">
-          <table class="table">
+          <table class="table WhiteRaven">
             <tr>
               <td><?php echo $pages_split->display_count($pages_query_numrows, MAX_DISPLAY_SEARCH_RESULTS_EZPAGE, $_GET['page'], TEXT_DISPLAY_NUMBER_OF_PAGES); ?></td>
               <td class="text-right"><?php echo $pages_split->display_links($pages_query_numrows, MAX_DISPLAY_SEARCH_RESULTS_EZPAGE, MAX_DISPLAY_PAGE_LINKS, $_GET['page'], zen_get_all_get_params(array('page', 'info', 'x', 'y', 'ezID'))); ?></td>

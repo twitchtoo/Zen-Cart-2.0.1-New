@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: lat9 2024 Apr 25 Modified in v2.0.1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 require('includes/application_top.php');
 
@@ -100,6 +101,8 @@ if ($products_filter === 0 && !empty($current_category_id)) {
     $_GET['products_filter'] = $products_filter;
   }
 }
+
+// echo $products_filter .'- dat'; Raven testing
 
 require(DIR_WS_MODULES . FILENAME_PREV_NEXT);
 
@@ -221,10 +224,21 @@ if (!empty($action)) {
                                                   FROM " . TABLE_PRODUCTS_OPTIONS . "
                                                   WHERE products_options_id = " . (int)$options_id);
           $values_id = (int)(($products_options_array->fields['products_options_type'] == PRODUCTS_OPTIONS_TYPE_TEXT) || ( $products_options_array->fields['products_options_type'] == PRODUCTS_OPTIONS_TYPE_FILE)) ? PRODUCTS_OPTIONS_VALUES_TEXT_ID : $value_id;
-
+// Base8_Obsidian
+          $attribute_base_cost = (float)$_POST['attribute_base_cost'];
           $value_price = (float)$_POST['value_price'];
           $value_price_w = $_POST['value_price_w'] ?? '0';  //- Not present if wholesale pricing isn't enabled for the site
           $value_price_w = ($value_price_w === '') ? '0' : $value_price_w;    //- Convert an empty entry into '0'
+          $product_a_tier1 = (float)$_POST['product_a_tier1'];
+          $product_a_tier2 = (float)$_POST['product_a_tier2'];
+          $product_a_tier3 = (float)$_POST['product_a_tier3'];
+          $product_a_tier4 = (float)$_POST['product_a_tier4'];
+          $product_a_tier5 = (float)$_POST['product_a_tier5'];
+          $product_a_tier6 = (float)$_POST['product_a_tier6'];
+          $product_a_tier7 = (float)$_POST['product_a_tier7'];
+          $product_a_tier8 = (float)$_POST['product_a_tier8'];
+          $product_a_tier9 = (float)$_POST['product_a_tier9'];
+          $product_a_tier10 = (float)$_POST['product_a_tier10'];
           $price_prefix = (int)$_POST['price_prefix'];
           $price_prefix = ($price_prefix == 1 ? '+' : ($price_prefix == 2 ? '-' : ''));
 
@@ -288,13 +302,24 @@ if (!empty($action)) {
             $attributes_image_name = $current_image_name;
           }
           $attributes_image_name = zen_limit_image_filename($attributes_image_name, TABLE_PRODUCTS_ATTRIBUTES, 'attributes_image');
-
-          $db->Execute("INSERT INTO " . TABLE_PRODUCTS_ATTRIBUTES . " (products_id, options_id, options_values_id, options_values_price, options_values_price_w, price_prefix, products_options_sort_order, product_attribute_is_free, products_attributes_weight, products_attributes_weight_prefix, attributes_display_only, attributes_default, attributes_discounted, attributes_image, attributes_price_base_included, attributes_price_onetime, attributes_price_factor, attributes_price_factor_offset, attributes_price_factor_onetime, attributes_price_factor_onetime_offset, attributes_qty_prices, attributes_qty_prices_onetime, attributes_price_words, attributes_price_words_free, attributes_price_letters, attributes_price_letters_free, attributes_required)
+// Base8_Obsidian
+          $db->Execute("INSERT INTO " . TABLE_PRODUCTS_ATTRIBUTES . " (products_id, options_id, options_values_id, attribute_base_cost, options_values_price, options_values_price_w, product_a_tier1, product_a_tier2, product_a_tier3, product_a_tier4, product_a_tier5, product_a_tier6, product_a_tier7, product_a_tier8, product_a_tier9, product_a_tier10, price_prefix, products_options_sort_order, product_attribute_is_free, products_attributes_weight, products_attributes_weight_prefix, attributes_display_only, attributes_default, attributes_discounted, attributes_image, attributes_price_base_included, attributes_price_onetime, attributes_price_factor, attributes_price_factor_offset, attributes_price_factor_onetime, attributes_price_factor_onetime_offset, attributes_qty_prices, attributes_qty_prices_onetime, attributes_price_words, attributes_price_words_free, attributes_price_letters, attributes_price_letters_free, attributes_required)
                         VALUES (" . (int)$products_id . ",
                                 " . (int)$options_id . ",
                                 " . (int)$values_id . ",
+                                " . (float)$attribute_base_cost . ",
                                 " . (float)$value_price . ",
                                 '" . zen_db_input($value_price_w) . "',
+                                " . (float)$product_a_tier1 . ",
+                                " . (float)$product_a_tier2 . ",
+                                " . (float)$product_a_tier3 . ",
+                                " . (float)$product_a_tier4 . ",
+                                " . (float)$product_a_tier5 . ",
+                                " . (float)$product_a_tier6 . ",
+                                " . (float)$product_a_tier7 . ",
+                                " . (float)$product_a_tier8 . ",
+                                " . (float)$product_a_tier9 . ",
+                                " . (float)$product_a_tier10 . ",
                                 '" . zen_db_input($price_prefix) . "',
                                 " . (int)$products_options_sort_order . ",
                                 " . (int)$product_attribute_is_free . ",
@@ -374,12 +399,58 @@ if (!empty($action)) {
               $values_id = (int)$_POST['values_id'];
           }
 // iii 030811 added END
-
+// Base8_Obsidian
           $products_id = (int)$_POST['products_id'];
           $options_id = (int)$_POST['options_id'];
+          $attribute_base_cost = (float)$_POST['attribute_base_cost'];
           $value_price = (float)$_POST['value_price'];
           $value_price_w = $_POST['value_price_w'] ?? '0';  //- Not present if wholesale pricing isn't enabled for the site
           $value_price_w = ($value_price_w === '') ? '0' : $value_price_w;    //- Convert an empty entry into '0'
+
+          $product_a_tier1 = $_POST['product_a_tier1'] ?? '0';  //- Not present if price tier isn't enabled for the site
+          $product_a_tier1 = ($product_a_tier1 === '') ? '0' : $product_a_tier1;  //- Convert an empty entry into '0'
+
+          $product_a_tier2 = $_POST['product_a_tier2'] ?? '0';  //- Not present if price tier isn't enabled for the site
+          $product_a_tier2 = ($product_a_tier2 === '') ? '0' : $product_a_tier2;  //- Convert an empty entry into '0'
+
+          $product_a_tier3 = $_POST['product_a_tier3'] ?? '0';  //- Not present if price tier isn't enabled for the site
+          $product_a_tier3 = ($product_a_tier3 === '') ? '0' : $product_a_tier3;  //- Convert an empty entry into '0'
+          
+          $product_a_tier4 = $_POST['product_a_tier4'] ?? '0';  //- Not present if price tier isn't enabled for the site
+          $product_a_tier4 = ($product_a_tier4 === '') ? '0' : $product_a_tier4;  //- Convert an empty entry into '0'
+          
+          $product_a_tier5 = $_POST['product_a_tier5'] ?? '0';  //- Not present if price tier isn't enabled for the site
+          $product_a_tier5 = ($product_a_tier5 === '') ? '0' : $product_a_tier5;  //- Convert an empty entry into '0'
+          
+          $product_a_tier6 = $_POST['product_a_tier6'] ?? '0';  //- Not present if price tier isn't enabled for the site
+          $product_a_tier6 = ($product_a_tier6 === '') ? '0' : $product_a_tier6;  //- Convert an empty entry into '0'
+
+          $product_a_tier7 = $_POST['product_a_tier7'] ?? '0';  //- Not present if price tier isn't enabled for the site
+          $product_a_tier7 = ($product_a_tier7 === '') ? '0' : $product_a_tier7;  //- Convert an empty entry into '0'
+
+          $product_a_tier8 = $_POST['product_a_tier8'] ?? '0';  //- Not present if price tier isn't enabled for the site
+          $product_a_tier8 = ($product_a_tier8 === '') ? '0' : $product_a_tier8;  //- Convert an empty entry into '0'
+
+          $product_a_tier9 = $_POST['product_a_tier9'] ?? '0';  //- Not present if price tier isn't enabled for the site
+          $product_a_tier9 = ($product_a_tier9 === '') ? '0' : $product_a_tier9;  //- Convert an empty entry into '0'
+
+          $product_a_tier10 = $_POST['product_a_tier10'] ?? '0';  //- Not present if wholesale pricing isn't enabled for the site
+          $product_a_tier10 = ($product_a_tier10 === '') ? '0' : $product_a_tier10;    //- Convert an empty entry into '0'
+
+
+
+           $product_a_tier1 = (float)$_POST['product_a_tier1'];
+           $product_a_tier2 = (float)$_POST['product_a_tier2'];
+           $product_a_tier3 = (float)$_POST['product_a_tier3'];
+           $product_a_tier4 = (float)$_POST['product_a_tier4'];
+           $product_a_tier5 = (float)$_POST['product_a_tier5'];
+           $product_a_tier6 = (float)$_POST['product_a_tier6'];
+           $product_a_tier7 = (float)$_POST['product_a_tier7'];
+           $product_a_tier8 = (float)$_POST['product_a_tier8'];
+           $product_a_tier9 = (float)$_POST['product_a_tier9'];
+           $product_a_tier10 = (float)$_POST['product_a_tier10'];
+        
+          
           $price_prefix = (int)$_POST['price_prefix'];
           $price_prefix = ($price_prefix == 1 ? '+' : ($price_prefix == 2 ? '-' : ''));
 
@@ -439,13 +510,24 @@ if (!empty($action)) {
           $db->Execute("UPDATE " . TABLE_PRODUCTS_ATTRIBUTES . "
                         SET attributes_image = '" . zen_db_input($attributes_image_name) . "'
                         WHERE products_attributes_id = " . $attribute_id);
-
+// Base8_Obsidian
           $db->Execute("UPDATE " . TABLE_PRODUCTS_ATTRIBUTES . "
                         SET products_id = " . (int)$products_id . ",
                             options_id = " . (int)$options_id . ",
                             options_values_id = " . (int)$values_id . ",
+                            attribute_base_cost = " . (float)$attribute_base_cost . ",
                             options_values_price = " . (float)$value_price . ",
                             options_values_price_w = '" . zen_db_input($value_price_w) . "',
+                            product_a_tier1 = " . (float)$product_a_tier1 . ",
+                            product_a_tier2 = " . (float)$product_a_tier2 . ",
+                            product_a_tier3 = " . (float)$product_a_tier3 . ",
+                            product_a_tier4 = " . (float)$product_a_tier4 . ",
+                            product_a_tier5 = " . (float)$product_a_tier5 . ",
+                            product_a_tier6 = " . (float)$product_a_tier6 . ",
+                            product_a_tier7 = " . (float)$product_a_tier7 . ",
+                            product_a_tier8 = " . (float)$product_a_tier8 . ",
+                            product_a_tier9 = " . (float)$product_a_tier9 . ",
+                            product_a_tier10 = " . (float)$product_a_tier10 . ",
                             price_prefix = '" . zen_db_input($price_prefix) . "',
                             products_options_sort_order = " . (int)$products_options_sort_order . ",
                             product_attribute_is_free = " . (int)$product_attribute_is_free . ",
@@ -676,10 +758,15 @@ function zen_js_option_values_list($selectedName, $fieldName)
     <!-- header_eof //-->
 
     <!-- body //-->
+<?php if (WS_PRO_MASTER_SWI == 'ON') { ?>
+    <div class="container-fluid BlackRaven">
+<?php } else { ?>
     <div class="container-fluid">
+<?php } ?>
+
       <!-- body_text //-->
       <div class="row">
-        <h1 class="col-sm-4"><?php echo HEADING_TITLE_ATRIB; ?></h1>
+        <h1 class="col-sm-4 BlackRaven"><?php echo HEADING_TITLE_ATRIB; ?></h1>
         <div class="col-sm-4">
           <div class="dropdown">
             <button class="btn btn-default dropdown-toggle" type="button" id="menu1" data-toggle="dropdown">
@@ -687,8 +774,8 @@ function zen_js_option_values_list($selectedName, $fieldName)
               <span class="caret"></span>
             </button>
             <ul class="dropdown-menu" role="menu" aria-labelledby="menu1">
-              <li role="presentation"><a role="menuitem" href="<?php echo zen_href_link(FILENAME_OPTIONS_NAME_MANAGER) ?>" target="_blank"><?php echo IMAGE_OPTION_NAMES; ?></a></li>
-              <li role="presentation"><a role="menuitem" href="<?php echo zen_href_link(FILENAME_OPTIONS_VALUES_MANAGER) ?>" target="_blank"><?php echo IMAGE_OPTION_VALUES; ?></a></li>
+              <li role="presentation"><a role="menuitem" href="<?php echo zen_href_link(FILENAME_OPTIONS_NAME_MANAGER) ?>" target="_self"><?php echo IMAGE_OPTION_NAMES; ?></a></li>
+              <li role="presentation"><a role="menuitem" href="<?php echo zen_href_link(FILENAME_OPTIONS_VALUES_MANAGER) ?>" target="_self"><?php echo IMAGE_OPTION_VALUES; ?></a></li>
               <?php
               // -----
               // Enable an observer to provide additional-action link/text pairs, which are output here.
@@ -744,6 +831,7 @@ function zen_js_option_values_list($selectedName, $fieldName)
           if (isset($_GET['search']) && zen_not_null($_GET['search'])) {
             echo '<a href="' . zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING) . '" class="btn btn-default" role="button">' . IMAGE_RESET . '</a>&nbsp;&nbsp;';
           }
+
           echo zen_draw_label(HEADING_TITLE_SEARCH_DETAIL, 'search') . ' ' . zen_draw_input_field('search', '', 'id="search"') . zen_hide_session_id();
           if (isset($_GET['search']) && zen_not_null($_GET['search'])) {
             $keywords = zen_db_input(zen_db_prepare_input($_GET['search']));
@@ -763,8 +851,8 @@ function zen_js_option_values_list($selectedName, $fieldName)
           <?php echo zen_draw_hidden_field('current_category_id', $_GET['current_category_id']); ?>
           <div class="col-xs-6 col-sm-4 text-danger"><strong><?php echo TEXT_DELETE_ALL_ATTRIBUTES . $products_filter . '<br>' . zen_get_products_name($products_filter); ?></strong></div>
           <div class="col-xs-6 col-sm-8">
-            <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash" aria-hidden="true"></i> <?php echo IMAGE_DELETE; ?></button>
-            <?php echo '<a href="' . zen_href_link(FILENAME_ATTRIBUTES_CONTROLLER, 'products_filter=' . $products_filter . '&current_category_id=' . $current_category_id . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '')) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>'; ?>
+            <button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash" aria-hidden="true"></i>&nbsp;<?php echo IMAGE_DELETE; ?></button>
+            <?php echo '<a href="' . zen_href_link(FILENAME_ATTRIBUTES_CONTROLLER, 'products_filter=' . $products_filter . '&current_category_id=' . $current_category_id . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '')) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'; ?>
           </div>
           <?php echo '</form>'; ?>
         </div>
@@ -786,7 +874,7 @@ function zen_js_option_values_list($selectedName, $fieldName)
             <div class="col-sm-8">
               <button type="submit" class="btn btn-danger">
                 <?php echo zen_icon('trash', size: '', hidden: true) . '&nbsp;' . IMAGE_DELETE; ?></button>
-              <?php echo '<a href="' . zen_href_link(FILENAME_ATTRIBUTES_CONTROLLER, 'products_filter=' . $products_filter . '&current_category_id=' . $current_category_id . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '')) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>'; ?>
+              <?php echo '<a href="' . zen_href_link(FILENAME_ATTRIBUTES_CONTROLLER, 'products_filter=' . $products_filter . '&current_category_id=' . $current_category_id . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '')) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'; ?>
             </div>
           </div>
           <?php echo '</form>'; ?>
@@ -829,7 +917,7 @@ function zen_js_option_values_list($selectedName, $fieldName)
               <?php echo zen_draw_pulldown_products('products_update_id', 'size="15" class="form-control"', $products_exclude_array, true, '', true); ?></div>
             <div class="col-sm-6 text-center">
               <button type="submit" class="btn btn-primary"><i class="fa-solid fa-copy" aria-hidden="true"></i> <?php echo IMAGE_COPY; ?></button>
-              <?php echo '<a href="' . zen_href_link(FILENAME_ATTRIBUTES_CONTROLLER, 'products_filter=' . $products_filter . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '')) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>'; ?></div>
+              <?php echo '<a href="' . zen_href_link(FILENAME_ATTRIBUTES_CONTROLLER, 'products_filter=' . $products_filter . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '')) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'; ?></div>
           </div>
           <?php echo '</form>'; ?>
         </div>
@@ -861,7 +949,7 @@ function zen_js_option_values_list($selectedName, $fieldName)
               <?php echo zen_draw_pulldown_categories_having_products('categories_update_id', 'size="5" class="form-control"', '', true, true); ?></div>
             <div class="col-sm-6 text-center">
               <button type="submit" class="btn btn-primary"><i class="fa-solid fa-copy" aria-hidden="true"></i> <?php echo IMAGE_COPY; ?></button>
-              <?php echo '<a href="' . zen_href_link(FILENAME_ATTRIBUTES_CONTROLLER, 'products_filter=' . $products_filter . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '')) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>'; ?></div>
+              <?php echo '<a href="' . zen_href_link(FILENAME_ATTRIBUTES_CONTROLLER, 'products_filter=' . $products_filter . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '')) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'; ?></div>
           </div>
           <?php echo '</form>'; ?>
         </div>
@@ -881,8 +969,73 @@ function zen_js_option_values_list($selectedName, $fieldName)
             <?php echo zen_draw_hidden_field('products_filter', $products_filter); ?>
             <?php echo zen_draw_hidden_field('current_category_id', $current_category_id); ?>
             <?php
+            
+// Raven this is the split point for showing the error product is not zero, prior to this line it is 0
+
             if ($_GET['products_filter'] !== 0) {
               ?>
+
+<?php if (WS_PRO_MASTER_SWI == 'ON') { ?>
+              <div class="form-group">
+                <div id="RavenBlockAttCon" class="col-sm-3 col-lg-2">
+                <br/>
+            <?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_WS_RT_PCONTROL == 'Show') { // Base8_wsPRO for ZC-2.0.1 ?>
+                    <?php echo TABLE_HEADING_CATGROUP; ?></br>
+                <?php 
+                $find_owl = $db->Execute("SELECT product_ws_rt_switch FROM " . TABLE_PRODUCTS . " WHERE products_id=" . $products_filter); 
+                echo zen_display_grey_owl_short($find_owl->fields['product_ws_rt_switch']).'<br>'; ?>
+                
+                <?php if ($find_owl->fields['product_ws_rt_switch'] == 4 ) { // Notice - Warning - BOTH category found - price has been bridged ?>
+                        <span class="alert-warning text-center">
+                        <?php $find_bmcatgrp = $db->Execute("SELECT link_tnt_g, link_category_g
+                                                             FROM " . TABLE_BRIDGE_MATRIX_MANAGER . "
+                                                             WHERE link_category_g = 'BOTH' ");
+                        $bm_catgrp = $find_bmcatgrp->fields['link_category_g'] ?? 'None Found';
+                        $bm_tntg = $find_bmcatgrp->fields['link_tnt_g'] ?? 'None Found';
+                        $display_tnt_tier_pricing_level = get_catlink_admin_tier_price($products_filter);
+                        
+                        echo '<br/>Note: Bridged Pricing '.($display_tnt_tier_pricing_level != '' ? $display_tnt_tier_pricing_level : 'p.products_price').'<br/> as default price.<br/>';
+                        ?>
+                        </span>
+                <?php } ?>
+            <?php } ?>
+
+<?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') { // listing display
+$tappie = $db->Execute("select products_image FROM " . TABLE_PRODUCTS . " WHERE products_id=" . $_GET['products_filter']); 
+echo (isset($tappie->fields['products_image']) ? zen_image(DIR_WS_CATALOG_IMAGES . $tappie->fields['products_image'], $tappie->fields['products_image'], ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT) . '&nbsp;': zen_image(DIR_WS_CATALOG_IMAGES . PRODUCTS_IMAGE_NO_IMAGE, $tappie->fields['products_image'], ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT) . '&nbsp;' );
+} ?>
+                  <?php
+                  $display_priced_by_attributes = zen_get_products_price_is_priced_by_attributes($_GET['products_filter']);
+                  echo ($display_priced_by_attributes ? '<span class="text-warning"><strong>' . TEXT_PRICED_BY_ATTRIBUTES . '</strong></span>' . '<br />' : '');
+
+ if (WS_PRO_MASTER_SWI == 'ON') { // Add Tier Pricing Based on Split_3_Scions or Product or Customer TNT_Group
+    if (WS_PRO_TIERED_MASTER == 'Split_3_Scions') { 
+    echo '<br/><span class="greyText">'.CPL_TIER_PRICING_BASE_SPLIT_3_SCIONS.'</span><br/>'.zen_get_products_display_price($_GET['products_filter']) . '<br /><br />';
+
+    } elseif (WS_PRO_TIERED_MASTER == 'Tiered' && WS_PRO_TIER_PRICING_BASE == 'TNT_Group') {
+    echo '<br/><span class="greyText">'.CPL_TIER_PRICING_BASE_TNT_GROUP.'</span><br/>'.zen_get_products_display_price($_GET['products_filter']) . '<br /><br />';
+
+    } elseif (WS_PRO_TIERED_MASTER == 'Tiered' && WS_PRO_TIER_PRICING_BASE == 'Product') { 
+    echo '<br/><span class="greyText">'.CPL_TIER_PRICING_BASE_PRODUCT.'</span><br/>'.zen_get_products_display_price($_GET['products_filter']) . '<br /><br />';
+    
+    } else { // (stock selected) 
+    echo zen_get_products_display_price($_GET['products_filter']) . '<br /><br />';
+    }
+} else { // stock
+  echo zen_get_products_display_price($_GET['products_filter']) . '<br /><br />';
+}
+                  echo zen_get_products_quantity_min_units_display($_GET['products_filter'], $include_break = true);
+                  ?>
+                </div>
+
+                <br/><div class="col-offset-sm-1 col-xs-7 col-sm-7"><?php echo TEXT_PRODUCT_TO_VIEW; ?></div><br/>
+                <div class="col-xs-8 col-sm-8 col-md-6 col-lg-5"><?php echo zen_draw_pulldown_products('products_filter', 'class="form-control"', '', true, $_GET['products_filter'], true, true); ?></div>
+                <div class="col-xs-2 col-sm-3 col-md-5 col-lg-7">
+                  <button type="submit" class="btn btn-primary"><?php echo IMAGE_DISPLAY; ?></button>
+                </div>
+              </div>
+<!-- block Raven -->
+<?php } else { // stock ?>
               <div class="form-group">
                 <div class="col-xs-offset-2 col-offset-sm-1 col-xs-7 col-sm-7"><?php echo TEXT_PRODUCT_TO_VIEW; ?></div>
               </div>
@@ -900,6 +1053,8 @@ function zen_js_option_values_list($selectedName, $fieldName)
                   <button type="submit" class="btn btn-primary"><?php echo IMAGE_DISPLAY; ?></button>
                 </div>
               </div>
+<?php } ?>
+
             <?php } // product dropdown ?>
             <?php echo '</form>'; ?>
           </div>
@@ -936,9 +1091,10 @@ function zen_js_option_values_list($selectedName, $fieldName)
         <?php
         if ($action == '') {
           ?>
+<?php if (WS_PRO_MASTER_SWI == 'ON' && ATT_LEGEND_SHOW == 'Show' || WS_PRO_MASTER_SWI == 'OFF') { // Raven new switch ON|ON|STOCK ?>
           <div class="row">
             <div class="col-sm-12">
-              <table class="table-bordered">
+              <table id="attribute_legend" class="table-bordered" >
                 <tr>
                   <td class="text-right"><?php echo LEGEND_BOX; ?></td>
                   <td class="text-center"><?php echo LEGEND_ATTRIBUTES_DISPLAY_ONLY; ?></td>
@@ -961,6 +1117,7 @@ function zen_js_option_values_list($selectedName, $fieldName)
                       <i class="fa-solid fa-square fa-stack-2x read-only-attr-txt" aria-hidden="true"></i>
                       <i class="fa-solid fa-check fa-stack-1x" aria-hidden="true"></i>
                     </span>
+                    </td>
                   <td class="text-center">
                     <span class="fa-stack">
                       <i class="fa-solid fa-square fa-stack-2x is-free-attr-txt opacity-25" aria-hidden="true"></i>
@@ -1029,8 +1186,10 @@ function zen_js_option_values_list($selectedName, $fieldName)
                   </td>
                 </tr>
               </table>
+              <br/>
             </div>
           </div>
+        <?php } ?>
         <?php } ?>
         <?php
             $attributes_query_raw = "SELECT pa.*
@@ -1044,7 +1203,7 @@ function zen_js_option_values_list($selectedName, $fieldName)
             $attributes_split = new splitPageResults($_GET['page'], MAX_DISPLAY_SEARCH_RESULTS, $attributes_query_raw, $attributes_query_numrows);
             ?>
         <div class="row">
-          <?php echo zen_draw_separator('pixel_trans.gif') ?>
+          <?php zen_draw_separator('pixel_black.gif', '90%', '2'); ?>
           <div class="col-sm-6"><?php echo $attributes_split->display_count($attributes_query_numrows, MAX_DISPLAY_SEARCH_RESULTS, $_GET['page'], TEXT_DISPLAY_NUMBER_OF_ATTRIBUTES); ?></div>
           <?php $exclude_array = ['page', 'attributes_id']; ?>
           <div class="col-sm-6 text-right"><?php echo $attributes_split->display_links($attributes_query_numrows, MAX_DISPLAY_SEARCH_RESULTS, MAX_DISPLAY_PAGE_LINKS, $_GET['page'], zen_get_all_get_params($exclude_array)); ?></div>
@@ -1052,6 +1211,10 @@ function zen_js_option_values_list($selectedName, $fieldName)
         <div class="row">
           <div class="col-sm-12">
             <?php echo zen_draw_form('attributes', FILENAME_ATTRIBUTES_CONTROLLER, 'action=' . $form_action . '&' . ($currentPage != 0 ? 'page=' . $currentPage . '&' : '') . 'products_filter=' . $products_filter, 'post', 'enctype="multipart/form-data" class="form-horizontal"') . "\n"; ?>
+
+    <?php if (WS_PRO_MASTER_SWI == 'ON') { // Hide table heading display ?>
+            <table class="table table_twitched table-condensed">                
+          <?php } else { // stock ?>
             <table class="table table-striped table-condensed">
               <tr class="dataTableHeadingRow">
                 <td class="dataTableHeadingContent"><?php echo TABLE_HEADING_ID; ?></td>
@@ -1065,15 +1228,22 @@ function zen_js_option_values_list($selectedName, $fieldName)
                 <td class="dataTableHeadingContent text-right"><?php echo TABLE_HEADING_PRICE_TOTAL; ?></td>
                 <td class="dataTableHeadingContent text-center"><?php echo TABLE_HEADING_ACTION; ?></td>
               </tr>
-
+    <?php } ?>
               <?php
               $next_id = 1;
               $attributes_values = $db->Execute($attributes_query_raw);
+$fix_colspan = 10; // Twitch match with field display - default => '10'
+if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_BASE_COST_ATTRIB == 'Show') { 
+$fix_colspan++; // add one to column count
+}
+if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_SHOW_ADMIN_ATTCONTROL_TIER_PRICING == 'Show') {
+$fix_colspan++; // add one to column count
+}
 
               if ($attributes_values->RecordCount() == 0) {
                 ?>
                 <tr>
-                  <td colspan="10" class="pageHeading text-center">
+                  <td colspan="<?php echo $fix_colspan; ?>" class="pageHeading text-center">
                     <?php echo ($products_filter === 0 ? TEXT_NO_PRODUCTS_SELECTED : TEXT_NO_ATTRIBUTES_DEFINED . $products_filter . ' ' . zen_get_products_model($products_filter) . ' - ' . zen_get_products_name($products_filter)); ?>
                   </td>
                 </tr>
@@ -1082,7 +1252,7 @@ function zen_js_option_values_list($selectedName, $fieldName)
               } else {
                 ?>
                 <tr>
-                  <td colspan="10" class="pageHeading text-center">
+                  <td colspan="<?php echo $fix_colspan; ?>" class="pageHeading text-center">
                     <?php echo TEXT_INFO_ID . $products_filter . ' ' . zen_get_products_model($products_filter) . ' - ' . zen_get_products_name($products_filter); ?>
                   </td>
                 </tr>
@@ -1123,21 +1293,49 @@ function zen_js_option_values_list($selectedName, $fieldName)
                         </a>
                       <?php } ?>
                     </td>
+                <?php if (WS_PRO_MASTER_SWI == 'ON') { // Redoc - no need to show option name repeatedly ?>
+                
+                <?php } else { // stock ?>
                     <td class="pageHeading" colspan="9"><?php echo $current_options_name; ?></td>
+                <?php } ?>
                   </tr>
                 <?php } // option name delete    ?>
+<?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') { // bof Twitch TAP Thumb - Show header for each attribute ?>
+<?php if ($action == '') { ?>
+              <tr class="dataTableHeadingRow">
+                <td class="dataTableHeadingContent"><?php echo TABLE_HEADING_ID; ?></td>
+                <td class="dataTableHeadingContent"><?php echo TABLE_HEADING_OPTION_NAME; ?></td>
+                <td class="dataTableHeadingContent"><?php echo TABLE_HEADING_OPTION_VALUE; ?></td>
+                <td class="dataTableHeadingContent">&nbsp;</td>
+            <?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_BASE_COST_ATTRIB == 'Show') { ?>
+                <td class="dataTableHeadingContent text-center"><?php echo TABLE_HEADING_ATT_BASE_COST; ?></td>
+            <?php } ?>
+            <?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_SHOW_ADMIN_ATTCONTROL_TIER_PRICING == 'Show') { ?>
+                <td class="dataTableHeadingContent text-center"><?php echo TABLE_HEADING_TIER_PRICING_LEVEL_ATT; ?></td>
+            <?php } ?>
+                <td class="dataTableHeadingContent text-right"><?php echo TABLE_HEADING_OPTION_PRICE_PREFIX; ?>&nbsp;<?php echo TABLE_HEADING_OPTION_PRICE; ?></td>
+                <td class="dataTableHeadingContent text-right"><?php echo TABLE_HEADING_OPTION_WEIGHT_PREFIX; ?>&nbsp;<?php echo TABLE_HEADING_OPTION_WEIGHT; ?></td>
+                <td class="dataTableHeadingContent text-right"><?php echo TABLE_HEADING_OPTION_SORT_ORDER; ?></td>
+                <td class="dataTableHeadingContent text-center"><?php echo LEGEND_BOX; ?></td>
+                <td class="dataTableHeadingContent text-right"><?php echo TABLE_HEADING_PRICE_TOTAL; ?></td>
+                <td class="dataTableHeadingContent text-center"><?php echo TABLE_HEADING_ACTION; ?></td>
+              </tr>
+<?php } } // eof Twitch TAP Thumb ?>
+
+<?php // Edit page begins ?>
                 <?php if (($action == 'update_attribute') && ($_GET['attribute_id'] == $attributes_value['products_attributes_id'])) { ?>
                   <tr>
-                    <td colspan="10"><?php echo zen_black_line(); ?></td>
+                    <td colspan="<?php echo $fix_colspan; ?>"><?php echo zen_black_line(); ?></td>
                   </tr>
                   <tr>
-                    <td colspan="10">
+                    <td colspan="<?php echo $fix_colspan; ?>">
                       <div class="row">
                         <div class="col-xs-6 col-sm-6"><h3><?php echo PRODUCTS_ATTRIBUTES_EDITING; ?></h3></div>
                         <div class="col-xs-6 col-sm-6 text-right">
                           <?php echo TEXT_SAVE_CHANGES; ?>&nbsp;
-                          <button type="submit" class="btn btn-primary"><?php echo IMAGE_UPDATE; ?></button>
-                          <a href="<?php echo zen_href_link(FILENAME_ATTRIBUTES_CONTROLLER, ($currentPage != 0 ? 'page=' . $currentPage . '&' : '') . 'products_filter=' . $products_filter . '&current_category_id=' . $current_category_id); ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a>
+                          <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i>&nbsp;<?php echo IMAGE_UPDATE; ?></button>
+
+                          <a href="<?php echo zen_href_link(FILENAME_ATTRIBUTES_CONTROLLER, ($currentPage != 0 ? 'page=' . $currentPage . '&' : '') . 'products_filter=' . $products_filter . '&current_category_id=' . $current_category_id); ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a>
                         </div>
                       </div>
                       <div class="row">
@@ -1209,6 +1407,13 @@ function zen_js_option_values_list($selectedName, $fieldName)
                         $attributes_value_price_prefix = ($attributes_value['price_prefix'] == '+' ? 1 : ($attributes_value['price_prefix'] == '-' ? 2 : 0));
                         $products_attributes_weight_prefix = ($attributes_value['products_attributes_weight_prefix'] == '+' ? 1 : ($attributes_value['price_prefix'] == '-' ? 2 : 0));
                         ?>
+                    <?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_BASE_COST_ATTRIB == 'Show') { // Twitch Edit Prices ?>
+                        <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+                            <?php echo zen_draw_label(TABLE_HEADING_ATT_BASE_COST, 'attribute_base_cost', 'class="control-label"'); ?>
+                            <?php echo zen_draw_input_field('attribute_base_cost', $attributes_value['attribute_base_cost'], 'size="6" class="form-control"'); ?>
+                        </div>
+                    <?php } else { echo zen_draw_hidden_field('attribute_base_cost', $attributes_value['attribute_base_cost']); } // pass any existing data when hidden ?>
+                    
                         <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
                           <?php echo zen_draw_label(TABLE_HEADING_OPTION_PRICE, 'value_price', 'class="control-label"'); ?>
                           <div class="input-group">
@@ -1217,7 +1422,7 @@ function zen_js_option_values_list($selectedName, $fieldName)
                             <?php echo zen_draw_input_field('value_price', $attributes_value['options_values_price'], 'class="form-control" id="value_price"'); ?>
                           </div>
                         </div>
-<?php
+<?php // Raven - test display and changes these two ws codes present
                         if ($wholesale_pricing_enabled === true) {
 ?>
                       <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
@@ -1275,6 +1480,81 @@ function zen_js_option_values_list($selectedName, $fieldName)
                         } // ATTRIBUTES_ENABLED_PRICE_FACTOR
                         ?>
                       </div>
+<?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_SHOW_ADMIN_ATTCONTROL_TIER_PRICING == 'Show') { // Twitch Edit Prices ?>
+<div class="row" style="margin: .5em 0;"> <?php // Twitch Tracer  style="background: #CCC;" ?>
+        <?php if (WS_PRO_A_TIER1 == 'aTier1') { ?> <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+            <?php echo zen_draw_label(TEXT_A_TIER1, 'product_a_tier1', 'class="control-label_left"'); ?>
+            <?php echo zen_draw_input_field('product_a_tier1', $attributes_value['product_a_tier1'], 'size="6" class="form-control" id="product_a_tier1"'); ?></div>
+        <?php } else { 
+        echo zen_draw_hidden_field('product_a_tier1', (isset($attributes_value['product_a_tier1']) ? $attributes_value['product_a_tier1'] : '0.0')); } // pass any existing data when hidden ?>
+
+        <?php if (WS_PRO_A_TIER2 == 'aTier2') { ?> <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+            <?php echo zen_draw_label(TEXT_A_TIER2, 'product_a_tier2', 'class="control-label_left"'); ?>
+            <?php echo zen_draw_input_field('product_a_tier2', $attributes_value['product_a_tier2'], 'size="6" class="form-control" id="product_a_tier2"'); ?></div>
+        <?php } else { 
+        echo zen_draw_hidden_field('product_a_tier2', (isset($attributes_value['product_a_tier2']) ? $attributes_value['product_a_tier2'] : '0.0')); } ?>
+
+        <?php if (WS_PRO_A_TIER3 == 'aTier3') { ?> <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+            <?php echo zen_draw_label(TEXT_A_TIER3, 'product_a_tier3', 'class="control-label_left"'); ?>
+            <?php echo zen_draw_input_field('product_a_tier3', $attributes_value['product_a_tier3'], 'size="6" class="form-control" id="product_a_tier3"'); ?></div>
+        <?php } else { 
+        echo zen_draw_hidden_field('product_a_tier3', (isset($attributes_value['product_a_tier3']) ? $attributes_value['product_a_tier3'] : '0.0')); } ?>
+
+        <?php if (WS_PRO_A_TIER4 == 'aTier4') { ?> <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+            <?php echo zen_draw_label(TEXT_A_TIER4, 'product_a_tier4', 'class="control-label_left"'); ?>
+            <?php echo zen_draw_input_field('product_a_tier4', $attributes_value['product_a_tier4'], 'size="6" class="form-control" id="product_a_tier4"'); ?></div>
+        <?php } else { 
+        echo zen_draw_hidden_field('product_a_tier4', (isset($attributes_value['product_a_tier4']) ? $attributes_value['product_a_tier4'] : '0.0')); } ?>
+
+        <?php if (WS_PRO_A_TIER5 == 'aTier5') { ?> <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+            <?php echo zen_draw_label(TEXT_A_TIER5, 'product_a_tier5', 'class="control-label_left"'); ?>
+            <?php echo zen_draw_input_field('product_a_tier5', $attributes_value['product_a_tier5'], 'size="6" class="form-control" id="product_a_tier5"'); ?></div>
+        <?php } else { 
+        echo zen_draw_hidden_field('product_a_tier5', (isset($attributes_value['product_a_tier5']) ? $attributes_value['product_a_tier5'] : '0.0')); } ?>
+
+        <?php if (WS_PRO_A_TIER6 == 'aTier6') { ?> <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+            <?php echo zen_draw_label(TEXT_A_TIER6, 'product_a_tier6', 'class="control-label_left"'); ?>
+            <?php echo zen_draw_input_field('product_a_tier6', $attributes_value['product_a_tier6'], 'size="6" class="form-control" id="product_a_tier6"'); ?></div>
+        <?php } else { 
+        echo zen_draw_hidden_field('product_a_tier6', (isset($attributes_value['product_a_tier6']) ? $attributes_value['product_a_tier6'] : '0.0')); } ?>
+
+        <?php if (WS_PRO_A_TIER7 == 'aTier7') { ?> <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+            <?php echo zen_draw_label(TEXT_A_TIER7, 'product_a_tier7', 'class="control-label_left"'); ?>
+            <?php echo zen_draw_input_field('product_a_tier7', $attributes_value['product_a_tier7'], 'size="6" class="form-control" id="product_a_tier7"'); ?></div>
+        <?php } else { 
+        echo zen_draw_hidden_field('product_a_tier7', (isset($attributes_value['product_a_tier7']) ? $attributes_value['product_a_tier7'] : '0.0')); } ?>
+
+        <?php if (WS_PRO_A_TIER8 == 'aTier8') { ?> <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+            <?php echo zen_draw_label(TEXT_A_TIER8, 'product_a_tier8', 'class="control-label_left"'); ?>
+            <?php echo zen_draw_input_field('product_a_tier8', $attributes_value['product_a_tier8'], 'size="6" class="form-control" id="product_a_tier8"'); ?></div>
+        <?php } else { 
+        echo zen_draw_hidden_field('product_a_tier8', (isset($attributes_value['product_a_tier7']) ? $attributes_value['product_a_tier8'] : '0.0')); } ?>
+
+        <?php if (WS_PRO_A_TIER9 == 'aTier9') { ?> <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+            <?php echo zen_draw_label(TEXT_A_TIER9, 'product_a_tier9', 'class="control-label_left"'); ?>
+            <?php echo zen_draw_input_field('product_a_tier9', $attributes_value['product_a_tier9'], 'size="6" class="form-control" id="product_a_tier9"'); ?></div>
+        <?php } else { 
+        echo zen_draw_hidden_field('product_a_tier9', (isset($attributes_value['product_a_tier9']) ? $attributes_value['product_a_tier9'] : '0.0')); } ?>
+
+        <?php if (WS_PRO_A_TIER10 == 'aTier10') { ?> <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+            <?php echo zen_draw_label(TEXT_A_TIER10, 'product_a_tier10', 'class="control-label_left"'); ?>
+            <?php echo zen_draw_input_field('product_a_tier10', $attributes_value['product_a_tier10'], 'size="6" class="form-control" id="product_a_tier10"'); ?></div>
+        <?php } else { 
+        echo zen_draw_hidden_field('product_a_tier10', (isset($attributes_value['product_a_tier10']) ? $attributes_value['product_a_tier10'] : '0.0')); } ?>
+
+</div>
+<?php } else { // pass any existing data when hidden
+        echo zen_draw_hidden_field('product_a_tier1', $attributes_value['product_a_tier1']);
+        echo zen_draw_hidden_field('product_a_tier2', $attributes_value['product_a_tier2']);
+        echo zen_draw_hidden_field('product_a_tier3', $attributes_value['product_a_tier3']);
+        echo zen_draw_hidden_field('product_a_tier4', $attributes_value['product_a_tier4']);
+        echo zen_draw_hidden_field('product_a_tier5', $attributes_value['product_a_tier5']);
+        echo zen_draw_hidden_field('product_a_tier6', $attributes_value['product_a_tier6']);
+        echo zen_draw_hidden_field('product_a_tier7', $attributes_value['product_a_tier7']);
+        echo zen_draw_hidden_field('product_a_tier8', $attributes_value['product_a_tier8']);
+        echo zen_draw_hidden_field('product_a_tier9', $attributes_value['product_a_tier9']);
+        echo zen_draw_hidden_field('product_a_tier10', $attributes_value['product_a_tier10']);
+} ?>  
                       <hr style="border: inherit; margin: 10px 0;">
                       <?php if (ATTRIBUTES_ENABLED_QTY_PRICES == 'true') { ?>
                         <div class="row">
@@ -1401,10 +1681,12 @@ function zen_js_option_values_list($selectedName, $fieldName)
                           $default_directory = 'attributes/';
                         }
                         ?>
-                        <h4><?php echo TEXT_ATTRIBUTES_IMAGE; ?></h4>
+                        <h4><?php echo TEXT_ATTRIBUTES_IMAGE; ?></h4> 
                         <div class="row">
                           <div class="form-group">
                             <div class="col-sm-2">
+                          <?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') { // edit att display
+                          echo '</br><br> Be mindful of the image size to upload </br>'; } ?>
                               <?php echo ($attributes_value['attributes_image'] != '' ? zen_image(DIR_WS_CATALOG_IMAGES . $attributes_value['attributes_image']) . '<br>' . $attributes_value['attributes_image'] : ''); ?>
                             </div>
                             <div class="col-sm-6 col-lg-4">
@@ -1483,7 +1765,7 @@ function zen_js_option_values_list($selectedName, $fieldName)
                     </td>
                   </tr>
                   <tr>
-                    <td colspan="10"><?php echo zen_black_line(); ?></td>
+                    <td colspan="<?php echo $fix_colspan; ?>"><?php echo zen_black_line(); ?></td>
                   </tr>
                   <?php
                 } elseif (($action == 'delete_product_attribute') && ($_GET['attribute_id'] == $attributes_value['products_attributes_id'])) {
@@ -1492,34 +1774,75 @@ function zen_js_option_values_list($selectedName, $fieldName)
                   echo zen_draw_hidden_field('delete_attribute_id', $_GET['attribute_id']);
                   ?>
                   <tr>
-                    <td colspan="10"><?php echo zen_black_line(); ?></td>
+                    <td colspan="<?php echo $fix_colspan; ?>"><?php echo zen_black_line(); ?></td>
                   </tr>
+<?php // bof Twitch TAP Thumb - Show header for each attribute in delete display ?>
+<?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') { // heading display ?>
+              <tr class="dataTableHeadingRow">
+                <td class="dataTableHeadingContent"><?php echo TABLE_HEADING_ID; ?></td>
+                <td class="dataTableHeadingContent"><?php echo TABLE_HEADING_OPTION_NAME; ?></td>
+                <td class="dataTableHeadingContent"><?php echo TABLE_HEADING_OPTION_VALUE; ?></td>
+                <td class="dataTableHeadingContent">&nbsp;</td>
+            <?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_BASE_COST_ATTRIB == 'Show') { ?>
+                <td class="dataTableHeadingContent text-center"><?php echo TABLE_HEADING_ATT_BASE_COST; ?></td>
+            <?php } ?>
+            <?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_SHOW_ADMIN_ATTCONTROL_TIER_PRICING == 'Show') { ?>
+                <td class="dataTableHeadingContent text-center"><?php echo '&nbsp;'; // Redoc not used on delete focus - TABLE_HEADING_TIER_PRICING_LEVEL_ATT; ?></td>
+            <?php } ?>
+                <td class="dataTableHeadingContent text-right"><?php echo TABLE_HEADING_OPTION_PRICE_PREFIX; ?>&nbsp;<?php echo TABLE_HEADING_OPTION_PRICE; ?></td>
+                <td class="dataTableHeadingContent text-right"><?php echo TABLE_HEADING_OPTION_WEIGHT_PREFIX; ?>&nbsp;<?php echo TABLE_HEADING_OPTION_WEIGHT; ?></td>
+                <td class="dataTableHeadingContent text-right"><?php echo TABLE_HEADING_OPTION_SORT_ORDER; ?></td>
+                <td class="dataTableHeadingContent text-center"><?php echo LEGEND_BOX; ?></td>
+                <td class="dataTableHeadingContent text-right"><?php echo TABLE_HEADING_PRICE_TOTAL; ?></td>
+                <td class="dataTableHeadingContent text-center"><?php echo TABLE_HEADING_ACTION; ?></td>
+              </tr>
+<?php } // eof Twitch TAP Thumb ?>
                   <tr>
+                <?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_BASE_COST_ATTRIB == 'Show') { ?>
+                    <td colspan="<?php echo $fix_colspan; ?>" class="pageHeading text-center alert-warning"><?php echo PRODUCTS_ATTRIBUTES_DELETE; ?></td>
+                <?php } else { // stock ?>
                     <td colspan="6" class="pageHeading"><?php echo PRODUCTS_ATTRIBUTES_DELETE; ?></td>
                     <td colspan="3" class="pageHeading text-center"><?php echo PRODUCTS_ATTRIBUTES_DELETE; ?></td>
                     <td>&nbsp;</td>
+                <?php } ?>
+
                   </tr>
                   <tr>
                     <td><b><?php echo $attributes_value['products_attributes_id']; ?></b></td>
+<?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') { // listing display ?>
+                    <td><b><?php echo $options_name; ?></b></td>
+                    <td><b><?php echo $values_name; ?></b></td>
+        <td>
+        <?php 
+        $tappie = $db->Execute("select products_image FROM " . TABLE_PRODUCTS . " WHERE products_id=" . $products_filter); // Redoc - edit reloads and requires another lookup from above
+        echo ($attributes_value['attributes_image'] != '' ? zen_image(DIR_WS_CATALOG_IMAGES . $attributes_value['attributes_image'], $attributes_value['attributes_image'], ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT) : zen_image(DIR_WS_CATALOG_IMAGES . PRODUCTS_IMAGE_NO_IMAGE, $tappie->fields['products_image'], $attributes_value['attributes_image'], $attributes_value['attributes_image'], ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT) ); ?>
+        </td>
+<?php } else { // stock ?>
                     <td><b><?php echo $products_name_only; ?></b></td>
                     <td><b><?php echo $options_name; ?></b></td>
                     <td><b><?php echo $values_name; ?></b></td>
-                    <td class="text-right"><b><?php echo $attributes_value['options_values_price']; ?></b></td>
+<?php } ?>
+
+<?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_BASE_COST_ATTRIB == 'Show') { ?>
+                    <td class="text-center">&nbsp;<?php echo $attributes_value['attribute_base_cost']; // Twitch delete display ?></td>
+                <?php } ?>
                     <td class="text-center"><b><?php echo $attributes_value['price_prefix']; ?></b></td>
+                    <td class="text-right"><b><?php echo $attributes_value['options_values_price']; ?></b></td>
                     <td colspan="3" class="text-center">
                       <button type="submit" class="btn btn-primary"><?php echo IMAGE_CONFIRM; ?></button>
-                      <a href="<?php echo zen_href_link(FILENAME_ATTRIBUTES_CONTROLLER, ($currentPage != 0 ? 'page=' . $currentPage . '&' : '') . 'products_filter=' . $products_filter . '&current_category_id=' . $current_category_id); ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a></td>
+                      <a href="<?php echo zen_href_link(FILENAME_ATTRIBUTES_CONTROLLER, ($currentPage != 0 ? 'page=' . $currentPage . '&' : '') . 'products_filter=' . $products_filter . '&current_category_id=' . $current_category_id); ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a></td>
                     <td colspan="3">&nbsp;</td>
                   </tr>
                   <tr>
-                    <td colspan="10"><?php echo zen_black_line(); ?></td>
+                    <td colspan="<?php echo $fix_colspan; ?>"><?php echo zen_black_line(); ?></td>
                   </tr>
                   <?php
                 } else {
 // attributes display listing
 // calculate current total attribute price
 // $attributes_values
-
+// Raven test working code below (single quotes added) original live - source of broken att display total (stock) - boots - fixed in functions_prices _final function
+//                   $attributes_price_final = zen_get_attributes_price_final($attributes_value['products_attributes_id'], 1, $attributes_values, 'false');
                   $attributes_price_final = zen_get_attributes_price_final($attributes_value['products_attributes_id'], 1, $attributes_values, false);
                   $attributes_price_final_value = $attributes_price_final;
                   $attributes_price_final = $currencies->display_price($attributes_price_final, zen_get_tax_rate($product_check->fields['products_tax_class_id']), 1);
@@ -1531,17 +1854,42 @@ function zen_js_option_values_list($selectedName, $fieldName)
 
                   <tr>
                     <td><?php echo $attributes_value['products_attributes_id']; ?></td>
-                    <td>&nbsp;</td>
-                    <td>&nbsp;</td>
+                    <td><b><?php echo $options_name; ?></b></td>
+                    <td><b><?php echo $values_name; ?></b></td>
+                    <td>
+<?php if (WS_PRO_MASTER_SWI == 'ON') {
+        $tappie = $db->Execute("SELECT products_image FROM " . TABLE_PRODUCTS . " WHERE products_id=" . $products_filter); // Redoc - edit reloads and requires another lookup from above
+        echo ($attributes_value['attributes_image'] != '' ? zen_image(DIR_WS_CATALOG_IMAGES . $attributes_value['attributes_image'], $attributes_value['attributes_image'], ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT) : zen_image(DIR_WS_CATALOG_IMAGES . PRODUCTS_IMAGE_NO_IMAGE, $tappie->fields['products_image'], $attributes_value['attributes_image'],  $attributes_value['attributes_image'], ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT) ); ?>
+        </td>
+<?php } else { // stock Raven test this display of stock against actual stock may be a php to close and a td to close ?>
                     <td>
                       <?php if ($attributes_value['attributes_image'] != '') { ?>
                         <span class="fa-stack">
                           <i class="fa-solid fa-circle fa-stack-1x txt-orange" aria-hidden="true"></i>
                           <i class="fa-regular fa-circle fa-stack-1x" aria-hidden="true"></i>
                         </span>
-                      <?php } ?>
                       <?php echo $values_name; ?>
                     </td>
+                      <?php } ?>
+
+<?php } ?>
+<?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_BASE_COST_ATTRIB == 'Show') { ?>
+                    <td class="text-center"><?php echo $attributes_value['attribute_base_cost']; ?></td>
+                      <?php } ?>
+<?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_SHOW_ADMIN_ATTCONTROL_TIER_PRICING == 'Show') { ?>
+<td class="text-center hidden-md hidden-sm hidden-xs">
+<?php if (WS_PRO_A_TIER1 == 'aTier1') { echo '<strong>'.TEXT_A_TIER1.'</strong>'.$attributes_value['product_a_tier1'].'<br/> '; } ?>
+<?php if (WS_PRO_A_TIER2 == 'aTier2') { echo '<strong>'.TEXT_A_TIER2.'</strong>'.$attributes_value['product_a_tier2'].'<br/> '; } ?>
+<?php if (WS_PRO_A_TIER3 == 'aTier3') { echo '<strong>'.TEXT_A_TIER3.'</strong>'.$attributes_value['product_a_tier3'].'<br/> '; } ?>
+<?php if (WS_PRO_A_TIER4 == 'aTier4') { echo '<strong>'.TEXT_A_TIER4.'</strong>'.$attributes_value['product_a_tier4'].'<br/> '; } ?>
+<?php if (WS_PRO_A_TIER5 == 'aTier5') { echo '<strong>'.TEXT_A_TIER5.'</strong>'.$attributes_value['product_a_tier5'].'<br/> '; } ?>
+<?php if (WS_PRO_A_TIER6 == 'aTier6') { echo '<strong>'.TEXT_A_TIER6.'</strong>'.$attributes_value['product_a_tier6'].'<br/> '; } ?>
+<?php if (WS_PRO_A_TIER7 == 'aTier7') { echo '<strong>'.TEXT_A_TIER7.'</strong>'.$attributes_value['product_a_tier7'].'<br/> '; } ?>
+<?php if (WS_PRO_A_TIER8 == 'aTier8') { echo '<strong>'.TEXT_A_TIER8.'</strong>'.$attributes_value['product_a_tier8'].'<br/> '; } ?>
+<?php if (WS_PRO_A_TIER9 == 'aTier9') { echo '<strong>'.TEXT_A_TIER9.'</strong>'.$attributes_value['product_a_tier9'].'<br/> '; } ?>
+<?php if (WS_PRO_A_TIER10 == 'aTier10') { echo '<strong>'.TEXT_A_TIER10.'</strong>'.$attributes_value['product_a_tier10']; } ?>
+</td>
+<?php } ?>
                     <td class="text-right"><?php echo $attributes_value['price_prefix']; ?>&nbsp;<?php echo $attributes_value['options_values_price'] . $attribute_has_wholesale; ?></td>
                     <td class="text-right"><?php echo $attributes_value['products_attributes_weight_prefix']; ?>&nbsp;<?php echo $attributes_value['products_attributes_weight']; ?></td>
                     <td class="text-right"><?php echo $attributes_value['products_options_sort_order']; ?></td>
@@ -1643,6 +1991,9 @@ function zen_js_option_values_list($selectedName, $fieldName)
                       </td>
                     <?php } ?>
                   </tr>
+<?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') { // display image location
+echo '<tr><td colspan="'.$fix_colspan.'" style="background: #99B8CC;">'.($attributes_value['attributes_image'] != '' ? $attributes_value['attributes_image'] : PRODUCTS_IMAGE_NO_IMAGE ).'</td></tr>';
+} ?>
                   <?php
 // bof: show filename if it exists
                   if (DOWNLOAD_ENABLED == 'true') {
@@ -1706,12 +2057,16 @@ function zen_js_option_values_list($selectedName, $fieldName)
               if (($action == '')) {
                 ?>
                 <tr>
+<?php if (WS_PRO_MASTER_SWI == 'ON') { ?>
+                  <td colspan="<?php echo $fix_colspan; ?>" style="background: #595959; text-align:center;"><?php echo zen_draw_separator('pixel_black.gif', '90%', '2'); ?><br/><br/></td>
+<?php } else { // stock ?>
                   <td colspan="10"><?php echo zen_black_line(); ?></td>
+<?php } ?>
                 </tr>
 
                 <!-- bof_adding -->
                 <tr>
-                  <td colspan="10">
+                  <td colspan="<?php echo $fix_colspan; ?>">
                     <div class="row">
                       <div class="col-xs-6 col-sm-6"><h3><?php echo PRODUCTS_ATTRIBUTES_ADDING; ?></h3></div>
                       <div class="col-xs-6 col-sm-6 text-right">
@@ -1795,6 +2150,13 @@ function zen_js_option_values_list($selectedName, $fieldName)
                           'text' => '-']
                       ];
                       ?>
+                <?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_BASE_COST_ATTRIB == 'Show') { ?>
+                      <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2"> <?php // Twitch attribute listing - main display on page load ?>
+                          <?php echo zen_draw_label(TABLE_HEADING_ATT_BASE_COST, 'attribute_base_cost', 'class="control-label"'); ?>
+                          <?php echo zen_draw_input_field('attribute_base_cost', '', 'size="6" class="form-control"'); ?>
+                      </div>
+                <?php } else { echo zen_draw_hidden_field('attribute_base_cost', (isset($attributes_value['attribute_base_cost']) ? $attributes_value['attribute_base_cost'] : '0.0')); } // pass any existing data when hidden ?>
+                
                       <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
                         <?php echo zen_draw_label(TABLE_HEADING_OPTION_PRICE, 'value_price', 'class="control-label"'); ?>
                         <div class="input-group">
@@ -1862,6 +2224,82 @@ function zen_js_option_values_list($selectedName, $fieldName)
                       } // ATTRIBUTES_ENABLED_PRICE_FACTOR
                       ?>
                     </div>
+<?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_SHOW_ADMIN_ATTCONTROL_TIER_PRICING == 'Show') { // Twitch insert/add new attribute ?>
+<div class="row" style="margin: .5em 0;"> <?php // Twitch Tracer  style="background: #CCC;" ?>
+        <?php if (WS_PRO_A_TIER1 == 'aTier1') { ?> <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+            <?php echo zen_draw_label(TEXT_A_TIER1, 'product_a_tier1', 'class="control-label_left"'); ?>
+            <?php echo zen_draw_input_field('product_a_tier1', '', 'size="6" class="form-control" id="product_a_tier1"'); ?></div>
+        <?php } else { 
+        echo zen_draw_hidden_field('product_a_tier1', (isset($attributes_value['product_a_tier1']) ? $attributes_value['product_a_tier1'] : '0.0')); } // pass any existing data when hidden ?>
+        
+        <?php if (WS_PRO_A_TIER2 == 'aTier2') { ?> <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+            <?php echo zen_draw_label(TEXT_A_TIER2, 'product_a_tier2', 'class="control-label_left"'); ?>
+            <?php echo zen_draw_input_field('product_a_tier2', '', 'size="6" class="form-control" id="product_a_tier2"'); ?></div>
+        <?php } else { 
+        echo zen_draw_hidden_field('product_a_tier2', (isset($attributes_value['product_a_tier2']) ? $attributes_value['product_a_tier2'] : '0.0')); } ?>
+
+        <?php if (WS_PRO_A_TIER3 == 'aTier3') { ?> <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+            <?php echo zen_draw_label(TEXT_A_TIER3, 'product_a_tier3', 'class="control-label_left"'); ?>
+            <?php echo zen_draw_input_field('product_a_tier3', '', 'size="6" class="form-control" id="product_a_tier3"'); ?></div>
+        <?php } else { 
+        echo zen_draw_hidden_field('product_a_tier3', (isset($attributes_value['product_a_tier3']) ? $attributes_value['product_a_tier3'] : '0.0')); } ?>
+
+        <?php if (WS_PRO_A_TIER4 == 'aTier4') { ?> <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+            <?php echo zen_draw_label(TEXT_A_TIER4, 'product_a_tier4', 'class="control-label_left"'); ?>
+            <?php echo zen_draw_input_field('product_a_tier4', '', 'size="6" class="form-control" id="product_a_tier4"'); ?></div>
+        <?php } else { 
+        echo zen_draw_hidden_field('product_a_tier4', (isset($attributes_value['product_a_tier4']) ? $attributes_value['product_a_tier4'] : '0.0')); } ?>
+
+        <?php if (WS_PRO_A_TIER5 == 'aTier5') { ?> <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+            <?php echo zen_draw_label(TEXT_A_TIER5, 'product_a_tier5', 'class="control-label_left"'); ?>
+            <?php echo zen_draw_input_field('product_a_tier5', '', 'size="6" class="form-control" id="product_a_tier5"'); ?></div>
+        <?php } else { 
+        echo zen_draw_hidden_field('product_a_tier5', (isset($attributes_value['product_a_tier5']) ? $attributes_value['product_a_tier5'] : '0.0')); } ?>
+
+        <?php if (WS_PRO_A_TIER6 == 'aTier6') { ?> <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+            <?php echo zen_draw_label(TEXT_A_TIER6, 'product_a_tier6', 'class="control-label_left"'); ?>
+            <?php echo zen_draw_input_field('product_a_tier6', '', 'size="6" class="form-control" id="product_a_tier6"'); ?></div>
+        <?php } else { 
+        echo zen_draw_hidden_field('product_a_tier6', (isset($attributes_value['product_a_tier6']) ? $attributes_value['product_a_tier6'] : '0.0')); } ?>
+
+        <?php if (WS_PRO_A_TIER7 == 'aTier7') { ?> <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+            <?php echo zen_draw_label(TEXT_A_TIER7, 'product_a_tier7', 'class="control-label_left"'); ?>
+            <?php echo zen_draw_input_field('product_a_tier7', '', 'size="6" class="form-control" id="product_a_tier7"'); ?></div>
+        <?php } else { 
+        echo zen_draw_hidden_field('product_a_tier7', (isset($attributes_value['product_a_tier7']) ? $attributes_value['product_a_tier7'] : '0.0')); } ?>
+
+        <?php if (WS_PRO_A_TIER8 == 'aTier8') { ?> <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+            <?php echo zen_draw_label(TEXT_A_TIER8, 'product_a_tier8', 'class="control-label_left"'); ?>
+            <?php echo zen_draw_input_field('product_a_tier8', '', 'size="6" class="form-control" id="product_a_tier8"'); ?></div>
+        <?php } else { 
+        echo zen_draw_hidden_field('product_a_tier8', (isset($attributes_value['product_a_tier8']) ? $attributes_value['product_a_tier8'] : '0.0')); } ?>
+
+        <?php if (WS_PRO_A_TIER9 == 'aTier9') { ?> <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+            <?php echo zen_draw_label(TEXT_A_TIER9, 'product_a_tier9', 'class="control-label_left"'); ?>
+            <?php echo zen_draw_input_field('product_a_tier9', '', 'size="6" class="form-control" id="product_a_tier9"'); ?></div>
+        <?php } else { 
+        echo zen_draw_hidden_field('product_a_tier9', (isset($attributes_value['product_a_tier9']) ? $attributes_value['product_a_tier9'] : '0.0')); } ?>
+
+        <?php if (WS_PRO_A_TIER10 == 'aTier10') { ?> <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
+            <?php echo zen_draw_label(TEXT_A_TIER10, 'product_a_tier10', 'class="control-label_left"'); ?>
+            <?php echo zen_draw_input_field('product_a_tier10', '', 'size="6" class="form-control" id="product_a_tier10"'); ?></div>
+        <?php } else { 
+        echo zen_draw_hidden_field('product_a_tier10', (isset($attributes_value['product_a_tier10']) ? $attributes_value['product_a_tier10'] : '0.0')); } ?>
+
+</div>
+<?php } else { // pass any existing data when hidden
+        echo zen_draw_hidden_field('product_a_tier1', (isset($attributes_value['product_a_tier1']) ? $attributes_value['product_a_tier1'] : '0.0'));
+        echo zen_draw_hidden_field('product_a_tier2', (isset($attributes_value['product_a_tier2']) ? $attributes_value['product_a_tier2'] : '0.0'));
+        echo zen_draw_hidden_field('product_a_tier3', (isset($attributes_value['product_a_tier3']) ? $attributes_value['product_a_tier3'] : '0.0'));
+        echo zen_draw_hidden_field('product_a_tier4', (isset($attributes_value['product_a_tier4']) ? $attributes_value['product_a_tier4'] : '0.0'));
+        echo zen_draw_hidden_field('product_a_tier5', (isset($attributes_value['product_a_tier5']) ? $attributes_value['product_a_tier5'] : '0.0'));
+        echo zen_draw_hidden_field('product_a_tier6', (isset($attributes_value['product_a_tier6']) ? $attributes_value['product_a_tier6'] : '0.0'));
+        echo zen_draw_hidden_field('product_a_tier7', (isset($attributes_value['product_a_tier7']) ? $attributes_value['product_a_tier7'] : '0.0'));
+        echo zen_draw_hidden_field('product_a_tier8', (isset($attributes_value['product_a_tier8']) ? $attributes_value['product_a_tier8'] : '0.0'));
+        echo zen_draw_hidden_field('product_a_tier9', (isset($attributes_value['product_a_tier9']) ? $attributes_value['product_a_tier9'] : '0.0'));
+        echo zen_draw_hidden_field('product_a_tier10', (isset($attributes_value['product_a_tier10']) ? $attributes_value['product_a_tier10'] : '0.0'));
+} ?>
+
                     <hr style="border: inherit; margin: 10px 0;">
                     <?php if (ATTRIBUTES_ENABLED_QTY_PRICES == 'true') { ?>
                       <div class="row">
@@ -1887,6 +2325,7 @@ function zen_js_option_values_list($selectedName, $fieldName)
                           <?php echo zen_draw_label(TABLE_HEADING_ATTRIBUTES_PRICE_WORDS, 'attributes_price_words', 'class="control-label"'); ?>
                           <?php echo zen_draw_input_field('attributes_price_words', '', 'size="6" class="form-control" id="attributes_price_words"'); ?>
                         </div>
+
                         <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2">
                           <?php echo zen_draw_label(TABLE_HEADING_ATTRIBUTES_PRICE_WORDS_FREE, 'attributes_price_words_free', 'class="control-label"'); ?>
                           <?php echo zen_draw_input_field('attributes_price_words_free', '', 'size="6" class="form-control" id="attributes_price_words_free"'); ?>
@@ -1988,6 +2427,8 @@ function zen_js_option_values_list($selectedName, $fieldName)
                       <div class="row">
                         <div class="form-group">
                           <div class="col-sm-offset-2 col-sm-6 col-lg-4">
+                          <?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') { // listing display
+                          echo '<br> Be mindful of the image size to upload </br>'; } ?>
                             <?php echo zen_draw_file_field('attributes_image', '', 'class="form-control"'); ?>
                           </div>
                         </div>

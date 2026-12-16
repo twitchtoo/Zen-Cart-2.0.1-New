@@ -109,7 +109,7 @@ $has_duplicate_admin_emails = ($result->RecordCount() > 0);
     <div class="container-fluid">
       <div class="row">
         <div class="col-sm-offset-1 col-md-offset-3 col-lg-offset-4 col-xs-12 col-sm-10 col-md-6 col-lg-4 text-center">
-          <div class="login-main-div login-box-shadow">
+          <div class="login-main-div login-box-shadow header">
             <?php echo zen_image(DIR_WS_IMAGES . HEADER_LOGO_IMAGE, HEADER_ALT_TEXT, HEADER_LOGO_WIDTH, HEADER_LOGO_HEIGHT, 'class="login-img"') . PHP_EOL; ?>
             <?php echo zen_draw_form('loginForm', FILENAME_PASSWORD_FORGOTTEN, '', 'post', 'id="loginForm" class="form-horizontal"', 'true') . PHP_EOL; ?>
             <h2><?php echo HEADING_TITLE; ?></h2>
@@ -137,7 +137,7 @@ $has_duplicate_admin_emails = ($result->RecordCount() > 0);
                 <button type="submit" class="btn btn-primary btn-lg"><?php echo TEXT_BUTTON_REQUEST_RESET; ?></button>
               </div>
               <div class="form-group">
-                <a href="<?php echo zen_href_link(FILENAME_LOGIN); ?>" class="btn btn-default btn-lg" role="button"><?php echo TEXT_BUTTON_CANCEL; ?></a>
+                <a href="<?php echo zen_href_link(FILENAME_LOGIN); ?>" class="btn btn-default btn-lg" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo TEXT_BUTTON_CANCEL; ?></a>
               </div>
             <?php } else { ?>
               <?php echo zen_draw_hidden_field('action', 'login') . PHP_EOL; ?>

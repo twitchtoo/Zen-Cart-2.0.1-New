@@ -3,10 +3,11 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License v2.0
  * @version $Id: Zen4All 2020 Jul 02 Modified in v1.5.8-alpha $
+ * Base8_Obsidian for ZC-2.0.1
  */
 
 body {
-  background-color: #feffef;
+  background-color: #595959; /* background-color: #feffef; */
   padding : 0;
   font-family: "Helvetica Neue",Helvetica,Arial,sans-serif;
   font-size: 14px;

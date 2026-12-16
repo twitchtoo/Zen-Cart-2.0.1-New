@@ -122,7 +122,7 @@ $userDetails = $userList[0];
                 <?php if ($user == $userDetails['id']) { ?>
                         <td class="actions">
                             <button type="submit" class="btn btn-primary"><?php echo IMAGE_UPDATE; ?></button>
-                            <a href="<?php echo zen_href_link(FILENAME_ADMIN_ACCOUNT) ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a>
+                            <a href="<?php echo zen_href_link(FILENAME_ADMIN_ACCOUNT) ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a>
                         </td>
                     <?php } else { ?>
                         <td class="actions">&nbsp;</td>

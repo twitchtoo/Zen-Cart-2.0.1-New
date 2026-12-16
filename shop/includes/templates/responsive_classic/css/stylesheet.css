@@ -1,0 +1,852 @@
+/**
+ * Main CSS Stylesheet
+ *
+ * @copyright Copyright 2003-2024 Zen Cart Development Team
+ * @copyright Portions Copyright 2003 osCommerce
+ * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
+ * @version $Id: Scott Wilson 2024 Apr 07 Modified in v2.0.1 $
+ * Base8_Obsidian for ZC-2.0.1
+ */
+
+/*bof basic elements*/
+body {margin:0;font-family:verdana, arial, helvetica, sans-serif;font-size:72.5%;line-height:140%;}
+/*general link styles*/
+a img {border:none;}
+a:link, #navEZPagesTOC ul li a {text-decoration:none;}
+a:visited {text-decoration:underline;}
+.sideBoxContent a:visited{}
+a:hover, #navEZPagesTOC ul li a:hover, #navMain ul li a:hover, #navSupp ul li a:hover{}
+a:active {}
+/*heading styles*/
+h1 {font-size:1.8em;line-height:25px;}
+h2 {font-size:1.4em;}
+h3 {font-size:1.3em;}
+h4, h5, h6, h4.optionName, LEGEND, ADDRESS, .larger{font-size:1.1em;}
+h1, h2, h3, h4, h5, h6 {margin:0 0;}
+.biggerText {font-size:1.2em;line-height:160%;}
+P, ADDRESS {padding:0.5em;}
+ADDRESS {font-style:normal;}
+HR {height: 1px;margin-top:0.5em;border:none;}
+#logo {}
+.centerBoxContents, .categoryListBoxContents, .attribImg {float:none;}
+.specialsListBoxContents {float: left;} /* show as columns float: left; */
+.centerBoxContentsAlsoPurch {float: left;}
+.centeredContent, TH, #cartEmptyText, #cartBoxGVButton, #cartBoxEmpty, #cartBoxVoucherBalance, #navCatTabsWrapper, #navEZPageNextPrev, #bannerOne, #bannerTwo,  #bannerThree,  #bannerFour,  #bannerFive,  #bannerSix, #siteinfoLegal, #siteinfoCredits, #siteinfoStatus, #siteinfoIP, .center, .cartRemoveItemDisplay, .cartQuantityUpdate, .cartQuantity, .cartTotalsDisplay, #cartBoxGVBalance, .leftBoxHeading, .centerBoxHeading,.rightBoxHeading, .productListing-data, .accountQuantityDisplay, .ratingRow, LABEL#textAreaReviews, #productMainImage, #reviewsInfoDefaultProductImage, #productReviewsDefaultProductImage, #reviewWriteMainImage, .centerBoxContents, .specialsListBoxContents, .categoryListBoxContents, .additionalImages, .centerBoxContentsSpecials, .centerBoxContentsAlsoPurch, .centerBoxContentsFeatured, .centerBoxContentsNew, .gvBal, .attribImg {text-align:center; /* Twitch product_info Click to Enlarge Switch - add this to hide product popup scrollbars - overflow: hidden; */ }
+#navCategoryIcon, .buttonRow, #indexProductListCatDescription {margin:0.5em;text-align:center;}
+/*floats and clears*/
+.back {float:left;}
+.forward, #shoppingCartDefault #PPECbutton {float:right;}
+.clearBoth {clear:both;}
+.bold {font-weight:bold;}
+.hiddenField {display:none;}
+.visibleField {display:inline;}
+#contentColumnMain, #navColumnOne, #navColumnTwo, .centerBoxContents, .specialsListBoxContents, .categoryListBoxContents, .additionalImages, .centerBoxContentsSpecials, .centerBoxContentsAlsoPurch, .centerBoxContentsFeatured, .centerBoxContentsNew, .alert {vertical-align:top;}
+.alert {/*margin-left:0.5em;*/}
+.important {font-weight:bold;}
+.gvBal {float:right; width:49%; background: #E0A14F; padding: .3em 0;}
+.centerColumn, #bannerOne,  #bannerThree,  #bannerFour,  #bannerFive,  #bannerSix {padding:0.8em;}
+.smallText, #siteinfoLegal, #siteinfoCredits, #siteinfoStatus, #siteinfoIP {font-size:1em;}
+.information {padding: 10px 3px; line-height: 150%;}
+.group:after {content: "";display:table;clear:both;}
+/*blue text color change to your color*/
+.blue{}
+.blue:hover{}
+.last{border:none !important;}
+.no-fouc {display: none;}
+.italic{font-style:italic;}
+.back-margin{margin-top:30px;}
+/*.onerow-fluid{width:75% !important;margin:auto;}*/
+
+/*bof form elements*/
+CODE {font-family:arial, verdana, helvetica, sans-serif;font-size:1em;}
+FORM, SELECT, INPUT {display:inline;font-size:1em;margin:0 0.1em 0 0;}
+input{height:35px;padding-left:5px;margin-bottom:.8em;}
+select{border:none;padding-left:5px;width:51%;}
+TEXTAREA {margin:auto;display:block;width:50%;}
+input:focus, select:focus, textarea:focus {}
+legend{padding:0;display:table;text-align:center;width:100%;padding:.5em 0;font-size:1.3em;}
+fieldset{border:0;padding:0.01em 0 0 0;padding-bottom:20px;padding-top:20px;margin:0;min-width:0;margin-bottom:20px;}
+body:not(:-moz-handler-blocked) fieldset{display:table-cell;}
+fieldset > fieldset{}
+fieldset fieldset legend{text-align:center;padding:0;margin:0;/*position:relative;left:20px;*/ font-size:120%;display:table;background:none;font-weight: bold;}
+fieldset p{margin-left:0;}
+/* fieldset label, fieldset .inputLabel, fieldset h3, fieldset address, #advSearchDefault input, fieldset .buttonRow.back, fieldset select, fieldset input[type=radio], fieldset input[type=checkbox], fieldset div{margin-left:20px;} */
+/* fieldset div, fieldset .buttonRow.forward{margin-right:20px;} */
+option{font-size:110%;}
+LABEL, h4.optionName {line-height:1.5em;padding:0.2em;}
+LABEL.checkboxLabel, LABEL.radioButtonLabel {margin:0.5em 0.3em;}
+LABEL.inputLabel {display:block;width:100%!important;text-align:center;} /*LABEL.inputLabel {text-align: center;/*width:11em;float:left;}*/ 
+LABEL.inputLabelPayment {/*width:15em;float:left;*/}
+LABEL.selectLabel, LABEL.switchedLabel, LABEL.uploadsLabel {/*width:12em;float:left;*/}
+LABEL#textAreaReviews {/*font-weight:normal;margin:1em 0;*/}
+input[type=text]{width:50%;}
+#password-current, #login-password, #password-new, #password-confirm{width:50%;}
+input[type=radio], input[type=checkbox]{margin-top:8px;vertical-align:middle;height:auto;}
+input[type=file], input[type=image]{border:none;width:auto;height:auto;}
+input[type=tel], input[type=email], input[type=password]{width:50%;}
+select#country, .wrapperAttribsOptions select, #advSearchDefault select, select#stateZone {height:2em;}
+select#send-to {font-size: 1.1em; margin-bottom: 10px; margin-left: 0;}
+select#country, select#stateZone, #state {margin-left:0;}
+.ccinfo select{width:auto;height:25px;margin-bottom:10px;}
+.sideBoxContent select{width:90%; margin: auto; margin-bottom: 5px;}
+#currenciesContent select{height:35px;}
+
+/*bof warnings, errors, messages*/
+.messageStackWarning, .messageStackError, .messageStackSuccess, .messageStackCaution {line-height:1.8em;padding:20px;}
+.messageStackWarning, .messageStackError {}
+.messageStackSuccess {}
+.messageStackCaution {}
+
+/*bof wrappers - page or section containers*/
+#mainWrapper {margin: 0; padding: 0; text-align: center; width:100%; vertical-align:top;}
+#logoWrapper {}
+#headerWrapper, #contentMainWrapper, #cartBoxListWrapper, #ezPageBoxList, #cartBoxListWrapper ul, #ezPageBoxList ul, #popupAdditionalImage,
+#popupImage {margin:0;padding:0; width: 100%;}
+#contentMainWrapper{padding-bottom:.8em;}
+#navColumnOneWrapper, #navColumnTwoWrapper{margin:0 auto;}
+
+#sendSpendWrapper {padding:20px 0;width:100%;}
+#sendSpendWrapper .buttonRow{/* margin-right:20px; */}
+#accountLinksWrapper, #checkoutShipto, #checkoutBillto, #navEZPagesTOCWrapper {margin:0 auto;width:100%;}
+.floatingBox{width:46%;}
+#loginDefault .floatingBox{min-height:240px;}
+.shippingEstimatorWrapper {padding:0.5em;}
+
+/*bof header*/
+#headerWrapper{}
+/*top left navigation*/
+#navMainWrapper {margin:0;padding:.6em 0;font-size:125%;height:1%;width:100% !important;}
+#navMain{width:65%;margin:0 auto;}
+#navMain ul  {margin:0;padding:.6em 0;width:60%;list-style-type:none;text-align:left;line-height:1.5em;}
+#navMain ul li {display:inline;}
+#navMain ul li a {text-decoration:none;padding:1.2em 0.8em;margin:0;white-space:nowrap;}
+#navMain ul li a.navCartContentsIndicator {padding: .3em;border-radius: .5em;margin-right: 5px;}
+/*top right search*/
+#navMainSearch {width:38%;text-align:right;}
+#navMainSearch input[type=text]{vertical-align:top;display:inline-block;border:1px solid #CCC;width:65% !important;height:32px;margin:0;font-size:0.9em;-moz-box-sizing: border-box; -webkit-box-sizing: border-box; box-sizing: border-box;}
+#navMainSearch input[type=submit]{-moz-box-sizing: border-box; -webkit-box-sizing: border-box; box-sizing: border-box;display:inline-block;margin:0;height:32px;}
+
+.cart-add input[type=text]{vertical-align:top;display:inline-block;border:0;-moz-box-sizing: border-box; -webkit-box-sizing: border-box; box-sizing: border-box;height:42px;border:3px solid #ccc;}
+.cart-add input[type=submit], #navMainSearch input[type=submit]{-moz-box-sizing: border-box; -webkit-box-sizing: border-box; box-sizing: border-box;display:inline-block;margin:0;height:32px;}
+
+
+/*top middle*/
+#logo{/*margin:1em 0;*/}
+#tagline {font-size:135%;text-align:center;margin:1em 0;}
+/*top categories tabs navigation*/
+#navCatTabsWrapper {margin: 0; padding: 0; width: 100%;}
+#navCatTabs ul {margin: 0; padding: 0;text-align:center;overflow:hidden;}
+#navCatTabs li {font-size:1rem;display: inline-block;margin:0;font-weight:bold;}
+#navCatTabs ul li:last-child{}
+#navCatTabs li a {text-decoration: none;padding: 1.2em 1.0em;display: block;}
+#navCatTabs li a:hover {}
+#navCatTabs li:hover{}
+span.category-subs-selected {font-weight: bold;}
+
+/*top ezpages links*/
+#navEZPagesTop {margin:0;width:100%;}
+#navEZPagesTop ul {padding:0;font-size:0;text-align:center;overflow:hidden;}
+#navEZPagesTop li {font-size:1rem;display: inline-block;margin-top:0;}
+#navEZPagesTop ul li:last-child{}
+#navEZPagesTop li a {font-weight: bold;text-decoration: none;padding: 1.2em 1.0em;display: block;}
+#navEZPagesTop li a:hover {}
+
+.pagination{margin-top:-10px;}
+.pagination ul {font-size:0;text-align:center;overflow:hidden;padding:0;}
+.pagination li {font-size:0.7rem;display: inline-block;margin-top:0;}
+.pagination li:first-child{border-left:0;}
+.pagination li a {text-decoration: none;padding: 1.2em 1.0em;display: block;}
+.pagination li a:hover {}
+.pagination .current{padding:1.2em 1.0em;}
+
+/*breadcrumbs*/
+#navBreadCrumb {/*margin:0;padding:0.5em;*/} /* Twitch corrected gap by adding centerColumn to page element - Twitch dark */
+#navBreadCrumb a{text-decoration:none;}
+#navBreadCrumb a:visited{}
+/*view cart icon for phones*/
+#navMain i.fa.fa-share{position:relative;top:-10px;left:-10px;}
+
+/*bof footer*/
+/*bottom ezpages links*/
+#navSuppWrapper {margin:0;width:100%;}
+#navSupp ul {margin: 0; padding: 0; font-size:0;text-align:center;}
+#navSupp li {font-size:1rem;display: inline-block;margin-top:0;}
+#navSupp ul li:last-child{}
+#navSupp li a {text-decoration:none;padding:1em 1em;display:block;font-weight:bold;}
+#navSupp li a:hover {}
+/*footer copyright*/
+#siteinfoIP, #siteinfoLegal, #bannerSix{font-weight:normal;padding:1.0em 0;margin:0;}
+#siteinfoLegal a{text-decoration: none;}
+#siteinfoLegal a:hover{}
+
+/*bof ezpages*/
+#navEZPagesTOCWrapper {float:right;padding:0 20px 20px 20px;margin:0 0 20px 20px;}
+#navEZPagesTOC ul {margin:0;padding:0.5em 0;list-style-type:none;line-height:1.5em;}
+#navEZPagesTOC ul li {white-space:nowrap;font-size:130%;line-height:150%;}
+#navEZPagesTOC ul li a {padding:0 0.5em;margin:0;text-decoration:none;/*remove text decoration if you want an underline*/}
+#navEZPageNextPrev{margin-bottom:30px;}
+
+/*bof left and right hand columns*/
+/*styles for centerbox, left and right hand headings*/
+h2.centerBoxHeading, h3.rightBoxHeading, h3.leftBoxHeading{font-size:1.2em;font-weight:bold;} /* Twitch possible set to bold here */
+h3.rightBoxHeading a, h3.leftBoxHeading a{font-weight:bold;text-decoration:none;/*remove text decoration if you want an underline*/}
+h3.rightBoxHeading a:hover, h3.leftBoxHeading a:hover {text-decoration:none;}
+.rightBoxHeading, .leftBoxHeading, .centerBoxHeading {padding: 1em 0;/*margin:.8em 0.2em; padding:.8em 0.2em;*/} 
+/* Twitch dark sidebox */
+.rightBoxHeading, .leftBoxHeading {font-weight: bold;}
+
+/*sidebox content styles*/
+.sideBoxContent {padding:0 .2em;margin-bottom:.5em;}
+.sideBoxContent a{padding:1em .3em 0;display:inline-block;font-size:1.1em;text-decoration:none; /*remove text decoration for underlined links*/}
+.sideBoxContent a:hover{}
+.sideBoxContentItem{padding:1.0em 0;display:block;cursor:pointer;}
+.sideBoxContentItem:hover {}
+.sideBoxContentItem img, .reviewsContent img{margin-bottom:20px;}
+
+#loginboxContent ul li {padding:1.0em;display:inline-block;font-size:1.1em;text-decoration:none;}
+#loginboxContent ul  {list-style-type: none;padding: 0;background: white;}
+
+
+.rightBoxContent {margin-bottom:1em;}
+#ezpagesContent, #informationContent, #moreinformationContent, #bestsellersContent, #documentcategoriesContent, #categoriesContent{padding:0;}
+ul.list-links, ol.list-links{padding:0;margin-top:0;}
+ul.list-links li{list-style-type:none;}
+ol.list-links li{}
+ul.list-links li a, ol.list-links li a{padding:10px;display:block;}
+ul.list-links li:hover, ol.list-links li:hover{}
+.cat-count{}
+#cartBoxListWrapper li, .orderHistList li{list-style-type:none;padding:.5em 0;}
+#cartBoxListWrapper li a, .orderHistList li a{display:inline !important;}
+.orderHistList li:hover {background:#EEEEEE;} /* Twitch colour css */
+.orderHistList i{margin-left:10px;display:inline;}
+#cartBoxListWrapper, .orderHistList {margin:0;padding:0;}
+#shoppingcartContent hr{display:none;}
+.cartBoxTotal{padding:10px !important;}
+.sideBoxContent .productPriceDiscount{font-size:130%;margin-top:3px;}
+.sideBoxContent .productSpecialPrice{font-size:120%;}
+
+/*bof shopping cart*/
+.tableHeading TH {padding:10px 0;}
+.tableHeading{}
+#cartSubTotal {text-align:right;line-height:2.2em;padding:10px 0 20px 0;font-size:130%;}
+.tableRow, .tableHeading, #cartSubTotal {height:2.2em;}
+.cartProductDisplay {text-align: left;}
+.cartUnitDisplay, .cartTotalDisplay, .cartRemoveItemDisplay, .cartQuantityUpdate, .cartQuantity, .cartTotalsDisplay, .accountProductDisplay, .accountQuantityDisplay, .accountTotalDisplay {padding: 0.5em 0em; font-weight: bold;}
+#myAccountProducts, .accountProductDisplay {text-align:left;}
+ #cartInstructionsDisplay {}
+.cartUnitDisplay {text-align:center;padding-right:0.2em;}
+.cartTotalDisplay{font-size:120%;}
+#scUpdateQuantity {width:2em;}
+.cartQuantity {width:4.7em;}
+.cartNewItem {position:relative;}
+.cartOldItem {position:relative;}
+.cartBoxTotal {text-align:right;font-weight:bold;}
+.cartRemoveItemDisplay {width:3.5em;}
+.cartAttribsList {padding: 0;text-align: left;list-style: none;}
+.cartAttribsList img{/*max-width:35%; max-height:35%;*/} /* Twitch add att image - without flex this controls the size of the attribute image relative to the admin > configuration > images > image - shopping cart width and height */
+.attIMG_Cart {display: flex; align-items: center; justify-content: left;}
+.attIMG_Cart_center {display: flex; align-items: center; justify-content: center;}
+.attIMG_Cart img {padding: .2em;}
+.normalprice, .productSpecialPriceSale {text-decoration:line-through;}
+.productSpecialPrice, .productSalePrice, .productSpecialPriceSale, .productPriceDiscount {}
+#ezPageBoxList ul {list-style-type:none;}
+#ezPageBoxList li, .cartBoxTotal {margin:0;padding: 0.2em 0;}
+#cartBoxEmpty, #cartBoxVoucherBalance {font-weight:bold;}
+.totalBox {width:5.5em;text-align:right;padding:0.2em;}
+.lineTitle, .amount {text-align:right;padding:0.2em;}
+.amount {width:5.5em;}
+#shoppingcartBody #shippingEstimatorContent {clear:both;}
+.seDisplayedAddressLabel {text-align:center;padding:10px 0;}
+.seDisplayedAddressInfo {text-transform:uppercase;text-align:center;font-weight:bold;}
+#seShipTo {padding:0.2em;}
+TR.tableHeading {}
+.rowOdd {height:1.5em;vertical-align:top;}
+.rowEven {height:1.5em;vertical-align:top;}
+.cartProdTitle{font-size:120%;}
+.cartProductDisplay a{text-decoration:none;}
+/*shipping estimator styles*/
+#shippingEstimatorContent h2{padding:20px 0;font-weight:normal;text-align:center;}
+#shippingEstimatorContent table{border:none !important;margin-top:30px;}
+#shippingEstimatorContent td, #shippingEstimatorContent th{border:none !important;}
+#shippingEstimatorContent th{padding:10px 0;}
+#shippingEstimatorContent tr:nth-child(odd){}
+#shippingEstimatorContent td{padding:10px;}
+
+/*bof checkout*/
+#order-comments{padding:1em 0;margin:1em auto;width: 100%;}
+#checkoutConfirmDefault .cartTableHeading, #cartContentsDisplay .cartTableHeading {height: 2em;}
+#checkoutShipping .important{/*margin-right:20px;*/}
+#checkoutShipping input[type=radio]{/*margin-left:20px;*/}
+#checkoutOrderTotals div, #csNotifications .buttonRow{/*margin-right:20px;*/}
+#checkoutPayment label, #csNotifications input{/*margin-left:20px;*/}
+div#checkoutShippingContentChoose{/*margin-bottom:20px;*/}
+#sendSpendWrapper h2{margin-top:-20px;}
+
+/*bof images*/
+#productMainImage, #reviewsInfoDefaultProductImage, #productReviewsDefaultProductImage, #reviewWriteMainImage {margin:0 1em 1em 0;}
+.cartImage {margin:0.5em 1em;}
+
+/*bof center boxes*/
+.centerBoxContents, .specialsListBoxContents, .categoryListBoxContents, .additionalImages, .centerBoxContentsSpecials, .centerBoxContentsAlsoPurch, .centerBoxContentsFeatured, .centerBoxContentsNew {margin:1em 0;}
+.specialsListBoxContents a, .centerBoxContentsAlsoPurch a, .centerBoxContentsFeatured a, .centerBoxContentsSpecials a, .centerBoxContentsNew a{margin:10px auto;font-size:0.8em;display:block;width:90%;text-decoration:none; /*remove text decoration for underlined links*/}
+.specialsListBoxContents, .centerBoxContentsSpecials, .centerBoxContentsAlsoPurch, .centerBoxContentsFeatured, .centerBoxContentsNew{font-size:1.6em;cursor:pointer;padding:1em 0;}
+.specialsListBoxContents:hover, .centerBoxContentsSpecials:hover, .centerBoxContentsAlsoPurch:hover, .centerBoxContentsFeatured:hover, .centerBoxContentsNew:hover{}
+.centerBoxWrapper{overflow:hidden;margin-bottom:30px;clear:both;}
+.productPriceDiscount{margin:.8em 0 .5em 0;display:block;font-size:130%;}
+.productPriceDiscount br{display:none;}
+.normalprice{font-size:0.9em;}
+
+/*bof categories and product listing*/
+#productListHeading, #indexCategoriesHeading{font-weight:bold;margin-bottom:.5em;}
+#indexCategories {text-align: center; margin: 0 auto; /* width: 98%; */} /* Twitch center the index category images */
+.categoryListBoxContents img {/*margin-bottom:1em;*/}
+.categoryListBoxContents a{font-size:1.2em;text-decoration:none;font-weight:bold;}
+.categoryListBoxContents a:hover{}
+.categoryListBoxContents{padding:1em 0;display:inline-block;cursor:pointer;}
+.categoryListBoxContents:hover{}
+.categoryListBoxContents:hover a{}
+
+/* Twitch Category List Image or Button Control */
+.categoryListBoxContentsButton a {font-size:1.2em;text-decoration:none;font-weight:bold;padding: 1em .5em;}
+.categoryListBoxContentsButton {margin: .5em;padding:1em 0;display:inline-block;cursor:pointer;}
+
+#indexProductListCatDescription, #categoryDescription{margin-left:0;float:none;text-align:center;} /* Twitch remove for centering */
+#cat-top{margin-bottom:.5em;}
+#cat-left{text-align:center;}
+#filter-wrapper{padding:.3em;}
+#filter-wrapper select{width:25%;height:35px;}
+.navSplitPagesLinks {display:inline-block;}
+.navSplitPagesLinks a{padding:1em;font-weight:bold;text-decoration:none;}
+.navSplitPagesLinks a:hover{}
+.navSplitEmpty3rdColumn {margin-left: 0 !important;}
+.current{padding:10px;}
+.productListing-rowheading{padding:.3em;text-align:center;}
+.productListing-rowheading a{display:inline-block;padding:0.5em 1em;text-decoration:none;}
+.productListing-rowheading a:hover{}
+.productListing-odd{padding:.8em;overflow:hidden;}
+.productListing-even{padding:.8em;overflow:hidden;}
+.productListing-even, .productListing-odd{clear:both;}
+.productListing-even:hover, .productListing-odd:hover{}
+.productListing-even form, .productListing-odd form{float:none;}
+.cart-add input[type=text]{width:auto !important;}
+.list-image{min-height:100px;min-width:20%;float:none;margin:0 auto;}
+.list-price{font-size:140%;margin:5px 0;}
+/* Raven duplicate below .list-more{display:block;padding:1em 0;margin: 0 auto; float:none;text-align:center;text-decoration:none !important; width:25%; font-size: 1.2em;} */
+.list-more:hover{}
+#indexProductList .list-more{margin: 0 auto;}
+#advancedsearchresultBody .list-more{width:65%;}
+.itemTitle{font-weight:bold;font-size:150%;margin:0 auto;width:90%;}
+.itemTitle a{text-decoration:none;}
+.itemTitle a:hover{}
+.tabTable{margin-bottom:20px;}
+/* Twitch remove duplicate .listingDescription{width:75%;margin:10px 0;} */
+.cart-add{float:none;}
+.list-input{float:none;width:10%;margin: 0 auto;}
+span.list-addtext{display:block;text-align:center;}
+.list-input input[type=text]{width:100%;}
+.prod-list-wrap{text-align:center;padding:.4em .6em;clear:both;/* height:4em;*/}
+#productsListingListingBottomLinks, #allProductsListingTopLinks, #allProductsListingBottomLinks, #featuredProductsListingTopLinks, #featuredProductsListingBottomLinks, #newProductsDefaultListingTopLinks, #newProductsDefaultListingBottomLinks, #productsListingListingTopLinks{width:100%;/*margin-left:25%;*/text-align:center;line-height: 1.5em;}
+#productsListingBottomNumber, #allProductsListingBottomNumber, #allProductsListingTopNumber, #productsListingTopNumber, #featuredProductsListingBottomNumber, #featuredProductsListingTopNumber, #newProductsDefaultListingTopNumber, #newProductsDefaultListingBottomNumber{/* width:25%;margin-left:-74%; margin-top:0;*/ margin: 0 0 1em 0;}
+#newProductsDefaultListingTopNumber, #newProductsDefaultListingBottomNumber{/*margin-left:-72.5%;*/}
+#featuredProductsListingBottomNumber, #featuredProductsListingTopNumber{/*margin-left:-71%;*/}
+.button-top{width:100%;text-align:center;margin:0 auto;}
+.button-bottom{height:auto;padding:9px 0 5px 0;}
+#specialsListing {padding:.8em .8em 0 .8em;}
+#productListing{margin-bottom:2em;}
+#no-products{padding:2em;margin:2em 0;}
+
+/*product listing column-layout overrides*/
+.gridlayout.centerBoxContentsProducts { padding: 2em 0;}
+.gridlayout .list-image {float:none}
+.gridlayout .list-image {min-height: revert; min-width: revert}
+.gridlayout .list-image {margin-right: inherit;}
+.gridlayout .list-more {float: none;}
+#indexProductList .gridlayout .list-more {margin: auto; width: 30%}
+#indexCategories .gridlayout .list-more {margin: auto; width: 30%}
+.gridlayout .itemTitle {width:90%;margin:5px auto}
+.gridlayout .listingDescription {width:90%;margin:10px auto}
+.gridlayout .cart-add {float:none;}
+.gridlayout .list-input {float:none;width:30%;margin:auto}
+
+
+/*bof new, featured, all listing (old style when each had their own listing page, not using main .productListing */
+.listing-wrapper:nth-child(odd) {}
+.listing-wrapper{padding:2em;}
+.listing-left, .listing-right{width:100%;}
+.listingDescription, .listings-description {width:80%;margin:1em auto;}
+.listing-wrapper .list-more{float:none;}
+.listings-description a {text-decoration: none;}
+
+/*bof product info page*/
+#prod-info-top{width:100%;clear:both;}
+.categoryIcon {display: none; /*float:left;width:35%;*/} /* Twitch hide category icon */
+.categoryIcon a{text-decoration:none;}
+.categoryIcon img{margin-bottom:5px;}
+.navNextPrevWrapper {padding-bottom: 5px;float:none;margin-bottom:30px;}
+.navNextPrevCounter {margin:0;font-size:0.9em;}
+.navNextPrevList {display:inline;white-space:nowrap;margin:0;padding:0.5em 0;list-style-type: none;}
+#pinfo-left{float:none;width:43%;margin: 0 auto; margin-bottom: .5em;}
+#productMainImage{float:none;margin:0;}
+#productMainImage a{text-decoration:none;}
+
+#productAdditionalImages{clear:both; margin: 0; padding: 0; width: 100%; display:table; } 
+.additionalImages{width:90%;margin:1em auto;display:table-cell;vertical-align: middle;}
+#productAdditionalImagesBlock {clear:both; margin: 0 auto; padding: 0; width: 100%;}
+.prodAdditionalIMG{width:32%;margin:0; padding:0;display:inline-block;vertical-align:middle;}
+
+#productName{font-weight:normal;line-height:150%;text-align:center;}
+#pinfo-right{float:none;width:55%;padding:1em 0;margin: 0 auto;}
+#productDetailsList li{list-style-type:none;}
+#productDetailsList{padding:0;margin:0;}
+#productPrices{font-size:1.5em;text-align:center;margin:10px 0 10px 0;font-weight:normal;}
+.productSpecialPrice{font-size:120%;}
+#mediaManagerHeading{font-weight:normal;}
+#freeShippingIcon{margin:10px 0 10px 30px;}
+#productQuantityDiscounts table{margin:0 auto 20px auto;border:none !important;border-spacing:0 !important;border-collapse:separate !important;}
+#productQuantityDiscounts td{padding:10px;border:none;}
+#productQuantityDiscounts td:last-child{border:none;}
+#productQuantityDiscounts tr:nth-child(even){}
+#productQuantityDiscounts table tr:first-child td{padding:5px 10px;border:none !important;}
+#mediaManager {width:50%;margin:0.2em 0 0.2em 30px;padding:0.5em 0;}
+.mediaTitle {float:left;}
+.mediaTypeLink {float:right;}
+#attribsOptionsText{font-weight:normal;margin-bottom:0;}
+#cartAdd {text-align:center;}
+#cartAdd input[type=text]{-moz-box-sizing: border-box; -webkit-box-sizing: border-box; box-sizing: border-box;vertical-align:top;display:inline-block !important;width:11%;border:none;height:40px;margin:0;padding:7px !important;}
+#cartAdd input[type=submit]{-moz-box-sizing: border-box; -webkit-box-sizing: border-box; box-sizing: border-box;display:inline-block !important;margin:0;padding:7px 20px !important;height:40px !important;}
+#cart-box{padding:1em 0;float:none;width:55%;margin:0 auto 2em auto;}
+/* h4.optionName{margin:1% 30px 0 30px;padding:0;} */
+.attribImg {width:auto;margin:0 auto;}
+.attributesComments {font-weight:normal;}
+.wrapperAttribsOptions select{width:100%;}
+.wrapperAttribsOptions{margin:1em 0;}
+#productDescriptionBlock {width: 55%; margin:1em auto; padding:0;clear:both;} /* Twitch do - add this to hard coded php */
+#productDescription {padding: 1em; line-height:150%; text-align: left;}
+.max-qty{margin-bottom:10px;}
+#docGeneralDisplay #pinfo-right{background:none;}
+.qty-text{display:none;}
+.additionalImages a{text-decoration:none;}
+
+/*bof reviews*/
+.reviews-wrapper{overflow:hidden;padding:20px;margin:20px 0;}
+.reviews-wrapper h2{margin:7px 0;}
+/* Twitch remove .reviews-right{width:50%;} */
+.reviews-wrapper .smallProductImage{width:18%;}
+.reviews-middle{width:40%;margin-right:2%;}
+.reviews-wrapper .forward{width:25%;}
+#reviewsInfoDefault .reviews-wrapper{padding-top:0;margin-top:50px;}
+#reviews-right{margin: 0 auto;width:50%;float:none;}
+#review-text{width:100%;margin:20px 0;}
+#reviewWriteMainImage{float:none;margin:0;}
+#reviewsWritePrice{text-align:center;}
+#pinfo-left .buttonRow{width:75%;margin:10px auto;}
+#pinfo-left span.cssButton.normal_button, #pinfo-left span.normal_button:hover{display:block;text-align:center;padding:12px 0;}
+#reviewsWriteReviewer{text-align:center;margin-bottom:0;font-weight:normal;}
+.ratingRow {width:70%;margin:10px auto;}
+#reviewsWriteHeading{text-align:center;font-weight:normal;padding:10px 0;margin-bottom:0;}
+#reviews-write-wrapper{padding:20px;overflow:hidden;}
+#reviewsDefault #reviews-middle{/*width:40%;*/}
+#productReviewsDefaultHeading{margin-top:0;}
+#reviews-top{margin-top:30px;}
+.read-reviews-button{width:25%;margin: 0 auto;}
+#reviewsDefault .reviews-right{width:70%;}
+#productReviewsDefaultNoReviews {clear:both;}
+#reviewsDefault .prod-list-wrap{padding:1em;}
+#reviewsInfoDefault .rating{margin:10px 0;}
+
+/*bof my account*/
+#myAccountGen li, #myAccountNotify li {margin:0;list-style-type:none;}
+#myAccountGen li a, #myAccountNotify li a{text-decoration:none;}
+.accountTaxDisplay {/* width:20%; */ text-align:center;}
+.accountTotalDisplay {width:20%; text-align:right;}
+.accountQuantityDisplay {width:10%;vertical-align:top;}
+
+#gvFaqDefaultContent, #checkoutPayAddressDefault .instructions, #checkoutShipAddressDefault .instructions, #addressBookDefault .instructions, #myAccountNotify, #myAccountGen{font-size: 1.2em;line-height: 1.8em;margin: 1em 0; padding: 1em 0;/*padding:20px 20px 20px 30px;margin-top:0;*/}
+#checkoutPayAddressDefault address, #checkoutShipAddressDefault address, #addressBookDefault address{/*padding:20px 10% 20px 30px;*/}
+
+#sendSpendWrapper h2, #accountDefault #sendSpendWrapper h2, #gvFaqDefaultSubHeading, #checkoutPayAddressDefaultAddress, #checkoutShipAddressDefaultAddress, #accountLinksWrapper h2, h2#addressBookDefaultPrimary{padding:10px;font-weight:normal;margin-bottom:0;text-align:center;}
+#gvFaqDefaultSubHeading{clear:both;}
+#accountDefault #sendSpendWrapper h2{margin-top:-20px;clear:both;}
+#accountDefault #sendSpendWrapper{margin-top:30px;}
+#accountDefault #sendSpendWrapper .buttonRow.forward{margin:0 20px 20px 0;}
+#addressBookDefault .instructions{padding-bottom:40px;}
+/* #checkoutPayAddressDefault address, #checkoutShipAddressDefault address, #addressBookDefault address{padding:20px 10% 20px 30px;} */
+#accountLinksWrapper{width:100%;}
+#prevOrders td{padding:10px;}
+#accountHistoryDefault .content.back{margin-right:5%;}
+#accountHistInfo table td{padding:.5em;}
+#accountHistInfo hr{display:none;}
+#orderTotals{padding:10px;}
+#myAccountPaymentInfo, #myAccountShipInfo{margin-top:30px;}
+#myAccountPaymentInfo h3, #myAccountShipInfo h3{margin-top:0;padding:10px;font-weight:normal;text-align:center;}
+#myAccountPaymentInfo h4, #myAccountShipInfo h4{margin-top:0;padding:10px;font-weight:normal;text-align:center;}
+#myAccountPaymentInfo address, #myAccountShipInfo address, #myAccountPaymentInfo div, #myAccountShipInfo div{padding:0 0 20px 0px;}
+#accountHistoryDefault .buttonRow{margin-top:20px;clear:both;}
+#accountHistoryDefault .content {margin-left:20px;}
+#accountHistoryDefault .content.forward {margin-right:20px;}
+#accountHistoryDefault .notice{margin-right:20px;}
+#accountDefault #sendSpendWrapper{width:100%;border:none;}
+#createAcctSuccess div{margin-bottom:30px;}
+
+/*bof popups*/
+#popupShippingEstimator, #popupSearchHelp, #popupAdditionalImage, #popupImage, #popupCVVHelp, #popupCouponHelp, #popupAtrribsQuantityPricesHelp, #infoShoppingCart{background:none;}
+
+/*bof home page*/
+#indexDefaultHeading{font-weight:normal;}
+h2.greeting{margin-bottom:20px;}
+h2.greeting a{}
+h2.greeting a:hover{}
+.home-image{display:block;margin:0 auto;}
+#indexHomeBody, #navBreadCrumb{/*display:none;*/}
+#icon{padding:40px;margin:100px;font-size:1500%;}
+
+/*bof misc*/
+#upProductsHeading {text-align:left;}
+#upDateHeading {text-align:right;}
+#siteMapList {width:85%;margin:0 auto;text-align: left;}
+#gvFaqDefaultContent{line-height:20px;font-size:110%;}
+#advSearchDefault .floatingBox{min-height:115px;margin-bottom:30px;}
+
+/*bof login*/
+#loginDefault{margin-bottom:30px;}
+#loginDefault .inputLabel{/*margin-left:20px;*/}
+#loginDefault .alert{/*margin-right:20px;*/}
+.paypal-button-hidden{visibility:hidden;}
+
+/* markup for tables used to present tabular data */
+.alignLeft {text-align: left;}
+.alignCenter {text-align: center;}
+.alignRight {text-align: right;}
+.tabTable {width:100%;border:none;padding:0;margin:0; border-spacing:0;border-collapse:collapse;}
+table{border:none;padding:0;margin:0; border-spacing:0;border-collapse:collapse;width:100%;}
+#cartContentsDisplay {width: 100%;}
+#myAccountOrdersStatus, #orderHistoryHeading, #prevOrders {width: 100%;}
+.accountOrderId {width:30px;}
+.accountOrderDate, .accountOrderStatus, .accountOrderTotal {width:70px;}
+#seQuoteResults {width: 100%;}
+#seQuoteResults td {}
+.listBoxContentTable {width:100%;}
+.listBoxContentTable td {}
+#upcomingProductsTable {width: 100%;}
+.products-listing .productsAllListing, .productsNewListing, .productsFeaturedListing {width: 100%;}
+.tableBorder1 td {}
+
+/* Ask a Question */
+#productQuestions {
+  margin-left: 20px;
+  margin-bottom: 5px;
+}
+
+/* Base8_Obsidian for ZC-2.0.1 */
+
+/* Twitch Index Store Hours */
+#the_store_hours {color: #6A6A6A; margin: 0 auto; display: block; width: 100%; text-align: center;}
+.sHours_MIDCol {margin: 0 auto; display: inline-block;}
+.LTclass {text-align: left;}
+.RTclass {text-align: right;}
+.store_hours {/* color: #FFF; */}
+.storeHours_TEXT1 .storeHours_TEXT2 {/* color: #FFF; */}
+/* Twitch Index Store Hours */
+
+#headerHbar {width: 100%; line-height: 1.5em; padding: 0; margin: 1em 0;clear:both;}
+
+/* Twitch Define Pages Nav for 1.57c */
+/* header display */
+#navDefinePagesTop {margin:0;width:100%;}
+#navDefinePagesTop ul {padding:0;font-size:0;text-align:center;overflow:hidden;}
+#navDefinePagesTop li {font-size:1rem;display: inline-block;margin-top:0;}
+#navDefinePagesTop ul li:last-child{}
+#navDefinePagesTop li a {font-weight: bold;text-decoration: none;padding: 1.2em 1.0em;display: block;}
+#navDefinePagesTop li a:hover {}
+
+/* footer display */
+#navDefinePagesBottom {margin:0;width:100%;}
+#navDefinePagesBottom ul {padding:0;font-size:0;text-align:center;overflow:hidden;}
+#navDefinePagesBottom li {font-size:1rem;display: inline-block;margin-top:0;}
+#navDefinePagesBottom ul li:last-child{}
+#navDefinePagesBottom li a {font-weight: bold;text-decoration: none;padding: 1.2em 1.0em;display: block;}
+#navDefinePagesBottom li a:hover {}
+
+.twi_DefinePagesLinks {clear: both;}
+
+/* bof Twitch Footer Responsive Advanced for 1.57c */
+/*top ezpages links*/
+#navEZPagesTop, #navEZPagesBottom {margin:0;width:100%;}
+#navEZPagesTop ul, #navEZPagesBottom ul {padding:0;font-size:0;text-align:center;overflow:hidden;}
+#navEZPagesTop li, #navEZPagesBottom li {font-size:1rem;display: inline-block;margin-top:0;}
+#navEZPagesTop ul li:last-child, #navEZPagesBottom ul li:last-child{}
+#navEZPagesTop li a , #navEZPagesBottom li a {font-weight: bold;text-decoration: none;padding: 1.2em 1.0em;display: block;}
+#navEZPagesTop li a:hover, #navEZPagesBottom li a:hover {}
+
+#footer_paymentsAccepted {margin: .5em auto; text-align: center;}
+#footer_socialLinkGroup {margin: .5em auto; text-align: center;}
+#twiFooterNav {margin: 0 auto; padding: 0; width: 100%; background: #D7D6CC; display:table; text-align: center;}
+.twiFooterNavButtons {font-size: 275%;display:table-cell;vertical-align: middle;}
+.twiFooterNavButtons a:link {text-decoration: none;padding: .2em .2em; display:inline-block;color: #444;}
+.twiFooterNavButtons a:visited {text-decoration: none;padding: .2em .2em; display:inline-block;color: #444;}
+.twiFooterNavButtons a:hover {background:#444; color: white;}
+/* eof Twitch Footer Responsive Advanced for 1.57c */
+
+
+
+/* bof Twitch Master Responsive Logo Control for 1.57c */
+/* Redoc note: see #logo and #logo_Mobi for centering control */
+#logo_off {display:none; /* margin:0; padding:0; clear:both; */ }
+#logo_off_Mobi {display:none; /* margin:0; padding:0; clear:both; */ } /* placeholder when OFF */
+
+#twi_mainLogoBannerBlock {float:left;width:49%; /* to center float:none; width:100%; */ } /* these should mirror #logo and #logoMobi */
+#twi_mainLogoBannerBlock_Mobi {float:none;text-align:center;margin:2.2em 0 .5em 0; /* to center float:none; width:100%; */ }
+
+#not_found_b_SET10 {margin:0; padding:0; clear:both;}
+#not_found_b_SET10_Mobi {} /* placeholder when OFF */
+
+/* Centering various switch positions...
+By default these are setup to based on float left or stay stacked - the secret to centering these divs when the left (logo) or right (Twitch Index Banner) are turned off - looks like this:*/
+
+#logo_Mobi {float:none;text-align:center;margin:2.2em 0 .5em 0; /* to center float:none; width:100%; */}
+
+/* If your logo.png width and height changes from default 300px x 154px adjust padding height top/bottom (tested up to 450px x 232px) */
+#bannerHeaderMain {/* float:left;padding: 1.8em .5em; margin: 0 auto;width:49%;*/ float:none; width:100%;
+/* should mirror #logo and #logoMobi */
+/* Redoc - unhide to see block edges - border: 1px solid lightgrey; */}
+#bannerHeaderMain_Mobi {padding: .5em 0; margin: 0 auto;}
+
+.logo_home_only {margin: 0 auto;}
+.allSmall_imageF {margin: 0 auto; max-width: 100px; max-height: 100px; /* fixed pixel */ }
+.allSmall_imageP {margin: 0 auto; max-width: 50%; max-height: 50%; /* percent */ }
+
+.mlogo_home_only {margin: 0 auto;}
+.mallSmall_imageF {margin: 0 auto; max-width: 100px; max-height: 100px; /* fixed pixel */ }
+.mallSmall_imageP {margin: 0 auto; max-width: 50%; max-height: 50%; /* percent */ }
+
+/* eof Twitch Master Responsive Logo Control for 1.57c */
+
+
+/* bof Twitch Header Logo Banner */
+#logoWrapper {}
+
+#Header_MainBlock {max-width: 65%;padding: 0;margin:0 auto;text-align: center;}
+#Header_MainBlock_Mobi {max-width: 100%;margin:3em auto;text-align: center;}
+
+#logo {float:left;width:49%; /* to center float:none; width:100%; */ }
+
+/* not used #logo_nobanner {float:none;text-align:center;margin:0;} */
+
+#taglineWrapper {/* Redoc - unhide to see block edges - border: 1px solid lightgrey; */ float:right;width:49%;}
+#taglineWrapper_Mobi {float:none;text-align:center;}
+
+/* If your logo.png width and height changes from default 300px x 155px adjust padding height top/bottom (tested up to 450px x 232px) */
+#bannerHeaderMain {float:left;padding: 1.8em .5em; margin: 0 auto;width:49%; /* to center float:none; width:100% */;
+/* should mirror #logo and #logoMobi */
+/* Redoc - unhide to see block edges - border: 1px solid lightgrey; */}
+#bannerHeaderMain_Mobi {padding: .5em 0; margin: 0 auto;}
+
+/* bannerHeader_Main specific */
+#PhoneNumberText {padding: .3em;font-size: 3em;font-weight:normal;color: #333333;}
+#PhoneNumberText a {color: #333333;}
+#PhoneNumberText_Mobi {padding: .1em 0;font-size: 2em;font-weight:normal;color: #333333;}
+#PhoneNumberText_Mobi a {color: #333333;}
+
+#RightHeader_Banner{padding: .3em;font-size: 1.3em;font-weight: normal;color: #6A6A6A;}
+#RightHeader_Banner_Mobi{padding: 0 0 .5em 0;font-size: 1em;font-weight: normal;color: #6A6A6A;}
+
+/* bof Index Navigation Bar - shop/ Index CSS */
+#indexNavBar {line-height: 2em;margin: 0 auto;}
+.indexNavLinks {background: #0F52BA;font-size:1em;color: #fff;font-weight: bold;text-align: center;display: inline-block;margin: .5em auto;white-space: nowrap;}
+.indexNavLinks a {background:#0F52BA;color: #fff;text-decoration: none;display: block;padding: .5em 2em;}
+.indexNavLinks a:link{background:#0F52BA;color: #fff;}
+.indexNavLinks a:visited {background:#0F52BA;color: #fff;}
+.indexNavLinks a:hover {background:#666;color: #fff;}
+
+#indexNavBar_Mobi {line-height: 2em;margin: 0 auto;}
+.indexNavLinks_Mobi {background: #0F52BA;font-size:.8em;color: #fff;font-weight: bold;text-align: center;display: block;margin: .5em auto;white-space: nowrap;}
+.indexNavLinks_Mobi a {background:#0F52BA;color: #fff;text-decoration: none;display: block;padding: .5em 2em;}
+.indexNavLinks_Mobi a:link{background:#0F52BA;color: #fff;}
+.indexNavLinks_Mobi a:visited {background:#0F52BA;color: #fff;}
+.indexNavLinks_Mobi a:hover {background:#666;color: #fff;}
+/* eof Index Navigation Bar - shop/ Index CSS */
+
+/* eof Twitch Header Logo Banner */
+
+
+/* bof Responsive Twitch Cart Steps */
+#cartstepsHeadingTXT {font-size: 1.3em; color: #333; font-weight: bold;}
+
+.fa-sign-in.csheading {font-size: 125%;}
+.fa-money.csheading {font-size: 125%;}
+.fa-shopping-cart.csheading {font-size: 125%;}
+.fa-truck.csheading {font-size: 125%;}
+
+#checkoutSuccessOrderNumber {color: #333; font-size: 1.3em; font-weight: bold;}
+#CSONumber {padding: .5em 0;}
+
+#emptyCartButtonBlock {clear: both;padding: 0 .8em;margin: 0;}
+#emptyCartButton {padding: .8em;}
+#emptyCartButton a {color: grey;border: thin solid lightgrey;padding: .8em;}
+#emptyCartButton a:hover {color: white; background: darkred;}
+
+#cartEmptyIMG {margin: .5em 0;}
+
+.chooseShippingDestination {}
+/* eof Responsive Twitch Cart Steps */
+
+/* Twitch Login Banner Only */
+#bannerLoginSET11 {}
+#bannerLoginBlock {border: .3em solid #D87015; margin: .3em 0; padding: .5em;font-weight: bold; border-radius:15px;}
+
+/* Twitch Banners in Checkout Only */
+#bannerCheckoutBlock {border: .2em solid green; padding: .8em;font-weight: bold;}
+
+#myAccountTotal {text-align: right; padding-right: 1em;}
+
+/* Twitch Quick Reorder */
+#reorderHistInfo {text-align: center;}
+#reorderHeading {text-align: center; line-height:2.2em; font-size:130%; height:2.2em; background-color:#666; color: #fff;}
+#reorderEndTEXT {text-align: center; line-height:2.2em; font-size:130%; height:2.2em; background-color:#9CC43D; color: #fff;}
+
+.reorderHistList li{list-style-type:none;padding:.5em 0;}
+.reorderHistList li a{display:inline !important; text-decoration: none;}
+.reorderHistList li:hover {background:#EEEEEE;}
+.reorderHistList i{display:inline;}
+.reorderHistList {margin:0;padding:0;}
+
+/* Twitch Categories Sidebox Heading Link */
+#CatDrill ul, #CatDrillFirst ul {margin:0;padding:0;}
+span.category-subs-parent {font-style: italic; font-weight: bold; color: #A1988D !important ; }
+a.category-top :hover {/* color: #A69B89; */}
+a.category-products {font-weight: normal;}
+a.category-products :last-child {font-style: normal; color: #000; }
+.cat-count {font-weight:normal;}
+
+
+/* Product Listing */
+
+
+
+
+
+
+#productReviewLink {margin: 0 auto;width: 25%;}
+.indexCenterTEXT {width: 85%; margin: 0 auto;}
+.twi_CatIdxBlock {margin: 0 auto; width: 90%;}
+
+/* Twitch align total display to center */
+#twi_OTBlock {margin: 0 2em;}
+#ottotal {font-weight: bold;}
+
+#twi_CustControl {}
+#viewControl, #viewControl_IMG {display:inline-block;width:13%;margin: 0 .2em;padding: .3em 0;}
+#viewControl select, #viewControl_IMG select{width: 100%}
+
+#contactUsDefault {/* font-size: 1.4em;line-height: 1.4em; */ }
+
+
+
+
+/* bof Twitch Manual Restrict Categories (MRC) Display Banner */
+/* header banner display */
+#bannerMRC32 {width:45%;display:inline-block;text-align:center; color: black; border: .2em solid #364FB5; padding: .8em;}
+/* page banner display and div within banner if HTML banner is being used - see manual for usage */
+#MRC_CategoryBanner {border: .2em solid #364FB5; margin: .8em 0 0 0; padding: .8em;}
+
+#DefaultMRCBanner {text-align:center; color: black; background: white;}
+/* eof Twitch Manual Restrict Categories (MRC) Display Banner */
+
+
+
+
+/* Twitch Product Group Display Buttons */
+#pl_pGroup_buttons {margin: .5em;}
+#pl_pGroup_buttons input[type=submit]{margin:.2em .2em;padding: .2em .8em;}
+#pl_pGroup_buttons input[type=submit]:hover {padding:.2em .8em;}
+
+.noProductsTEXT {line-height: 1.5em;width: 85%; margin: 1em auto;padding: .5em 0;}
+
+/* Twitch Product Group Display Buttons */
+
+/* Twitch Additional Product Images */
+#productAdditionalImages{clear:both; margin: 0; padding: 0; width: 100%; display:table; } 
+.additionalImages{width:90%;margin:1em auto;display:table-cell;vertical-align: middle;}
+#productAdditionalImagesBlock {clear:both; margin: 0 auto; padding: 0; width: 100%;}
+.prodAdditionalIMG{width:32%;margin:0; padding:0;display:inline-block;vertical-align:middle;}
+
+/* Twitch add Discount Coupon to Checkout Payment Page */
+.applyDiscount {float:none;	display: inline-block;}
+
+
+
+#disc-ot_gv {width: 49%;}
+
+
+
+
+
+
+/* Base8_Obsidian for ZC-2.0.1 */
+
+
+/* Twitch Add Extra Pages */
+
+/* on page div (optional) */
+#the_extraPages_page_10 {text-align: center;}
+#the_extraPages_page_11 {text-align: center;}
+#the_extraPages_page_12 {text-align: center;}
+#the_extraPages_page_13 {text-align: center;}
+#the_extraPages_page_14 {text-align: center;}
+#the_extraPages_page_15 {text-align: center;}
+
+/* tpl_ class - centerColumn*/
+#extraPages_page_10 {}
+#extraPages_page_11 {}
+#extraPages_page_12 {}
+#extraPages_page_13 {}
+#extraPages_page_14 {}
+#extraPages_page_15 {}
+
+/* tpl_ heading */
+#extraPages_page_10_Heading {}
+#extraPages_page_11_Heading {}
+#extraPages_page_12_Heading {}
+#extraPages_page_13_Heading {}
+#extraPages_page_14_Heading {}
+#extraPages_page_15_Heading {}
+
+/* tpl_ MainContent class - content */
+#extraPages_page_10_MainContent {}
+#extraPages_page_11_MainContent {}
+#extraPages_page_12_MainContent {}
+#extraPages_page_13_MainContent {}
+#extraPages_page_14_MainContent {}
+#extraPages_page_15_MainContent {}
+
+/* Twitch Add Extra Pages */
+
+/* Twitch List Price */
+/* add new class */
+.productmlist_price {color:#666; font-size: 1.3em; font-style: italic; font-weight: bold;padding: 0;margin: 0;text-align: center;}
+
+/* (optional) merge existing classes */
+.product-price{font-weight: bold;font-size:140%;margin:5px 0;}
+.mlist-price {color: #333; font-style: italic; font-weight: normal; font-size: 1.2em;}
+.list-model {margin: 0 auto; padding: .5em 0;color:#666;}
+.list-more{display:inline-block;padding: .5em .8em;float:none;text-align:center;text-decoration:none !important; /* width:25%; */ margin: .3em auto;font-size: 1.3em;}
+/* Twitch List Price */
+
+
+.tnt_ws_acc_request {color: #3366CC; padding: .5em .3em; text-align:center;}
+.tnt_ws_acc_requestTEXT {color: #737373;}
+
+/* Base8_wsPRO for ZC-2.0.1 */
+
+#theallsearch {width:100%; margin: 0 auto; padding-top: .5em;}
+
+.SidePadding {padding: 0 2em}
+.conditions_info, .privacy_info {padding: .5em 0}
+.largerText {font-size: 1.3em;}
+
+ .ws_blue {background: #3366CC !important;}
+ .rt_green {background: #209C0F !important;}
+ 
+ .back_grey {background: #333333 !important;}
+ 
+ 

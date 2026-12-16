@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: lat9 2024 Feb 11 Modified in v2.0.0-beta1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 if (!defined('IS_ADMIN_FLAG')) {
     die('Illegal Access');
@@ -48,6 +49,10 @@ $zen_admin_html_head_loaded = true;
     <link rel="stylesheet" href="<?php echo DIR_WS_INCLUDES ?>css/jAlert.css">
     <link rel="stylesheet" href="<?php echo DIR_WS_INCLUDES ?>css/menu.css">
     <link rel="stylesheet" href="<?php echo DIR_WS_INCLUDES ?>css/stylesheet.css">
+
+<?php // All Twitch Modules CSS Master - Base8_wsPRO for ZC-2.0.1 ?>
+    <link rel="stylesheet" href="includes/css/b8o_modules.css">
+    
 <?php if (file_exists($value = DIR_WS_INCLUDES . 'css/' . basename($PHP_SELF, '.php') . '.css')) { ?>
     <link rel="stylesheet" href="<?php echo $value; ?>">
 <?php

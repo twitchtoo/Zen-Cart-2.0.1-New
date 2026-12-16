@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: Scott Wilson 2024 Apr 07 Modified in v2.0.1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 require 'includes/application_top.php';
 
@@ -92,7 +93,7 @@ if (!empty($action)) {
             }
             $customers_newsletter = zen_db_prepare_input($_POST['customers_newsletter']);
             $customers_group_pricing = (int)($_POST['customers_group_pricing'] ?? 0); //- Not present if wholesale pricing is selected!
-            $customers_email_format = zen_db_prepare_input($_POST['customers_email_format']);
+            $customers_email_format = zen_db_prepare_input($_POST['customers_email_format'] ?? '');
             $customers_gender = !empty($_POST['customers_gender']) ?
                 zen_db_prepare_input($_POST['customers_gender']) : '';
             $customers_dob = (empty($_POST['customers_dob'])) ?
@@ -101,6 +102,47 @@ if (!empty($action)) {
             $customers_authorization = (int)$_POST['customers_authorization'];
             $customers_referral = zen_db_prepare_input($_POST['customers_referral']);
             $customers_whole = (int)($_POST['customers_whole'] ?? 0); //- Not present if Wholesale Pricing isn't enabled for the site or a group-pricing group's selected!
+            $tnt_ws = (int)($_POST['tnt_ws']); 
+// Base8_Obsidian for ZC-2.0.1
+if (BASE8_MASTER_SWI == 'ON' && SHOW_TWITCH_CASL == 'Compliant') { // bof Twitch CASL - This code defines what to 'do' when the form gets updated
+// Let's find the original newsletter switch setting first
+		$find_cust = $db->Execute("select customers_newsletter
+								   from " . TABLE_CUSTOMERS . "
+								   where customers_id = '" . (int)$customers_id . "'");
+								   
+if ($find_cust->fields['customers_newsletter'] != $_POST['customers_newsletter']) {
+// if the selection has changed from what was originally set, update the database
+
+	if ($_POST['customers_newsletter'] == '1') {
+	// Condition  - Admin - newsletter box checked
+	        $sql = "update " . TABLE_CUST_CASL . "
+	                set date_checked = now(), casl_purpose = 'ADMIN Selected - Yes I would like to receive email notifications from ". STORE_NAME."', ip_address = '". 
+                    $_SERVER['REMOTE_ADDR'] . "'
+	                where cust_casl_id = '" . (int)$customers_id . "' ";
+	        $db->Execute($sql);
+	}			
+
+	if ($_POST['customers_newsletter'] == '0') {
+	// Condition  - Admin - newsletter box not checked
+	        $sql = "update " . TABLE_CUST_CASL . "
+	                set date_checked = now(), casl_purpose = '" . 'ADMIN Selected - Not Checked' . "', ip_address = '". $_SERVER['REMOTE_ADDR'] . "'
+	                where cust_casl_id = '" . (int)$customers_id . "' ";
+	        $db->Execute($sql);
+	} 
+
+	if ($_POST['customers_newsletter'] == '' ) {
+	// Condition  - Admin - No newsletter data in the field (unlikely but possible condition)
+	        $sql = "update " . TABLE_CUST_CASL . "
+	                set date_checked = now(), casl_purpose = '" . 'EMPTY FIELD RECORDED - Please select newsletter preference' . "', ip_address = '". $_SERVER['REMOTE_ADDR'] . "'
+	                where cust_casl_id = '" . (int)$customers_id . "' ";
+	        $db->Execute($sql);
+	}
+
+} else {
+// No changes made to customers_newsletter or casl database records
+}
+// eof Twitch CASL
+}
 
             if (CUSTOMERS_APPROVAL_AUTHORIZATION === '2' && $customers_authorization === 1) {
                 $customers_authorization = 2;
@@ -238,6 +280,13 @@ if (!empty($action)) {
                         'value' => $customers_whole,
                         'type' => 'stringIgnoreNull'
                     ],
+
+                    [ // Base8_wsPRO for ZC-2.0.1
+                        'fieldName' => 'tnt_ws', 
+                        'value' => $tnt_ws, 
+                        'type' => 'stringIgnoreNull'
+                    ],
+        
                 ];
 
                 if (ACCOUNT_GENDER === 'true') {
@@ -343,6 +392,7 @@ if (!empty($action)) {
                         ];
                     }
                 }
+
 
                 $zco_notifier->notify(
                     'NOTIFY_ADMIN_CUSTOMERS_B4_ADDRESS_UPDATE',
@@ -527,7 +577,7 @@ if ($action === 'edit' || $action === 'update') {
     <!-- body //-->
     <div class="container-fluid">
         <!-- body_text //-->
-        <h1><?php echo HEADING_TITLE; ?></h1>
+        <h1 class="BlackRaven"><?php echo HEADING_TITLE; ?></h1>
 <?php
 if ($action === 'edit' || $action === 'update') {
     $newsletter_array = [
@@ -546,7 +596,7 @@ if ($action === 'edit' || $action === 'update') {
     echo zen_draw_hidden_field('default_address_id', $cInfo->customers_default_address_id);
     echo zen_hide_session_id();
 ?>
-        <div class="row formAreaTitle"><?php echo CATEGORY_PERSONAL; ?></div>
+        <div class="row formAreaTitle BlackRaven"><?php echo CATEGORY_PERSONAL; ?></div>
         <div class="formArea">
 <?php
     if (ACCOUNT_GENDER === 'true') {
@@ -691,6 +741,63 @@ if ($action === 'edit' || $action === 'update') {
                         echo ($error === true && $entry_email_address_check_error === true) ? '&nbsp;' . ENTRY_EMAIL_ADDRESS_ERROR : ''; ?>
                 </div>
             </div>
+          <?php // Base8_wsPRO for ZC-2.0.1
+          if (WS_PRO_MASTER_SWI == 'ON') {
+            ?>
+          <div class="row">
+              <?php echo zen_draw_separator('pixel_trans.gif', '1', '10'); ?>
+          </div>
+          <div class="row formAreaTitle BlackRaven"><?php echo TABLE_HEADING_WS_RT_GROUP; ?></div>
+          <div class="formArea">
+          
+          <?php if (SHOW_ADMIN_CUSTOMER_TNT_ACC_REQUEST == 'Show') { // edit customer ?>
+            <div class="form-group">
+                <div class="col-sm-3 control-label"><?php echo HEADING_TNT_ACC_REQUEST; ?></div>
+            <div class="col-sm-9 col-md-6"><br/>
+        <?php echo get_customer_tnt_ws_acc_request($cInfo->tnt_ws, $cInfo->tnt_ws_acc_request); // functional display ?>
+            </div></div>
+            <?php } ?>
+
+            <div class="form-group">
+                <?php echo zen_draw_label(TEXT_WS_RT_GROUP, 'tnt_ws', 'class="col-sm-3 control-label"'); ?>
+              <div class="col-sm-9 col-md-6">
+                  <?php
+                if ($processed == true) { // if there were changes $error - if there were no changes
+                  if ($cInfo->tnt_ws) {
+                    echo zen_get_tnt_group_details($cInfo->tnt_ws);
+                  } else {
+                    echo ENTRY_NONE;
+                  }
+                  echo zen_draw_hidden_field('tnt_ws', $cInfo->tnt_ws);
+                } else {
+                  if (WS_PRO_USE_DEFAULT_CORE_LOGIC == 'ON') { // use wsPRO core logic
+                    $the_group_array_query = $db->execute("SELECT tnt_group_id, tnt_group_name, tnt_group_detail FROM " . TABLE_TNT_WS_RT_GROUPS);
+                  } else { // use custom core logic
+                    $the_group_array_query = $db->execute("SELECT tnt_group_id, tnt_group_name, tnt_group_detail FROM " . TABLE_TNT_WS_RT_GROUPS . " 
+                    WHERE tnt_group_id = 1 OR tnt_group_id = 3 OR tnt_group_id >= 50 "); } 
+                    
+                  // $the_group_array[] = array('id' => 0, 'text' => TEXT_NONE); // Twitch default is 1 guest, adding a NONE 0 option is not helpful.
+                  foreach ($the_group_array_query as $item) {
+                    $the_group_array[] = array(
+                      'id' => $item['tnt_group_id'],
+                      'text' => $item['tnt_group_id'] .' = '. $item['tnt_group_name'] . '&nbsp; - ' . $item['tnt_group_detail']);
+                  }
+                  echo zen_draw_pull_down_menu('tnt_ws', $the_group_array, $cInfo->tnt_ws, 'class="form-control"');
+                }
+                  ?>
+              </div>
+            </div>
+            <div class="form-group">
+                <div class="col-sm-3 control-label"></div>
+            <div class="col-sm-9 col-md-6">
+             <?php if (WS_PRO_USE_DEFAULT_CORE_LOGIC == 'ON') { echo '<div class="logic_block">'.WS_PRO_CORE_LOGIC.'</div><br/>'; 
+                   } else { 
+                   echo '<div class="logic_block">'.WS_PRO_CUSTOM_CORE_LOGIC_OFF.'&nbsp;'.TNT_GROUP_UPDATE_WARNING.'</div>';
+                   } ?>
+                </div></div>
+            </div>
+          <?php } ?>
+
  <?php
     // -----
     // If a plugin has additional fields to add to the form, it supplies that information here.
@@ -726,7 +833,7 @@ if ($action === 'edit' || $action === 'update') {
         <div class="row">
             <?php echo zen_draw_separator('pixel_trans.gif', '1', '10'); ?>
         </div>
-        <div class="row formAreaTitle">
+        <div class="row formAreaTitle BlackRaven">
             <?php echo CATEGORY_COMPANY; ?>
         </div>
         <div class="formArea">
@@ -752,7 +859,7 @@ if ($action === 'edit' || $action === 'update') {
         <div class="row">
             <?php echo zen_draw_separator('pixel_trans.gif', '1', '10'); ?>
         </div>
-        <div class="row formAreaTitle"><?php echo CATEGORY_ADDRESS; ?></div>
+        <div class="row formAreaTitle BlackRaven"><?php echo CATEGORY_ADDRESS; ?></div>
         <div class="formArea">
             <div class="form-group">
                 <?php
@@ -888,7 +995,7 @@ if ($action === 'edit' || $action === 'update') {
         <div class="row">
             <?php echo zen_draw_separator('pixel_trans.gif', '1', '10'); ?>
         </div>
-        <div class="row formAreaTitle"><?php echo CATEGORY_CONTACT; ?></div>
+        <div class="row formAreaTitle BlackRaven"><?php echo CATEGORY_CONTACT; ?></div>
         <div class="formArea">
             <div class="form-group">
                 <?php echo zen_draw_label(ENTRY_TELEPHONE_NUMBER, 'customers_telephone', 'class="col-sm-3 control-label"'); ?>
@@ -946,7 +1053,7 @@ if ($action === 'edit' || $action === 'update') {
         <div class="row">
             <?php echo zen_draw_separator('pixel_trans.gif', '1', '10'); ?>
         </div>
-        <div class="row formAreaTitle"><?php echo CATEGORY_OPTIONS; ?></div>
+        <div class="row formAreaTitle BlackRaven"><?php echo CATEGORY_OPTIONS; ?></div>
         <div class="formArea">
             <div class="form-group">
                 <div class="col-sm-3">
@@ -969,6 +1076,7 @@ if ($action === 'edit' || $action === 'update') {
                                 $email_pref_html
                             ) . ENTRY_EMAIL_HTML_DISPLAY; ?>
                     </label>
+
                     <label class="radio-inline"><?php
                         echo zen_draw_radio_field(
                                 'customers_email_format',
@@ -976,8 +1084,14 @@ if ($action === 'edit' || $action === 'update') {
                                 $email_pref_text
                             ) . ENTRY_EMAIL_TEXT_DISPLAY; ?>
                     </label>
-<?php
-    }
+<?php // HTML Email Conversion Hide
+// Twitch Show Email Format Select
+// hide display - defaults to Admin > Configuration > Customer Details > Customer Default Email Preference and Twitch Show Email Format Select
+if (BASE8_MASTER_SWI == 'ON' && HTML_EMAIL_ONLY_CONVERSION == 'Hide') {
+    echo '&nbsp; <strong>Note: </strong> Display is set to <strong>Hide</strong> Email Type Selection on the live site';
+} else {
+    echo '&nbsp; <strong>Note: </strong> Display is set to <strong>Allow</strong> Email Type Selection on the live site';
+} }
 ?>
                 </div>
             </div>
@@ -993,12 +1107,59 @@ if ($action === 'edit' || $action === 'update') {
         }
         echo zen_draw_hidden_field('customers_newsletter');
     } else {
+// stock
+
+// stock
+if (BASE8_MASTER_SWI == 'ON' && SHOW_TWITCH_CASL == 'Compliant') {
+// bof Twitch CASL
+// Twitch hide                  echo zen_draw_pull_down_menu('customers_newsletter', $newsletter_array, (($cInfo->customers_newsletter == '1') ? '1' : '0'), 'class="form-control"');
+// Convert dropdown to radio buttons to ensure field is updated only when changed by admin
+$the_switch_on = ($cInfo->customers_newsletter == '1' ) ? true : false; // radio button switch - previously on or off?
+$the_switch_off = !$the_switch_on;
+
+	echo zen_draw_radio_field('customers_newsletter', '1', $the_switch_on, 'id="newsletter"') . '&nbsp;' . ENTRY_NEWSLETTER_YES . '&nbsp;&nbsp;' . zen_draw_radio_field('customers_newsletter', '0', $the_switch_off, 'id="newsletter"') . '&nbsp;' . ENTRY_NEWSLETTER_NO;
+
+// Display db records in admin
+    $casl_query = "SELECT *
+                   FROM   " . TABLE_CUST_CASL . "
+                   WHERE  cust_casl_id = '" . $cInfo->customers_id . "' ";
+    $casl_check = $db->Execute($casl_query);
+      
+    if ($casl_check->fields['cust_casl_id'] == $cInfo->customers_id) {
+    // output the db record
+        echo '<br/><br/><strong>Agreement: </strong>' . $casl_check->fields['casl_purpose'] . '&nbsp;';
+     } else { 
+    // No record found meaning the customer has not checked the newsletter box
+        echo '<br/><br/>No CASL record found. Customer has not checked newsletter subscribe box.';
+    }
+?>
+    </div>
+</div>
+          <div class="form-group">
+              <?php echo zen_draw_label(TWI_CASL_ADV, 'customers_casl_adv', 'class="col-sm-3 control-label"'); ?>
+            <div class="col-sm-9 col-md-6">
+<?php
+
+    // output the db record
+        echo '<br/><strong>Privacy Policy on Account Create: </strong>' . $casl_check->fields['privacy_read'];
+        echo '<br/><br/><strong>Conditions of Use on Account Create: </strong>' . $casl_check->fields['conditions_read'];
+
+        echo '<br/><br/><strong><em>CASL Compliance Jan.2015</em></strong> &nbsp;' ;
+        echo '<br/><strong>Customer ID: </strong>' . $casl_check->fields['cust_casl_id'] . '&nbsp;';
+        echo '<strong>Date Last Checked: </strong>' . $casl_check->fields['date_checked'] . '&nbsp;';
+        echo '<strong>Location: </strong>' . $casl_check->fields['ip_address'] . '<br/><br/>';
+
+// eof Twitch CASL 
+
+} else { // stock
         echo zen_draw_pull_down_menu(
             'customers_newsletter',
             $newsletter_array,
             ($cInfo->customers_newsletter === 1) ? 1 : 0,
             'class="form-control" id="customers_newsletter"'
         );
+// stock
+}
     }
 ?>
                 </div>
@@ -1173,7 +1334,7 @@ if ($action === 'edit' || $action === 'update') {
                                 FILENAME_CUSTOMERS,
                                 zen_get_all_get_params(['action']),
                                 'NONSSL'
-                            ); ?>" class="btn btn-default" role="button">
+                            ); ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;
                             <?php echo IMAGE_BACK; ?>
                         </a>
                     </div>
@@ -1215,6 +1376,19 @@ if ($action === 'edit' || $action === 'update') {
         case 'company-desc':
             $disp_order = "a.entry_company DESC";
             break;
+          // Base8_wsPRO for ZC-2.0.1
+          case 'tnt_ws-asc':
+            $disp_order = "c.tnt_ws";
+            break;
+          case 'tnt_ws-desc':
+            $disp_order = "c.tnt_ws DESC";
+            break;
+          case 'tnt_ws_acc_request-asc':
+            $disp_order = "c.tnt_ws_acc_request";
+            break;
+          case 'tnt_ws_acc_request-desc':
+            $disp_order = "c.tnt_ws_acc_request DESC";
+            break;
         case 'login-asc':
             $disp_order = "ci.customers_info_date_of_last_logon";
             break;
@@ -1252,8 +1426,8 @@ if ($action === 'edit' || $action === 'update') {
                             <th class="dataTableHeadingContent text-right">
                                 <?php echo TABLE_HEADING_ID; ?>
                             </th>
-                            <th class="dataTableHeadingContent">
-                                &nbsp;
+                            <th class="dataTableHeadingContent">&nbsp;
+                                
                             </th>
                             <th class="dataTableHeadingContent">
                                 <?php echo (($_GET['list_order'] === 'lastname' || $_GET['list_order'] === 'lastname-desc') ?
@@ -1343,8 +1517,25 @@ if ($action === 'edit' || $action === 'update') {
                             <th class="dataTableHeadingContent">
                                 <?php echo TABLE_HEADING_REGISTRATION_IP; ?>
                             </th>
+<?php } ?>
+                <?php if (WS_PRO_MASTER_SWI == 'ON') { ?>
+                  <th class="dataTableHeadingContent">
+                    <?php // Base8_wsPRO for ZC-2.0.1
+                    echo (($_GET['list_order'] == 'tnt_ws-asc' or $_GET['list_order'] == 'tnt_ws-desc') ? '<span class="SortOrderHeader">' . TABLE_HEADING_WS_RT_GROUP . '</span>' : TABLE_HEADING_WS_RT_GROUP); ?><br>
+                    <a href="<?php echo zen_href_link(basename($PHP_SELF), zen_get_all_get_params(['list_order', 'page']) . 'list_order=tnt_ws-asc', 'NONSSL'); ?>"><?php echo ($_GET['list_order'] === 'tnt_ws-asc' ? '<span class="SortOrderHeader">Asc</span>' : '<span class="SortOrderHeaderLink">Asc</span>'); ?></a>&nbsp;
+                    <a href="<?php echo zen_href_link(basename($PHP_SELF), zen_get_all_get_params(['list_order', 'page']) . 'list_order=tnt_ws-desc', 'NONSSL'); ?>"><?php echo ($_GET['list_order'] === 'tnt_ws-desc' ? '<span class="SortOrderHeader">Desc</span>' : '<span class="SortOrderHeaderLink">Desc</span>'); ?></a>
+                  </th>
+                    <?php if (SHOW_ADMIN_CUSTOMER_TNT_ACC_REQUEST == 'Show') { ?>
+                  <th class="dataTableHeadingContent">
+                    <?php // Twitch TNT Account Request
+                    echo (($_GET['list_order'] == 'tnt_ws_acc_request-asc' or $_GET['list_order'] == 'tnt_ws_acc_request-desc') ? '<span class="SortOrderHeader">' . TABLE_HEADING_TNT_ACC_REQUEST . '</span>' : TABLE_HEADING_TNT_ACC_REQUEST); ?><br>
+                    <a href="<?php echo zen_href_link(basename($PHP_SELF), zen_get_all_get_params(['list_order', 'page']) . 'list_order=tnt_ws_acc_request-asc', 'NONSSL'); ?>"><?php echo ($_GET['list_order'] === 'tnt_ws_acc_request-asc' ? '<span class="SortOrderHeader">Asc</span>' : '<span class="SortOrderHeaderLink">Asc</span>'); ?></a>&nbsp;
+                    <a href="<?php echo zen_href_link(basename($PHP_SELF), zen_get_all_get_params(['list_order', 'page']) . 'list_order=tnt_ws_acc_request-desc', 'NONSSL'); ?>"><?php echo ($_GET['list_order'] === 'tnt_ws_acc_request-desc' ? '<span class="SortOrderHeader">Desc</span>' : '<span class="SortOrderHeaderLink">Desc</span>'); ?></a>
+                  </th>
+                <?php } } ?>
+                
+
 <?php
-    }
     // -----
     // If a plugin has additional columns to add to the display, it attaches to both this "listing header" and (see below)
     // the "listing data" notifications.
@@ -1558,7 +1749,7 @@ if ($action === 'edit' || $action === 'update') {
                         </tr>
                         </thead>
                         <tbody>
-<?php
+<?php // Base8_wsPRO for ZC-2.0.1
     $search = '';
     if (!empty($_GET['search'])) {
         $keywords = zen_db_input(zen_db_prepare_input($_GET['search']));
@@ -1568,6 +1759,7 @@ if ($action === 'edit' || $action === 'update') {
             'c.customers_email_address',
             'c.customers_telephone',
             'c.customers_id',
+            'c.tnt_ws',
             'a.entry_company',
             'a.entry_street_address',
             'a.entry_city',
@@ -1583,7 +1775,7 @@ if ($action === 'edit' || $action === 'update') {
         $new_fields,
         $disp_order
     );
-
+// Raven may need to add variables - test this - Base8_wsPRO for ZC-2.0.1
     $customers_query_raw =
         "SELECT c.customers_id " . $new_fields . ", cgc.amount
            FROM " . TABLE_CUSTOMERS . " c
@@ -1665,20 +1857,40 @@ if ($action === 'edit' || $action === 'update') {
                                         $zc_address_book_count
                                     ); ?>
                                 </td>
+
+<?php $iamtwitch = ''; if ($customer['customers_id'] == 1) { $iamtwitch = 'true'; } // Raven works ?>
+
                                 <td class="dataTableContent"><?php echo $customer['customers_lastname']; ?></td>
                                 <td class="dataTableContent"><?php echo $customer['customers_firstname']; ?></td>
-<?php
+
+<?php if (WS_PRO_MASTER_SWI == 'ON' && TWI_SHOW_CUST_EMAIL_COMPANY == 'Show') { // Raven show email below company ?>
+                    <td class="dataTableContent">
+                        <?php if (ACCOUNT_COMPANY === 'true') { ?>
+                                <?php echo zen_output_string_protected($customer['company']); ?>
+                        <?php } ?>
+                        <br><br>
+                    <strong>&nbsp;&nbsp;&nbsp;<?php echo $customer['customers_email_address']; ?></strong>
+                    </td>
+<?php } else { // stock
         if (ACCOUNT_COMPANY === 'true') {
 ?>
                                 <td class="dataTableContent"><?php echo zen_output_string_protected($customer['company']); ?></td>
 <?php
         }
+}
         if ($show_registration_ip_in_listing) {
 ?>
                                 <td class="dataTableContent"><?php echo $customer['registration_ip']; ?></td>
-<?php
-        }
+<?php } ?>
+    <?php if (WS_PRO_MASTER_SWI == 'ON') { // Base8_wsPRO for ZC-2.0.1 ?>
+                <td class="dataTableContent"><?php echo zen_get_tnt_group_name($customer['tnt_ws']); ?></td>
+        <?php if (SHOW_ADMIN_CUSTOMER_TNT_ACC_REQUEST == 'Show') { // left column display ?>
+                <td class="dataTableContent"><?php
+                echo get_customer_tnt_ws_acc_request($customer['tnt_ws'], $customer['tnt_ws_acc_request']); // functional display ?>
+                </td>
+    <?php } } ?>
 
+<?php
         // -----
         // If a plugin has additional columns to add to the display, it attaches to both this "listing element" and (see above)
         // the "listing heading" notifications.
@@ -1794,6 +2006,13 @@ if ($action === 'edit' || $action === 'update') {
 ?>
                                 </td>
                             </tr>
+
+    <?php if (WS_PRO_MASTER_SWI == 'ON' && $iamtwitch == 'true') { // Raven works ?>
+                <tr><td colspan="12">
+            <?php echo '<b class="TAP_alert">WARNING: </b>'.' The <b>WS/RT group</b> that is set for this account (Customer ID - 1 Master) predicts how default visitors are treated (Default => guest_retail) and products are displayed relative to the wsPRO Product/Customer Tier Pricing switches.'; ?>
+                </td></tr>
+    <?php } ?>
+
 <?php
     }
 ?>
@@ -1842,14 +2061,14 @@ if ($action === 'edit' || $action === 'update') {
                     '<br>' .
                     '<button type="submit" name="delete_type_forget" value="forget" class="btn btn-primary">' . IMAGE_FORGET_ONLY . '</button>' .
                     ' ' .
-                    '<button type="submit" name="delete_type_full" value="delete" class="btn btn-danger">' . IMAGE_DELETE . '</button>' .
+                    '<button type="submit" name="delete_type_full" value="delete" class="btn btn-danger"><i class="fa-solid fa-trash"></i>&nbsp;' . IMAGE_DELETE . '</button>' .
                     ' ' .
                     '<a href="' .
                         zen_href_link(
                             FILENAME_CUSTOMERS,
                             zen_get_all_get_params(['cID', 'action']) . 'cID=' . $cInfo->customers_id,
                             'NONSSL'
-                        ) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL .
+                        ) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL .
                     '</a>'
             ];
             break;
@@ -1911,11 +2130,20 @@ if ($action === 'edit' || $action === 'update') {
                         zen_href_link(
                             FILENAME_CUSTOMERS,
                             zen_get_all_get_params(['cID', 'action']) . 'cID=' . $cInfo->customers_id
-                        ) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL .
+                        ) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL .
                     '</a>'
             ];
             break;
         default:
+if (BASE8_MASTER_SWI == 'ON' && SHOW_TWITCH_CASL == 'Compliant') { 
+// bof Twitch CASL
+// To view the output we need to get the data first for the split page
+    $casl_query = "SELECT *
+                   FROM   " . TABLE_CUST_CASL . "
+                   WHERE  cust_casl_id = '" . $cInfo->customers_id . "' ";
+    $casl_check = $db->Execute($casl_query);
+// eof Twitch CASL
+}
             if (isset($_GET['search'])) {
                 $_GET['search'] = zen_output_string_protected($_GET['search']);
             }
@@ -1960,7 +2188,7 @@ if ($action === 'edit' || $action === 'update') {
                                     FILENAME_ORDERS,
                                     'cID=' . $cInfo->customers_id,
                                     'NONSSL'
-                                ) . '" class="btn btn-default" role="button">' . IMAGE_ORDERS .
+                                ) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_ORDERS .
                             '</a>' :
                             ''
                         ) .
@@ -1970,7 +2198,7 @@ if ($action === 'edit' || $action === 'update') {
                                 FILENAME_MAIL,
                                 'origin=customers.php&customer=' . $cInfo->customers_email_address . '&cID=' . $cInfo->customers_id,
                                 'NONSSL'
-                            ) . '" class="btn btn-default" role="button">' . IMAGE_EMAIL .
+                            ) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_EMAIL .
                         '</a>'
                 ];
                 $contents[] = [
@@ -2074,6 +2302,18 @@ if ($action === 'edit' || $action === 'update') {
                         $cInfo->number_of_logins
                 ];
 
+                if (WS_PRO_MASTER_SWI == 'ON') { // Base8_wsPRO for ZC-2.0.1
+                    $contents[] = array('text' => '<br /><strong>' . ENTRY_EMAIL_ADDRESS . ' ' . $cInfo->customers_email_address . '</strong><br/>');
+                    $contents[] = array('text' => ENTRY_EMAIL_PREFERENCE . ' ' . $cInfo->customers_email_format . '</strong><br/>');
+                    // colour output
+                    $tnt_inked = zen_tnt_g_colour_three($cInfo->tnt_ws, $cInfo->customers_id);
+                    $contents[] = array('text' => '<br /><strong>'.TEXT_WS_RT_GROUP.'</strong> '.$tnt_inked.'<br/>');
+
+                  if (SHOW_ADMIN_CUSTOMER_TNT_ACC_REQUEST == 'Show') {
+                    $tnt_acc_set = get_customer_tnt_ws_acc_request($cInfo->tnt_ws, $cInfo->tnt_ws_acc_request); // functional display
+                    $contents[] = array('text' => '<br />'.HEADING_TNT_ACC_REQUEST.$tnt_acc_set.'<br/>');
+                }}
+
                 $contents[] = [
                     'text' =>
                         '<br>' .
@@ -2135,6 +2375,18 @@ if ($action === 'edit' || $action === 'update') {
                         CUSTOMERS_REFERRAL . ' ' .
                         zen_output_string_protected($cInfo->customers_referral)
                 ];
+				if (BASE8_MASTER_SWI == 'ON' && SHOW_TWITCH_CASL == 'Compliant') {
+// bof Twitch CASL
+// To view the output we need to get the data first for the split page
+    $casl_query = "SELECT *
+                   FROM   " . TABLE_CUST_CASL . "
+                   WHERE  cust_casl_id = '" . $cInfo->customers_id . "' ";
+    $casl_check = $db->Execute($casl_query);
+// eof Twitch CASL
+			    $contents[] = ['text' => '<br />' . ($cInfo->customers_newsletter == 1 ? 'Email Notifications : <strong>Subscribed</strong>' : 'Email Notifications : <strong>Not Subscribed</strong>')];
+			    $contents[] = ['text' => '<br />' . '<strong> CASL : </strong>' . (($casl_check->fields['casl_purpose']) ? $casl_check->fields['casl_purpose'] : 'Empty Field')]; // Raven this errors because it is empty and should work properly once Base8 has been completely installed
+					}
+
             }
             break;
     }

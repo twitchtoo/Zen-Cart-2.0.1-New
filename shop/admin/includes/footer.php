@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: DrByte 2020 Dec 25 Modified in v1.5.8-alpha $
+ * Base8_wsPRO for ZC-2.0.1
  */
 
 // check and display zen cart version and history version in footer
@@ -22,6 +23,16 @@
     E-Commerce Engine Copyright &copy; 2003-<?php echo date('Y'); ?> <a href="https://www.zen-cart.com" rel="noopener" target="_blank">Zen Cart&reg;</a><br>
     <?php echo '<a href="' . zen_href_link(FILENAME_SERVER_INFO) . '">' . $current_sinfo . '</a>'; ?>
   </div>
+
+<?php if (defined('WS_PRO_MASTER_SWI') && WS_PRO_MASTER_SWI === 'ON' && defined('DISPLAY_PAGE_PARSE_TIME') && DISPLAY_PAGE_PARSE_TIME === 'Show') { ?>
+<div class="text-center largeRavenFont" style="padding: 10px 0; color: #FFF; width: 100%; clear: both;">
+    Parse Time: <?php echo round(microtime(true) - $_SERVER['REQUEST_TIME_FLOAT'], 4); ?>s - 
+    Number of Queries: <?php echo $db->queryCount(); ?> - 
+    Query Time: <?php echo round($db->queryTime(), 5); ?>s
+</div>
+<?php } ?>
+
+
 </footer>
 <?php
 $zco_notifier->notify('NOTIFY_ADMIN_FOOTER_END');

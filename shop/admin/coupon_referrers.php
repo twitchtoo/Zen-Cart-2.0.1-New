@@ -224,7 +224,7 @@ if (!empty($action)) {
                     $contents[] = [
                         'align' => 'text-center',
                         'text' => '<br><button type="submit" class="btn btn-primary">' . IMAGE_SAVE . '</button>' .
-                                  '<a href="' . zen_href_link(FILENAME_COUPON_REFERRERS, $href_page_param . (isset($_GET['rID']) ? '&rID=' . $_GET['rID'] : '')) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>',
+                                  '<a href="' . zen_href_link(FILENAME_COUPON_REFERRERS, $href_page_param . (isset($_GET['rID']) ? '&rID=' . $_GET['rID'] : '')) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>',
                     ];
                     break;
                 case 'edit':
@@ -245,7 +245,7 @@ if (!empty($action)) {
                     $contents[] = [
                         'align' => 'text-center',
                         'text' => '<br><button type="submit" class="btn btn-primary">' . IMAGE_SAVE . '</button>' .
-                                  '<a href="' . zen_href_link(FILENAME_COUPON_REFERRERS, $href_page_param . '&rID=' . $rInfo->referrer_id) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>',
+                                  '<a href="' . zen_href_link(FILENAME_COUPON_REFERRERS, $href_page_param . '&rID=' . $rInfo->referrer_id) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>',
                     ];
                     break;
                 case 'delete':
@@ -260,8 +260,8 @@ if (!empty($action)) {
 
                     $contents[] = [
                         'align' => 'text-center',
-                        'text' => '<br><button type="submit" class="btn btn-danger">' . IMAGE_DELETE . '</button>' .
-                                  '<a href="' . zen_href_link(FILENAME_COUPON_REFERRERS, $href_page_param . '&rID=' . $rInfo->referrer_id) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>',
+                        'text' => '<br><button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i>&nbsp;' . IMAGE_DELETE . '</button>' .
+                                  '<a href="' . zen_href_link(FILENAME_COUPON_REFERRERS, $href_page_param . '&rID=' . $rInfo->referrer_id) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>',
                         ];
                     break;
                 default:

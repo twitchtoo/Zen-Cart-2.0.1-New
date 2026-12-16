@@ -3,7 +3,8 @@
  * @copyright Copyright 2003-2024 Zen Cart Development Team
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License v2.0
- * @version $Id: Scott Wilson 2024 Apr 07 Modified in v2.0.1 $
+ * @version $Id: Scott Wilson 2024 Apr 07 Modified in v2.0.1 $ 
+ * Base8_Obsidian for ZC-2.0.1
  */
 require 'includes/application_top.php';
 
@@ -67,11 +68,11 @@ if ($expired && $message == '') {
     <?php require DIR_WS_INCLUDES . 'admin_html_head.php'; ?>
     <meta name="robots" content="noindex, nofollow">
   </head>
-  <body id="login">
+  <body id="login" class="DarkBack">
     <div class="container-fluid">
       <div class="row">
         <div class="col-sm-offset-1 col-md-offset-3 col-lg-offset-4 col-xs-12 col-sm-10 col-md-6 col-lg-4 text-center">
-          <div class="login-main-div login-box-shadow">
+          <div class="login-main-div login-box-shadow header">
             <?php echo zen_image(DIR_WS_IMAGES . HEADER_LOGO_IMAGE, HEADER_ALT_TEXT, HEADER_LOGO_WIDTH, HEADER_LOGO_HEIGHT, 'class="login-img"') . PHP_EOL; ?>
             <?php if (!isset($expired) || $expired == FALSE) { ?>
               <?php echo zen_draw_form('loginForm', FILENAME_LOGIN, zen_get_all_get_params(), 'post', 'id="loginForm" class="form-horizontal"', 'true') . PHP_EOL; ?>

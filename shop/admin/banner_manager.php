@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: lat9 2023 Dec 08 Modified in v2.0.0-alpha1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 require 'includes/application_top.php';
 require 'includes/functions/functions_banner_graphs.php';
@@ -260,12 +261,12 @@ if (!empty($action)) {
     <script src="includes/javascript/flot/jquery.flot.orderbars.js"></script>
 
     <!-- body //-->
-    <div class="container-fluid">
-      <h1><?php echo HEADING_TITLE; ?></h1>
+    <div class="container-fluid BlackRaven">
+      <h1 class="BlackRaven"><?php echo HEADING_TITLE; ?></h1>
       <!-- body_text //-->
       <?php if ($action == '') { ?>
         <div class="row">
-          <table class="table-condensed">
+          <table class="table-condensed WhiteRaven">
             <tr>
               <td class="text-right"><?php echo TEXT_LEGEND; ?></td>
               <td class="text-center"><?php echo TABLE_HEADING_STATUS; ?></td>
@@ -463,7 +464,7 @@ if (!empty($action)) {
           </div>
           <div class="form-group">
             <div class="col-sm-12 text-right">
-              <button type="submit" class="btn btn-primary"><?php echo (($form_action == 'add') ? IMAGE_INSERT : IMAGE_UPDATE); ?></button> <a href="<?php echo zen_href_link(FILENAME_BANNER_MANAGER, (isset($_GET['page']) ? 'page=' . $_GET['page'] . '&' : '') . (isset($_GET['bID']) ? 'bID=' . (int)$_GET['bID'] : '')); ?>" class="btn btn-default" role="button"><?php echo IMAGE_CANCEL; ?></a>
+              <button type="submit" class="btn btn-primary"><?php echo (($form_action == 'add') ? IMAGE_INSERT : IMAGE_UPDATE); ?></button> <a href="<?php echo zen_href_link(FILENAME_BANNER_MANAGER, (isset($_GET['page']) ? 'page=' . $_GET['page'] . '&' : '') . (isset($_GET['bID']) ? 'bID=' . (int)$_GET['bID'] : '')); ?>" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;<?php echo IMAGE_CANCEL; ?></a>
             </div>
           </div>
           <div class="form-group">
@@ -476,12 +477,15 @@ if (!empty($action)) {
         <?php
       } else {
         ?>
-        <div class="row">
-          <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9 configurationColumnLeft">
+        <div class="row"><?php // Base8_wsPRO for ZC-2.0.1 - update banner display ?> 
+				  <strong><?php echo TEXT_BANNER_DISPLAY_ORDER; ?></strong>          <div class="col-xs-12 col-sm-12 col-md-9 col-lg-9 configurationColumnLeft">
             <table class="table table-hover table-striped">
               <thead>
                 <tr class="dataTableHeadingRow">
                   <th class="dataTableHeadingContent"><?php echo TABLE_HEADING_BANNERS; ?></th>
+<?php if (BASE8_MASTER_SWI == 'ON' && TWI_SHOW_BANNER_IMAGES == 'Show') { // Twitch Replace Banner Popup with On-Screen Image ?>
+                  <th class="dataTableHeadingContent"><?php echo TABLE_HEADING_TAPTHUMB_IMG; ?></th>
+<?php } ?>
                   <th class="dataTableHeadingContent text-right"><?php echo TABLE_HEADING_GROUPS; ?></th>
                   <th class="dataTableHeadingContent text-right"><?php echo TABLE_HEADING_STATISTICS; ?></th>
                   <th class="dataTableHeadingContent text-center"><?php echo TABLE_HEADING_STATUS; ?></th>
@@ -497,7 +501,9 @@ if (!empty($action)) {
                                              expires_date, expires_impressions, date_status_change, date_scheduled,
                                              date_added, banners_open_new_windows, banners_on_ssl, banners_sort_order
                                       FROM " . TABLE_BANNERS . "
-                                      ORDER BY banners_title, banners_group";
+                                        ORDER BY banners_group, banners_sort_order ASC";
+                                        // stock - ORDER BY banners_title, banners_group";
+                                        // eof update banner display - banners_title, banners_group";
 // Split Page
 // reset page when page is unknown
                 if ((empty($_GET['page']) || $_GET['page'] == '1') && !empty($_GET['bID'])) {
@@ -541,8 +547,19 @@ if (!empty($action)) {
                       <?php
                     }
                     ?>
+<?php if (BASE8_MASTER_SWI == 'ON' && TWI_SHOW_BANNER_IMAGES == 'Show') { // Twitch Replace Banner Manager Popup with On-Screen Image ?>
+                    <td class="dataTableContent"><?php echo $banner['banners_title']; ?></td>
+                    <td class="dataTableContent">
+                    <?php if ($banners->fields['banners_image'] != '') { 
+                    echo zen_image(DIR_WS_CATALOG_IMAGES . $banners->fields['banners_image'], (ADMIN_TAP_THUMB_WIDTH+100), (ADMIN_TAP_THUMB_HEIGHT+100));
+                    } else {
+                    echo zen_image(DIR_WS_CATALOG_IMAGES . 'no_picture.gif', (HEADING_IMAGE_WIDTH+50), (HEADING_IMAGE_HEIGHT+50)); }
+                    ?>
+                    </td>
+<?php } else { ?>
                     <td class="dataTableContent">
                       <a href="javascript:popupImageWindow('<?php echo zen_href_link(FILENAME_POPUP_IMAGE, 'banner=' . $banner['banners_id']); ?>')" title="View Banner"><i class="fa-regular fa-window-restore fa-lg txt-black" aria-hidden="true"></i></a>&nbsp;<?php echo $banner['banners_title']; ?></td>
+<?php } ?>
                     <td class="dataTableContent text-right"><?php echo $banner['banners_group']; ?></td>
                     <td class="dataTableContent text-right"><?php echo $banners_shown . ' / ' . $banners_clicked; ?></td>
                     <td class="dataTableContent text-center">
@@ -605,7 +622,7 @@ if (!empty($action)) {
                 if ($bInfo->banners_image) {
                   $contents[] = ['text' => '<div class="checkbox-inline"><label>' . zen_draw_checkbox_field('delete_image', 'on', true) . TEXT_INFO_DELETE_IMAGE . '</label></div>'];
                 }
-                $contents[] = ['align' => 'text-center', 'text' => '<button type="submit" class="btn btn-danger">' . IMAGE_DELETE . '</button> <a href="' . zen_href_link(FILENAME_BANNER_MANAGER, 'page=' . $_GET['page'] . '&bID=' . $_GET['bID']) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>'];
+                $contents[] = ['align' => 'text-center', 'text' => '<button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i>&nbsp;' . IMAGE_DELETE . '</button> <a href="' . zen_href_link(FILENAME_BANNER_MANAGER, 'page=' . $_GET['page'] . '&bID=' . $_GET['bID']) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'];
                 break;
               default:
                 if (is_object($bInfo)) {
@@ -613,7 +630,7 @@ if (!empty($action)) {
 
                   $contents[] = ['align' => 'text-center', 'text' => '<a href="' . zen_href_link(FILENAME_BANNER_MANAGER, 'page=' . $_GET['page'] . '&bID=' . $bInfo->banners_id . '&action=new') . '" class="btn btn-primary" role="button">' . IMAGE_EDIT . '</a> <a href="' . zen_href_link(FILENAME_BANNER_MANAGER, 'page=' . $_GET['page'] . '&bID=' . $bInfo->banners_id . '&action=del') . '" class="btn btn-warning" role="button">' . IMAGE_DELETE . '</a>'];
                   $contents[] = ['text' => TEXT_BANNERS_DATE_ADDED . ' ' . zen_date_short($bInfo->date_added)];
-                  $contents[] = ['align' => 'text-center', 'text' => '<a href="' . zen_href_link(FILENAME_BANNER_MANAGER, 'page=' . $_GET['page'] . '&bID=' . $bInfo->banners_id) . '" class="btn btn-default" role="button">' . IMAGE_UPDATE . '</a>'];
+                  $contents[] = ['align' => 'text-center', 'text' => '<a href="' . zen_href_link(FILENAME_BANNER_MANAGER, 'page=' . $_GET['page'] . '&bID=' . $bInfo->banners_id) . '" class="btn btn-default" role="button"><i class="fa-solid fa-check"></i>&nbsp;' . IMAGE_UPDATE . '</a>'];
 
                   $banner_id = $bInfo->banners_id;
                   $days = 3;
@@ -694,7 +711,7 @@ if (!empty($action)) {
           </div>
         </div>
         <div class="row">
-          <table class="table">
+          <table class="table WhiteRaven">
             <tr>
               <td><?php echo $banners_split->display_count($banners_query_numrows, MAX_DISPLAY_SEARCH_RESULTS, $_GET['page'], TEXT_DISPLAY_NUMBER_OF_BANNERS); ?></td>
               <td class="text-right"><?php echo $banners_split->display_links($banners_query_numrows, MAX_DISPLAY_SEARCH_RESULTS, MAX_DISPLAY_PAGE_LINKS, $_GET['page']); ?></td>

@@ -5,6 +5,7 @@
  * @copyright Copyright 2003-2023 Zen Cart Development Team
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: Scott C Wilson 2023 Mar 14 Modified in v1.5.8a $
+ * Base8_Obsidian for ZC-2.0.1
  */
 use Zencart\LanguageLoader\LanguageLoaderFactory;
 class zcAjaxPayment extends base
@@ -73,6 +74,14 @@ class zcAjaxPayment extends base
 
     $_SESSION['comments'] = $_POST['comments'];
 
+// Base8_Obsidian for ZC-2.0.1 - pass the customer data
+if (BASE8_MASTER_SWI == 'ON' && TWI_SHOW_EXTRA_DELIVERY_INFO == 'Show') {
+    $_SESSION['twi_delivery_res_com'] = $_POST['twi_delivery_res_com'];
+    $_SESSION['twi_delivery_date'] = $_POST['twi_delivery_date'];
+    $_SESSION['twi_delivery_time'] = $_POST['twi_delivery_time']; // AM PM
+    $_SESSION['twi_delivery_phone'] = $_POST['twi_delivery_phone'];
+    $_SESSION['twi_delivery_card_message'] = $_POST['twi_delivery_card_message'];
+}
     if (DISPLAY_CONDITIONS_ON_CHECKOUT=='true') {
         $_SESSION['conditions'] = $_POST['conditions'] ?? NULL;
     }

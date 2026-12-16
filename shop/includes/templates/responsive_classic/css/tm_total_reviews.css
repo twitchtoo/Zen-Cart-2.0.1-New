@@ -1,0 +1,40 @@
+/*
+ * 
+ * @copyright Copyright 2018 davewest
+ * Testimonials Manager
+ *
+ * @package Template System
+ * @copyright 2007 Clyde Jones
+ * @copyright Copyright 2003-2018 Zen Cart Development Team
+ * @copyright Portions Copyright 2003 osCommerce
+ * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
+ * @version $Id: Testimonials Manager v3.0.1 Twitch 2026 $
+ * Base8_Obsidian for ZC-2.0.1
+ */
+ 
+/*---------- star rating ----------*/
+.star-rating, .back-stars, .front-stars {
+  display: flex;
+}
+
+.star-rating {
+  align-items: center;
+  font-size: 3em;
+  justify-content: center;
+  margin-top: .5em;
+}
+
+.back-stars {
+  color:rgba(239,41,41,0.3);
+  position: relative;
+ /* text-shadow: 4px 4px 10px rgba(239,41,41,0.5); */
+}
+
+.front-stars {
+  color:rgba(239,41,41,1);
+  overflow: hidden;
+  position: absolute;
+  text-shadow: 2px 2px 5px rgba(239,41,41,0.6); 
+  top: 0;
+}
+

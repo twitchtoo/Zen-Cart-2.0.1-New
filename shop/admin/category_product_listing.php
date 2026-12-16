@@ -4,6 +4,7 @@
  * @copyright Portions Copyright 2003 osCommerce
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: DrByte 2024 Feb 02 Modified in v2.0.0-beta1 $
+ * Base8_Obsidian for ZC-2.0.1
  */
 require 'includes/application_top.php';
 $languages = zen_get_languages();
@@ -309,15 +310,22 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
     <?php require DIR_WS_INCLUDES . 'header.php'; ?>
     <!-- header_eof //-->
     <!-- body //-->
-    <div class="container-fluid">
+    <div class="container-fluid BlackRaven">
+<?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') { ?>
+<div class="tapButton_LIVE">
+<a href="<?php echo zen_catalog_href_link('index', zen_get_path("$current_category_id"), 'NONSSL'); ?>" rel="noopener" target="_blank" title="<?php echo BOX_HEADING_CATALOG; ?>"><?php echo zen_image(DIR_WS_IMAGES . 'icon_popup.gif', BOX_HEADING_CATALOG); ?></a>
+<?php echo '<div class="tapButton_HOME"><a href="'.zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING).'">Home | &nbsp;'.HEADING_TITLE.' ~ '.'<strong>'.zen_output_generated_category_path($current_category_id).'</strong></a></div>'; ?>
+</div>
+<?php } else { // stock ?>
       <h1>
         <a href="<?php echo zen_catalog_href_link('index', zen_get_path($current_category_id)); ?>" rel="noopener" target="_blank" title="<?php echo BOX_HEADING_CATALOG; ?>"><?php echo zen_icon('popup', BOX_HEADING_CATALOG, ''); ?></a>
         <?php echo HEADING_TITLE; ?>&nbsp;-&nbsp;<?php echo zen_output_generated_category_path($current_category_id); ?>
       </h1>
+<?php } ?>
       <?php if ($action === '') { ?>
         <div class="row">
           <div class="col-md-4">
-            <table class="table-condensed">
+            <table class="table-condensed DarkBack">
               <thead>
                 <tr>
                   <th class="smallText"><?php echo TEXT_LEGEND; ?></th>
@@ -350,8 +358,13 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
                 </tr>
                 <tr>
                     <td></td>
+<?php // Redoc hide stock image button
+if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') { // placeholder ?>
+                    <td></td>
+<?php } else { ?>
                     <td><input type="button" id="imageView" class="btn btn-info btn-xs" value="<?= $buttonText; ?>">
                     </td>
+<?php } ?>
                     <td colspan="3"></td>
                 </tr>
               </tbody>
@@ -413,6 +426,25 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
                 $form_action = 'set_categories_sort_order';
             } else {
                 // toggle switch for product display sort order
+
+              if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_CPL_MODEL_SPOON == 'Show' && WS_PRO_USE_MODEL_SPOON != 'Hide') {
+                $categories_products_sort_order_array = [
+                    ['id' => '0', 'text' => TEXT_SORT_PRODUCTS_SORT_ORDER_PRODUCTS_NAME],
+                    ['id' => '1', 'text' => TEXT_SORT_PRODUCTS_NAME],
+                    ['id' => '2', 'text' => TEXT_SORT_PRODUCTS_MODEL],
+                    ['id' => '3', 'text' => TEXT_SORT_PRODUCTS_MODEL_DESC],
+                    ['id' => '4', 'text' => TEXT_SORT_PRODUCTS_QUANTITY],
+                    ['id' => '5', 'text' => TEXT_SORT_PRODUCTS_QUANTITY_DESC],
+                    ['id' => '6', 'text' => TEXT_SORT_PRODUCTS_PRICE],
+                    ['id' => '7', 'text' => TEXT_SORT_PRODUCTS_PRICE_DESC],
+                	  ['id' => '8', 'text' => TEXT_SORT_PRODUCTS_MODEL_SPOON],
+                	  ['id' => '9', 'text' => TEXT_SORT_PRODUCTS_MODEL_SPOON_DESC],
+                    ['id' => '10', 'text' => TEXT_SORT_PRODUCTS_STATUS],
+                    ['id' => '11', 'text' => TEXT_SORT_PRODUCTS_STATUS_DESC],
+                    ['id' => '12', 'text' => TEXT_SORT_PRODUCTS_ID],
+                    ['id' => '13', 'text' => TEXT_SORT_PRODUCTS_WEIGHT]
+                ];
+              } else { // stock
                 $categories_products_sort_order_array = [
                     ['id' => '0', 'text' => TEXT_SORT_PRODUCTS_SORT_ORDER_PRODUCTS_NAME],
                     ['id' => '1', 'text' => TEXT_SORT_PRODUCTS_NAME],
@@ -427,6 +459,7 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
                     ['id' => '10', 'text' => TEXT_SORT_PRODUCTS_ID],
                     ['id' => '11', 'text' => TEXT_SORT_PRODUCTS_WEIGHT]
                 ];
+              }
                 $reset_categories_products_sort_order = $_SESSION['products_sort_order'];
                 $form_action = 'set_products_sort_order';
             }
@@ -485,7 +518,7 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
           </div>
         </div>
       <?php } ?>
-      <div class="row"><?php echo zen_draw_separator('pixel_black.gif'); ?></div>
+      <div class="row"><?php // echo zen_draw_separator('pixel_black.gif'); ?></div>
       <div class="row">
         <div<?php echo (empty($action)) ? '' : ' class="col-xs-12 col-sm-12 col-md-9 col-lg-9 configurationColumnLeft"'; ?>>
           <?php
@@ -513,7 +546,7 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
           }
 
           $categories_count = 0;
-          $sql = "SELECT c.categories_id, c.categories_image, cd.categories_name, c.parent_id, c.sort_order, c.categories_status
+          $sql = "SELECT c.categories_id, c.categories_image, cd.categories_name, c.parent_id, c.sort_order, c.categories_status, c.category_ws_rt_switch
                   FROM " . TABLE_CATEGORIES . " c
                   LEFT JOIN " . TABLE_CATEGORIES_DESCRIPTION . " cd ON c.categories_id = cd.categories_id
                     AND cd.language_id = " . (int)$_SESSION['languages_id'];
@@ -523,6 +556,7 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
                 'cd.categories_name',
                 'cd.categories_description',
                 'cd.categories_id',
+                'c.category_ws_rt_switch',
               ];
               $sql .= zen_build_keyword_where_clause($keyword_search_fields, trim($keywords), true);
           } else {
@@ -540,15 +574,48 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
           $wholesale_pricing_indicator = '<span class="text-danger">*</span>';
           $wholesale_pricing_heading = ($wholesale_pricing_enabled === true) ? '<br>' . $wholesale_pricing_indicator . '<small>' . TABLE_HEADING_HAS_WHOLESALE_PRICE . '</small>' : '';
           ?>
-          <table id="categories-products-table" class="table table-striped">
+          <table id="categories-products-table" class="table table-striped table_twitched ">
             <thead>
               <tr>
-                <th class="text-right shrink"><?php echo TABLE_HEADING_ID; ?></th>
+                <th class="text-center shrink"><?php echo TABLE_HEADING_ID; ?></th>
+
+                <?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_WS_RT_CATCONTROL == 'Show') { // add catgroup to all headings ?>
+                  <th class="text-center"><?php echo TABLE_HEADING_WS_RT_CATCONTROL; ?></th>
+                <?php } ?>
+                
                 <th><?php echo TABLE_HEADING_CATEGORIES_PRODUCTS; ?></th>
+
+                <?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') { ?>
+                  <th class="text-center hidden-sm hidden-xs"><?php echo TABLE_HEADING_TAPTHUMB_IMG; ?></th>
+                <?php } else { // stock ?>
                 <th class="hidden-sm hidden-xs imageView <?= $additionalClass; ?>"><?php echo TABLE_HEADING_IMAGE; ?></th>
+                <?php } ?>
                 <?php if ($show_prod_labels) { ?>
                   <th class="hidden-sm hidden-xs"><?php echo TABLE_HEADING_MODEL; ?></th>
-                  <th class="text-right hidden-sm hidden-xs"><?php echo TABLE_HEADING_PRODUCTS_PRICE . $wholesale_pricing_heading; ?></th>
+                
+                <?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_CPL_MODEL_SPOON == 'Show' && WS_PRO_USE_MODEL_SPOON != 'Hide') { ?>
+                <?php if (SPOON_INLINE == 'Inline') { ?>
+                <?php } else { // do not show extra table space ?>
+                  <th class="hidden-md hidden-sm hidden-xs"><?php echo TABLE_HEADING_MODEL_SPOON; ?></th>
+                <?php } } ?>
+                <?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_BASE_COST == 'Show' && SHOW_BASE_COST_ADMIN_CATPRODLIST == 'Show') { // category level (heading)?>
+                  <th class="text-center hidden-md hidden-sm hidden-xs"><?php echo TABLE_HEADING_PRODUCTS_PB_ATTRIBUTE; ?></th>
+                  <th class="text-center hidden-md hidden-sm hidden-xs"><?php echo TABLE_HEADING_PRODUCTS_BASE_COST; ?></th>
+                <?php } ?>
+
+                  <th class="text-center hidden-sm hidden-xs"><?php echo TABLE_HEADING_PRODUCTS_PRICE . $wholesale_pricing_heading; ?></th>
+                  <?php /* Raven is this needed or duplicate - <th class="text-center hidden-sm hidden-xs"><?php echo TABLE_HEADING_PRICE; ?></th> */ ?>
+
+                <?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_SHOW_ADMIN_CPL_TIER_PRICING == 'Show') { ?>
+                  <th class="text-center hidden-md hidden-sm hidden-xs"><?php echo TABLE_HEADING_TIER_PRICING; ?></th>
+                <?php } ?>
+                  <?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_MLIST_PRICE == 'Show' && SHOW_MLIST_PRICE_ADMIN_CATPRODLIST == 'Show') { ?>
+                  <th class="text-center hidden-md hidden-sm hidden-xs"><?php echo TABLE_HEADING_PRODUCT_MLIST_PRICE; ?></th>
+                  <?php } ?>
+                  <?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_SHIPWEIGHT_ADMIN_CATPRODLIST == 'Show') { ?>
+                  <th class="text-center hidden-md hidden-sm hidden-xs"><?php echo TABLE_HEADING_PRODUCTS_WEIGHT; ?></th>
+                  <?php } ?>
+
                 <?php } ?>
 <?php
           // -----
@@ -583,7 +650,7 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
           }
 ?>
                 <?php if ($show_prod_labels || SHOW_COUNTS_ADMIN === 'true') { ?>
-                  <th class="text-right hidden-sm hidden-xs"><?php echo TABLE_HEADING_QUANTITY; ?></th>
+                  <th class="text-center hidden-sm hidden-xs"><?php echo TABLE_HEADING_QUANTITY; ?></th>
                 <?php } ?>
 <?php
           // -----
@@ -662,12 +729,12 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
               }
           }
 ?>
-                <th class="text-right"><?php echo TABLE_HEADING_STATUS; ?></th>
+                <th class="text-center"><?php echo TABLE_HEADING_STATUS; ?></th>
                 <?php
                 if ($action === '') {
                   ?>
-                  <th class="text-right hidden-sm hidden-xs"><?php echo TABLE_HEADING_CATEGORIES_SORT_ORDER; ?></th>
-                  <th class="text-right"><?php echo TABLE_HEADING_ACTION; ?></th>
+                  <th class="text-center hidden-sm hidden-xs"><?php echo TABLE_HEADING_CATEGORIES_SORT_ORDER; ?></th>
+                  <th class="text-center"><?php echo TABLE_HEADING_ACTION; ?></th>
                   <?php
                 }
                 ?>
@@ -688,19 +755,80 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
                 $cInfo = new objectInfo($category);
               }
               ?>
+<?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show' && $category['categories_status'] === '0') { // cat level - make it grey ?>
+              <tr class="category-listing-row disabled_grey" data-cid="<?php echo $category['categories_id']; ?>">
+<?php } else { // stock ?>
               <tr class="category-listing-row" data-cid="<?php echo $category['categories_id']; ?>">
-                <td class="text-right"><?php echo $category['categories_id']; ?></td>
+<?php } ?>
+                <td class="text-center"><?php echo $category['categories_id']; ?></td>
+                <?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_WS_RT_CATCONTROL == 'Show') { // category display ?>
+                  <td class="text-center"><?php echo zen_display_blue_owl_short($category['category_ws_rt_switch']); ?></td>
+                <?php } ?>
                   <td class="dataTableButtonCell">
                       <a href="<?php echo zen_catalog_href_link('index', zen_get_path($category['categories_id'])); ?>" rel="noopener" target="_blank" title="<?php echo BOX_HEADING_CATALOG; ?>"><?php echo zen_icon('popup', BOX_HEADING_CATALOG, ''); ?></a>
                   <a href="<?php echo zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING, zen_get_path($category['categories_id'])); ?>" class="folder"><i class="fa-solid fa-lg fa-folder"></i>&nbsp;<strong><?php echo $category['categories_name']; ?></strong></a>
                 </td>
+
+<?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') { // category level ?>
+<td class="text-center hidden-sm hidden-xs">
+    <?php // Built in category image checker - use file_exists() function
+
+    if ($category['categories_image'] != '') { // this filter fixes - file_exists will report the blank directory as true
+        $tap_find_c_imgfile = DIR_FS_CATALOG_IMAGES . $category['categories_image'];
+        $tap_display_c_imgfile = DIR_WS_CATALOG_IMAGES . $category['categories_image']; // Display direct web path
+      // Image Check
+      if (file_exists($tap_find_c_imgfile)) { // found image file
+        $tap_c_image_found = 'true'; 
+        } else { // image file does not exist
+        $tap_c_image_found = 'false'; }
+      }
+
+    // Output switch
+
+      if ($category['categories_image'] != '' && $tap_c_image_found == 'true') { // Image recorded in database image file found on server
+        echo zen_image(DIR_WS_CATALOG_IMAGES . $category['categories_image'], ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT) . '</a>';
+      } elseif ($category['categories_image'] != '' && $tap_c_image_found == 'false') { // image in db - not found on server
+        echo '<span class="TAP_alert">'.TAP_MISSING_IMGFILE.'</span><br/><br/><b>'.TAP_OUTPUT_DISPLAY_LOC.'</b>' . $tap_display_c_imgfile;
+      } else { // no image found show - no_picture image
+        echo zen_image(DIR_WS_CATALOG_IMAGES . PRODUCTS_IMAGE_NO_IMAGE, ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT, '') . '</a>'; // Raven dropped the $category['categories_image'], null = errors
+      } ?>
+</td> <?php } else { // stock ?>
                   <td class="hidden-sm hidden-xs imageView <?= $additionalClass; ?>"><?php echo zen_image(DIR_WS_CATALOG_IMAGES . $category['categories_image'], $category['categories_name'], IMAGE_SHOPPING_CART_WIDTH, IMAGE_SHOPPING_CART_HEIGHT); ?></td>
+<?php } ?>
+                <?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_WS_RT_CATCONTROL == 'Show' && ($search_result)) { // add data to search category display only ?>
+                  <td class="text-center hidden-md hidden-sm hidden-xs">&nbsp;</td>
+                  <td class="text-center hidden-md hidden-sm hidden-xs greyText"><b><em>Search => Category Display Results</em></b></td>
+                  <td class="text-center hidden-md hidden-sm hidden-xs">&nbsp;</td>
+                <?php } ?>
+
+<?php // echo 'start'.var_dump($zc_skip_categories).'end'; ?>
+
+<?php if ($search_result) /* Raven - not likely needed now || ($action == 'delete_product' or $action == 'move_product' or $action == 'copy_product') ||  $zc_skip_categories == 'true' ) */  { // Show on product pages only ?>
+                  
+                  <?php if (SHOW_COUNTS_ADMIN == 'true' && (!$search_result)) { ?>
+                  <td class="text-center hidden-md hidden-sm hidden-xs">&nbsp;</td>
+                  <?php } ?>
+                <?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_CPL_MODEL_SPOON == 'Show' && WS_PRO_USE_MODEL_SPOON != 'Hide') { ?>
+                <?php if (SPOON_INLINE == 'Inline') { ?>
+                <?php } else { // do not show extra table space ?>
+                  <td class="text-center hidden-md hidden-sm hidden-xs">&nbsp;</td>
+                <?php } } ?>
+                <?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_BASE_COST == 'Show' && SHOW_BASE_COST_ADMIN_CATPRODLIST == 'Show') { // category level (space below heading) ?>
+                  <td class="hidden-sm hidden-xs"><!-- no base_cost for categories --></td>
+                <?php } ?>
+
                 <?php if ($show_prod_labels) { ?>
                   <td class="hidden-sm hidden-xs"><!-- no model for categories --></td>
                   <td class="hidden-sm hidden-xs"><!-- no price for categories --></td>
+                <?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_SHOW_ADMIN_CPL_TIER_PRICING == 'Show') { ?>
+                  <td class="text-center hidden-md hidden-sm hidden-xs">&nbsp; <?php // Twitch add space for product_p_tier column ?></td>
                 <?php } ?>
+                <?php } }  ?>
+                
+                
+                
                 <?php if ($show_prod_labels === true || SHOW_COUNTS_ADMIN === 'true') { ?>
-                  <td class="text-right hidden-sm hidden-xs">
+                  <td class="text-center hidden-sm hidden-xs">
                     <?php
                       if (SHOW_COUNTS_ADMIN === 'true') {
                           // show counts
@@ -742,7 +870,7 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
                   }
               }
 ?>
-                <td class="text-right dataTableButtonCell actions">
+                <td class="text-center dataTableButtonCell actions">
                   <?php if (SHOW_CATEGORY_PRODUCTS_LINKED_STATUS === 'true' && zen_get_products_to_categories($category['categories_id'], true, 'products_active') === 'true') {
                     echo zen_icon('linked', IMAGE_ICON_LINKED, size: 'lg', hidden: true);
                   }
@@ -759,7 +887,7 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
                 <?php
                 if ($action === '') {
                   ?>
-                  <td class="text-right hidden-sm hidden-xs"><?php echo $category['sort_order']; ?></td>
+                  <td class="text-center hidden-sm hidden-xs"><?php echo $category['sort_order']; ?></td>
                   <td class="text-right dataTableButtonCell actions">
                     <div class="btn-group">
                       <a href="<?php echo zen_href_link(FILENAME_CATEGORIES, 'cPath=' . $cPath . '&cID=' . $category['categories_id'] . '&action=edit_category' . $search_parameter); ?>" class="btn btn-sm btn-default btn-edit" data-toggle="tooltip" title="<?php echo ICON_EDIT; ?>" role="button">
@@ -819,15 +947,23 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
                     $order_by = " ORDER BY p.products_model DESC";
                     break;
                 case (8):
+	      	        if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_CPL_MODEL_SPOON == 'Show' && WS_PRO_USE_MODEL_SPOON != 'Hide') {
+  	      	        $order_by = " ORDER BY p.products_model_spoon"; }
+    		        break;
+                case (9):
+	      	        if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_CPL_MODEL_SPOON == 'Show' && WS_PRO_USE_MODEL_SPOON != 'Hide') {
+  	      	        $order_by = " ORDER BY p.products_model_spoon DESC"; }
+    		        break; 
+                case (10):
                     $order_by = " ORDER BY p.products_status";
                     break;
-                case (9):
+                case (11):
                     $order_by = " ORDER BY p.products_status DESC";
                     break;
-                case (10):
+                case (12):
                     $order_by = " ORDER BY p.products_id";
                     break;
-                case (11):
+                case (13):
                     $order_by = " ORDER BY p.products_weight";
                     break;
                 default:
@@ -848,9 +984,13 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
             $extra_search_fields = [];
             $zco_notifier->notify('NOTIFY_ADMIN_PROD_LISTING_PRODUCTS_QUERY', '', $extra_select, $extra_from, $extra_joins, $extra_ands, $order_by, $extra_search_fields);
 
-            $products_query_raw = "SELECT DISTINCT p.products_type, p.products_id, pd.products_name, p.products_quantity,
-                                          p.products_price, p.products_price_w, p.products_status, p.products_model, p.products_sort_order, p.products_price_sorter, p.products_weight,
-                                          p.master_categories_id";
+            $products_query_raw = "SELECT DISTINCT p.products_type, p.products_id, pd.products_name, p.products_quantity, p.products_image,
+                                          p.product_base_cost, p.products_price, p.products_price_w,
+                                          p.product_p_tier1, p.product_p_tier2, p.product_p_tier3, p.product_p_tier4, p.product_p_tier5, 
+                                          p.product_p_tier6, p.product_p_tier7, p.product_p_tier8, p.product_p_tier9, p.product_p_tier10,
+                                          p.product_mlist, p.products_status, p.products_model, p.products_model_spoon, p.products_priced_by_attribute, p.products_sort_order, 
+                                          p.products_price_sorter, p.products_weight, p.products_weight_type, p.master_categories_id, p.product_ws_rt_switch,
+                                          pd.product_trait_one, pd.product_trait_two, pd.product_trait_three ";
             $products_query_raw .= $extra_select;
 
             $products_query_raw .= " FROM " . TABLE_PRODUCTS . " p";
@@ -862,12 +1002,22 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
             $where = " WHERE pd.language_id = " . (int)$_SESSION['languages_id'];
             $where .= $extra_ands;
 
+            if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_CPL_MODEL_SPOON == 'Show' && WS_PRO_USE_MODEL_SPOON != 'Hide') {
+                $model_spoon_switch = " p.products_model LIKE '%:search%' OR p.products_model_spoon LIKE '%:search%'";
+                } else { // stock
+                $model_spoon_switch = " p.products_model LIKE '%:search%'"; }
+
             if ($search_result && $action !== 'edit_category') {
                 $keyword_search_fields = [
                     'pd.products_name',
                     'p.products_model',
+                    'p.products_model_spoon',
                     'pd.products_description',
                     'p.products_id',
+                    'p.product_ws_rt_switch',
+                    'pd.product_trait_one',
+                    'pd.product_trait_two',
+                    'pd.product_trait_three',
                 ];
                 $where .= zen_build_keyword_where_clause(array_merge($keyword_search_fields, $extra_search_fields), trim($keywords));
             } else {
@@ -915,18 +1065,142 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
               $type_handler = $zc_products->get_handler($product['products_type']);
               $products_wholesale_indicator = ($wholesale_pricing_enabled === true && $product['products_price_w'] !== '0') ? $wholesale_pricing_indicator : '';
               ?>
+<?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show' && $product['products_status'] === '0') { // prod level - make it grey ?>
+              <tr class="product-listing-row disabled_grey" data-pid="<?php echo $product['products_id']; ?>">
+<?php } else { // stock ?>
               <tr class="product-listing-row" data-pid="<?php echo $product['products_id']; ?>">
-                <td class="text-right"><?php echo $product['products_id']; ?></td>
+<?php } ?>
+                <td class="text-center"><?php echo $product['products_id']; ?></td>
+
+                <?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_WS_RT_PCONTROL == 'Show') { ?>
+                <td class="text-center"><?php echo zen_display_grey_owl_short($product['product_ws_rt_switch']); ?></td>
+                <?php } ?>
+
                 <td class="dataTableButtonCell"><a href="<?php echo zen_catalog_href_link($type_handler . '_info', 'cPath=' . $cPath . '&products_id=' . $product['products_id'] . '&language=' . $_SESSION['languages_code'] . '&product_type=' . $product['products_type']); ?>" rel="noopener" target="_blank">
                         <?php echo zen_icon('popup', BOX_HEADING_CATALOG, '', hidden: true); ?>
                     </a>
                     <a href="<?php echo zen_href_link(FILENAME_PRODUCT, 'cPath=' . $cPath . '&product_type=' . $product['products_type'] . '&pID=' . $product['products_id'] . '&action=new_product' . $search_parameter); ?>" title="<?php echo IMAGE_EDIT; ?>" style="text-decoration: none">
-                        <?php echo $product['products_name']; ?>
+            <?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') { 
+                echo '<b>'.$product['products_name'].'</b>'.'<br/><span class="greyText">'.get_ptype_name($product['products_type']).'</span>';
+                } else { // stock
+                        echo $product['products_name'];
+                } ?>
                     </a>
                 </td>
+<?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') { // product level display ?>
+    <?php // Built in product image checker - use file_exists() function
+    $tappie = $db->Execute("SELECT products_image FROM " . TABLE_PRODUCTS . " WHERE products_id = " . (int)$product['products_id']);
+    if ($tappie->fields['products_image'] != '') { // this filter fixes - file_exists will report the blank directory as true
+        $tap_find_p_imgfile = DIR_FS_CATALOG_IMAGES . $tappie->fields['products_image'];
+        $tap_display_p_imgfile = DIR_WS_CATALOG_IMAGES . $tappie->fields['products_image']; // Display direct web path
+      // Image Check
+      if (file_exists($tap_find_p_imgfile)) { // found image file
+        $tap_p_image_found = 'true'; 
+        } else { // image file does not exist
+        $tap_p_image_found = 'false'; }
+      } ?>
+            <td class="text-center hidden-sm hidden-xs">
+    <?php // Output switch
+      if ($tappie->fields['products_image'] != '' && $tap_p_image_found == 'true') { // Image recorded in database image file found on server
+        echo zen_image(DIR_WS_CATALOG_IMAGES . $tappie->fields['products_image'], $tappie->fields['products_image'], ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT) . '</a>';
+      } elseif ($tappie->fields['products_image'] != '' && $tap_p_image_found == 'false') { // image in db - not found on server
+        echo '<span class="TAP_alert">'.TAP_MISSING_IMGFILE.'</span><br/><br/><b>'.TAP_OUTPUT_DISPLAY_LOC.'</b>' . $tap_display_p_imgfile;
+      } else { // no image found show - no_picture image
+        echo zen_image(DIR_WS_CATALOG_IMAGES . PRODUCTS_IMAGE_NO_IMAGE, ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT) . '</a>'; // Raven dropped the $tappie->fields['products_image'] errors when empty
+      } ?>
+            </td>
+<?php } ?>
+
+<?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_CPL_MODEL_SPOON == 'Show' && WS_PRO_USE_MODEL_SPOON != 'Hide') { ?>
+    <?php if (SPOON_INLINE == 'Inline') { ?>
+    <td class="hidden-md hidden-sm hidden-xs">
+    <?php if (!empty($product['products_model_spoon'])) { 
+    echo '<b>'.$product['products_model'].'</b>'.(WS_PRO_USE_MODEL_SPOON != 'Hide' ? '<br />[' . $product['products_model_spoon'] .']' : ''); 
+    } else { 
+    echo $product['products_model']; } ?></td>
+    <!-- <td class="hidden-sm hidden-xs"><?php // echo '<b>'.$product['products_model'].'</b>'.(WS_PRO_USE_MODEL_SPOON != 'Hide' ? '<br />[' . $product['products_model_spoon'] .']' : '');?></td>-->
+    <?php } else { ?>
+    <td class="hidden-md hidden-sm hidden-xs"><?php echo $product['products_model']; ?></td>
+    <td class="hidden-md hidden-sm hidden-xs"><?php if (!empty($product['products_model_spoon'])) { echo '[ '.$product['products_model_spoon'].' ]'; } else { echo ''; } ?></td>
+    <?php } ?>
+<?php } else { // stock ?>
                 <td class="hidden-sm hidden-xs imageView <?= $additionalClass; ?>"><?php echo zen_image(DIR_WS_CATALOG_IMAGES . zen_get_products_image($product['products_id']),'', IMAGE_SHOPPING_CART_WIDTH, IMAGE_SHOPPING_CART_HEIGHT); ?></td>
                 <td class="hidden-sm hidden-xs"><?php echo $product['products_model']; ?></td>
-                <td class="text-right hidden-sm hidden-xs"><?php echo zen_get_products_display_price($product['products_id']) . $products_wholesale_indicator; ?></td>
+                <td class="text-center hidden-sm hidden-xs"><?php echo zen_get_products_display_price($product['products_id']) . $products_wholesale_indicator; ?></td>
+<?php } ?>
+<?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_BASE_COST == 'Show' && SHOW_BASE_COST_ADMIN_CATPRODLIST == 'Show') { // product level ?>
+        <td class="text-center hidden-md hidden-sm hidden-xs">
+        <?php if ($product['products_priced_by_attribute'] == '1') { ?>
+                <i class="fa fa-square fa-lg txt-status-on" title="<?php echo IMAGE_ICON_STATUS_ON; ?>"></i>
+                <?php
+              } else { ?>
+                <i class="fa fa-square fa-lg txt-status-off" title="<?php echo IMAGE_ICON_STATUS_OFF; ?>"></i>
+                <?php
+              } ?></td>
+				  <td class="text-center hidden-md hidden-sm hidden-xs"><?php echo $currencies->format($product['product_base_cost']); ?>
+<?php 
+if (($product['products_price'] - $product['product_base_cost']) > 0) { 
+    echo '<br><b class="TAP_green">P$</b>';
+} else { 
+    if ($product['products_priced_by_attribute'] == '1') { 
+    echo '<br>< att priced';
+    } else { 
+    echo '<br><b class="TAP_alert">-$</b>';
+    }
+?>
+</td>
+<?php } } ?>
+
+<?php if (WS_PRO_MASTER_SWI == 'ON') { // Add Tier Pricing Based on Split_3_Scions or Product or Customer TNT_Group
+    if (WS_PRO_TIERED_MASTER == 'Split_3_Scions') { ?>
+    <td class="text-center hidden-sm hidden-xs"><?php echo '<span class="greyText">'.CPL_TIER_PRICING_BASE_SPLIT_3_SCIONS.'</span><br/>'.zen_get_products_display_price($product['products_id']); ?></td>
+    <?php 
+    } elseif (WS_PRO_TIERED_MASTER == 'Tiered' && WS_PRO_TIER_PRICING_BASE == 'TNT_Group') { ?>
+    <td class="text-center hidden-sm hidden-xs"><?php echo '<span class="greyText">'.CPL_TIER_PRICING_BASE_TNT_GROUP.'</span><br/>'.zen_get_products_display_price($product['products_id']); ?></td>
+    <?php 
+    } elseif (WS_PRO_TIERED_MASTER == 'Tiered' && WS_PRO_TIER_PRICING_BASE == 'Product') { ?>
+    <td class="text-center hidden-sm hidden-xs"><?php echo '<span class="greyText">'.CPL_TIER_PRICING_BASE_PRODUCT.'</span><br/>'.zen_get_products_display_price($product['products_id']); ?></td>
+    <?php } else { // (stock selected) ?>
+    <td class="text-center hidden-sm hidden-xs"><?php echo zen_get_products_display_price($product['products_id']) . $products_wholesale_indicator; ?></td>
+    <?php }
+} else { // stock ?>
+<td class="text-center hidden-sm hidden-xs"><?php echo zen_get_products_display_price($product['products_id']) . $products_wholesale_indicator; ?></td>
+<?php } ?>
+
+    <?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_SHOW_ADMIN_CPL_TIER_PRICING == 'Show') { ?>
+                  <td class="text-center hidden-md hidden-sm hidden-xs">
+    <?php 
+        echo '<strong>'.CPL_TEXT_P_GUEST.'</strong>'.$currencies->format($product['products_price']).'<br/>';
+        if (WS_PRO_P_TIER1 == 'Tier1') { echo '<strong>'.CPL_TEXT_P_TIER1.'</strong>'.$currencies->format($product['product_p_tier1']).'<br/>'; } 
+        if (WS_PRO_P_TIER2 == 'Tier2') { echo '<strong>'.CPL_TEXT_P_TIER2.'</strong>'.$currencies->format($product['product_p_tier2']).'<br/>'; } 
+        if (WS_PRO_P_TIER3 == 'Tier3') { echo '<strong>'.CPL_TEXT_P_TIER3.'</strong>'.$currencies->format($product['product_p_tier3']).'<br/>'; } 
+        if (WS_PRO_P_TIER4 == 'Tier4') { echo '<strong>'.CPL_TEXT_P_TIER4.'</strong>'.$currencies->format($product['product_p_tier4']).'<br/>'; } 
+        if (WS_PRO_P_TIER5 == 'Tier5') { echo '<strong>'.CPL_TEXT_P_TIER5.'</strong>'.$currencies->format($product['product_p_tier5']).'<br/>'; } 
+        if (WS_PRO_P_TIER6 == 'Tier6') { echo '<strong>'.CPL_TEXT_P_TIER6.'</strong>'.$currencies->format($product['product_p_tier6']).'<br/>'; } 
+        if (WS_PRO_P_TIER7 == 'Tier7') { echo '<strong>'.CPL_TEXT_P_TIER7.'</strong>'.$currencies->format($product['product_p_tier7']).'<br/>'; } 
+        if (WS_PRO_P_TIER8 == 'Tier8') { echo '<strong>'.CPL_TEXT_P_TIER8.'</strong>'.$currencies->format($product['product_p_tier8']).'<br/>'; } 
+        if (WS_PRO_P_TIER9 == 'Tier9') { echo '<strong>'.CPL_TEXT_P_TIER9.'</strong>'.$currencies->format($product['product_p_tier9']).'<br/>'; } 
+        if (WS_PRO_P_TIER10 == 'Tier10') { echo '<strong>'.CPL_TEXT_P_TIER10.'</strong>'.$currencies->format($product['product_p_tier10']); } ?>
+                  </td>
+    <?php } ?>
+
+                  <?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_MLIST_PRICE == 'Show' && SHOW_MLIST_PRICE_ADMIN_CATPRODLIST == 'Show') { ?>
+                  <td class="text-center hidden-md hidden-sm hidden-xs"><?php // echo $currencies->format($product['product_mlist']); ?>
+                  
+<?php 
+if ($product['products_price'] > $product['product_mlist']) { 
+    echo '<b class="TAP_alert">price ^ list<br>' . $currencies->format($product['product_mlist']).'</b>'; 
+} else { 
+    echo '<b>' . $currencies->format($product['product_mlist']).'</b>';
+}
+
+?>
+
+                  </td>
+                  <?php } ?>
+                  <?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_SHIPWEIGHT_ADMIN_CATPRODLIST == 'Show') { ?>
+                  <td class="text-center hidden-md hidden-sm hidden-xs"><?php echo $product['products_weight'].'&nbsp;'.$product['products_weight_type']; ?></td>
+<?php } ?>
 <?php
               // -----
               // Additional fields can be added into columns before the Quantity column.
@@ -957,7 +1231,7 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
                   }
               }
 ?>
-                <td class="text-right hidden-sm hidden-xs"><?php echo $product['products_quantity']; ?></td>
+                <td class="text-center hidden-sm hidden-xs"><?php echo $product['products_quantity']; ?></td>
 <?php
               // -----
               // Additional fields can be added into columns after the Quantity column.
@@ -988,7 +1262,7 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
                   }
               }
 ?>
-                <td class="text-right text-nowrap dataTableButtonCell">
+                <td class="text-center text-nowrap dataTableButtonCell">
                   <?php
                   $additional_icons = '';
                   $zco_notifier->notify('NOTIFY_ADMIN_PROD_LISTING_ADD_ICON', $product, $additional_icons);
@@ -1012,7 +1286,7 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
                   <?php } ?>
                 </td>
                 <?php if ($action === '') { ?>
-                  <td class="text-right hidden-sm hidden-xs"><?php echo $product['products_sort_order']; ?></td>
+                  <td class="text-center hidden-sm hidden-xs"><?php echo $product['products_sort_order']; ?></td>
                   <td class="text-right dataTableButtonCell actions">
                     <div class="btn-group">
                       <a href="<?php echo zen_href_link(FILENAME_PRODUCT, 'cPath=' . $cPath . '&product_type=' . $product['products_type'] . '&pID=' . $product['products_id'] . '&action=new_product' . $search_parameter); ?>" class="btn btn-sm btn-default btn-edit" role="button" title="<?php echo IMAGE_EDIT_PRODUCT; ?>">
@@ -1115,8 +1389,8 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
 
             $contents[] = [
               'align' => 'center',
-              'text' => '<button type="submit" class="btn btn-primary">' . IMAGE_UPDATE . '</button> <a href="' . zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING,
-                      'cPath=' . $cPath . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '') . $search_parameter) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>'
+              'text' => '<button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i>&nbsp;' . IMAGE_UPDATE . '</button> <a href="' . zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING,
+                      'cPath=' . $cPath . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '') . $search_parameter) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'
             ];
             break;
           case 'delete_category':
@@ -1139,6 +1413,19 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
               $contents[] = ['text' => TEXT_DELETE_CATEGORY_INTRO_LINKED_PRODUCTS];
             }
 
+?>
+<?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') { // this is the category level - delete, meta, ?>
+    <?php $tapeh = $db->Execute("SELECT categories_image FROM " . TABLE_CATEGORIES . " WHERE categories_id = " . (int)$cInfo->categories_id);
+    ?>
+<?php   if (!empty($tapeh->fields['categories_image'])) {
+    $contents[] = array('text' => '<br />'. zen_image(DIR_WS_CATALOG_IMAGES . $tapeh->fields['categories_image'], $cInfo->categories_name, ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT) . '&nbsp' );
+        } else {
+    $contents[] = array('text' => '<br />'. zen_image(DIR_WS_CATALOG_IMAGES . PRODUCTS_IMAGE_NO_IMAGE, $cInfo->categories_name, ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT) . '&nbsp' );
+  } ?>
+<?php } ?>
+<?php
+
+
             $contents[] = ['text' => '<strong>' . $cInfo->categories_name . '</strong>'];
             if ($childs_count > 0) {
               $contents[] = ['text' => sprintf(TEXT_DELETE_WARNING_CHILDS, $childs_count)];
@@ -1146,14 +1433,28 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
             if ($products_count > 0) {
               $contents[] = ['text' => sprintf(TEXT_DELETE_WARNING_PRODUCTS, $products_count)];
             }
-            $contents[] = ['align' => 'center', 'text' => '<button type="submit" class="btn btn-danger">' . IMAGE_DELETE . '</button> <a href="' . zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING, 'cPath=' . $cPath . '&cID=' . $cInfo->categories_id) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>'];
+            $contents[] = ['align' => 'center', 'text' => '<button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i>&nbsp;' . IMAGE_DELETE . '</button> <a href="' . zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING, 'cPath=' . $cPath . '&cID=' . $cInfo->categories_id) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'];
             break;
           case 'move_category':
             $heading[] = ['text' => '<h4>' . TEXT_INFO_HEADING_MOVE_CATEGORY . '</h4>'];
             $contents = ['form' => zen_draw_form('move_category', FILENAME_CATEGORY_PRODUCT_LISTING, 'action=move_category_confirm&cPath=' . $cPath, 'post', 'class="form-horizontal"') . zen_draw_hidden_field('categories_id', $cInfo->categories_id)];
+
+?>
+<?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') { // this is the category level - move ?>
+    <?php 
+    $tapmove = $db->Execute("SELECT categories_image FROM " . TABLE_CATEGORIES . " WHERE categories_id = " . (int)$cInfo->categories_id);
+    if (!empty($tapmove->fields['categories_image'])) {
+        $contents[] = array('text' => '<br />'. zen_image(DIR_WS_CATALOG_IMAGES . $tapmove->fields['categories_image'], $cInfo->categories_name, ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT) . '&nbsp' );
+    } else {
+        $contents[] = array('text' => '<br />'. zen_image(DIR_WS_CATALOG_IMAGES . PRODUCTS_IMAGE_NO_IMAGE, $cInfo->categories_name, ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT) . '&nbsp' );
+    }
+    ?>
+<?php } ?>
+<?php
+
             $contents[] = ['text' => sprintf(TEXT_MOVE_CATEGORIES_INTRO, $cInfo->categories_name)];
             $contents[] = ['text' => zen_draw_pull_down_menu('move_to_category_id', zen_get_category_tree(), $current_category_id, 'class="form-control"')];
-            $contents[] = ['align' => 'center', 'text' => '<button type="submit" class="btn btn-primary">' . IMAGE_MOVE . '</button> <a href="' . zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING, 'cPath=' . $cPath . '&cID=' . $cInfo->categories_id) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>'];
+            $contents[] = ['align' => 'center', 'text' => '<button type="submit" class="btn btn-primary">' . IMAGE_MOVE . '</button> <a href="' . zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING, 'cPath=' . $cPath . '&cID=' . $cInfo->categories_id) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'];
             break;
           case 'delete_product':
             require zen_get_admin_module_from_directory($product_type, 'delete_product.php');
@@ -1178,11 +1479,11 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
             $contents[] = ['align' => 'center', 'text' => '<strong>' . zen_get_products_name($pInfo->products_id, $_SESSION['languages_id']) . ' ID# ' . $pInfo->products_id . '</strong>'];
             $contents[] = ['align' => 'center', 'text' => '<a href="' . zen_href_link(FILENAME_ATTRIBUTES_CONTROLLER, '&action=attributes_preview' . '&products_filter=' . $pInfo->products_id . '&current_category_id=' . $current_category_id) . '" class="btn btn-info" role="button">' . IMAGE_PREVIEW . '</a> <a href="' . zen_href_link(FILENAME_ATTRIBUTES_CONTROLLER, 'products_filter=' . $pInfo->products_id . '&current_category_id=' . $current_category_id) . '" class="btn btn-primary" role="button">' . IMAGE_EDIT_ATTRIBUTES . '</a>'];
             $contents[] = ['align' => 'left', 'text' => '<strong>' . TEXT_PRODUCT_ATTRIBUTES_DOWNLOADS . '</strong>' . zen_has_product_attributes_downloads($pInfo->products_id) . zen_has_product_attributes_downloads($pInfo->products_id, true)];
-            $contents[] = ['align' => 'left', 'text' => TEXT_INFO_ATTRIBUTES_FEATURES_DELETE . '<strong>' . zen_get_products_name($pInfo->products_id) . ' ID# ' . $pInfo->products_id . '</strong> <a href="' . zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING, 'cPath=' . $cPath . '&pID=' . $pInfo->products_id . '&action=delete_attributes' . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '') . '&products_id=' . $pInfo->products_id) . '" class="btn btn-danger" role="button">' . IMAGE_DELETE . '</a>'];
-            $contents[] = ['align' => 'left', 'text' => TEXT_INFO_ATTRIBUTES_FEATURES_UPDATES . '<strong>' . zen_get_products_name($pInfo->products_id, $_SESSION['languages_id']) . ' ID# ' . $pInfo->products_id . '</strong> <a href="' . zen_href_link(FILENAME_CATEGORIES, 'cPath=' . $cPath . '&pID=' . $pInfo->products_id . '&action=update_attributes_sort_order' . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '') . '&products_id=' . $pInfo->products_id) . '" class="btn btn-primary" role="button">' . IMAGE_UPDATE . '</a>'];
+            $contents[] = ['align' => 'left', 'text' => TEXT_INFO_ATTRIBUTES_FEATURES_DELETE . '<strong>' . zen_get_products_name($pInfo->products_id) . ' ID# ' . $pInfo->products_id . '</strong> <a href="' . zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING, 'cPath=' . $cPath . '&pID=' . $pInfo->products_id . '&action=delete_attributes' . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '') . '&products_id=' . $pInfo->products_id) . '" class="btn btn-danger" role="button"><i class="fa-solid fa-trash"></i>&nbsp;' . IMAGE_DELETE . '</a>'];
+            $contents[] = ['align' => 'left', 'text' => TEXT_INFO_ATTRIBUTES_FEATURES_UPDATES . '<strong>' . zen_get_products_name($pInfo->products_id, $_SESSION['languages_id']) . ' ID# ' . $pInfo->products_id . '</strong> <a href="' . zen_href_link(FILENAME_CATEGORIES, 'cPath=' . $cPath . '&pID=' . $pInfo->products_id . '&action=update_attributes_sort_order' . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '') . '&products_id=' . $pInfo->products_id) . '" class="btn btn-primary" role="button"><i class="fa-solid fa-check"></i>&nbsp;' . IMAGE_UPDATE . '</a>'];
             $contents[] = ['align' => 'left', 'text' => TEXT_INFO_ATTRIBUTES_FEATURES_COPY_TO_PRODUCT . '<strong>' . zen_get_products_name($pInfo->products_id, $_SESSION['languages_id']) . ' ID# ' . $pInfo->products_id . '</strong><a href="' . zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING, 'cPath=' . $cPath . '&pID=' . $pInfo->products_id . '&action=attribute_features_copy_to_product' . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '') . '&products_id=' . $pInfo->products_id) . '" class="btn btn-primary" role="button">' . IMAGE_COPY_TO . '</a>'];
             $contents[] = ['align' => 'left', 'text' => '<br>' . TEXT_INFO_ATTRIBUTES_FEATURES_COPY_TO_CATEGORY . '<strong>' . zen_get_products_name($pInfo->products_id, $_SESSION['languages_id']) . ' ID# ' . $pInfo->products_id . '</strong> <a href="' . zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING, 'cPath=' . $cPath . '&pID=' . $pInfo->products_id . '&action=attribute_features_copy_to_category' . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '') . '&products_id=' . $pInfo->products_id) . '" class="btn btn-primary" role="button">' . IMAGE_COPY_TO . '</a>'];
-            $contents[] = ['align' => 'center', 'text' => '<a href="' . zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING, 'cPath=' . $cPath . '&pID=' . $pInfo->products_id . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '')) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>'];
+            $contents[] = ['align' => 'center', 'text' => '<a href="' . zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING, 'cPath=' . $cPath . '&pID=' . $pInfo->products_id . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '')) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'];
             break;
 
           // attribute copier to product
@@ -1196,7 +1497,7 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
             $contents = ['form' => zen_draw_form('products', FILENAME_CATEGORY_PRODUCT_LISTING, 'action=update_attributes_copy_to_product&cPath=' . $cPath . (isset($_GET['page']) ? '&page=' . $_GET['page'] : ''), 'post', 'class="form-horizontal"') . zen_draw_hidden_field('products_id', $pInfo->products_id) . zen_draw_hidden_field('products_update_id', $_GET['products_update_id']) . zen_draw_hidden_field('copy_attributes', $_GET['copy_attributes'] ?? '')];
             $contents[] = ['text' => zen_draw_label(TEXT_COPY_ATTRIBUTES_CONDITIONS, 'copy_attributes', 'class="control-label"') . '<div class="radio"><label>' . zen_draw_radio_field('copy_attributes', 'copy_attributes_delete', true) . TEXT_COPY_ATTRIBUTES_DELETE . '</label></div><div class="radio"><label>' . zen_draw_radio_field('copy_attributes', 'copy_attributes_update') . TEXT_COPY_ATTRIBUTES_UPDATE . '</label></div><div class="radio"><label>' . zen_draw_radio_field('copy_attributes', 'copy_attributes_ignore') . TEXT_COPY_ATTRIBUTES_IGNORE . '</label></div>'];
             $contents[] = ['text' => zen_draw_pulldown_products('products_update_id', 'class="form-control"', $products_exclude_array, true)];
-            $contents[] = ['align' => 'center', 'text' => '<button type="submit" class="btn btn-primary">' . IMAGE_COPY_TO . '</button> <a href="' . zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING, 'cPath=' . $cPath . '&pID=' . $pInfo->products_id . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '')) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>'];
+            $contents[] = ['align' => 'center', 'text' => '<button type="submit" class="btn btn-primary">' . IMAGE_COPY_TO . '</button> <a href="' . zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING, 'cPath=' . $cPath . '&pID=' . $pInfo->products_id . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '')) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'];
             break;
 
           // attribute copier to product
@@ -1207,7 +1508,7 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
             $contents = ['form' => zen_draw_form('products', FILENAME_CATEGORY_PRODUCT_LISTING, 'action=update_attributes_copy_to_category&cPath=' . $cPath . (isset($_GET['page']) ? '&page=' . $_GET['page'] : ''), 'post', 'class="form-horizontal"') . zen_draw_hidden_field('products_id', $pInfo->products_id) . zen_draw_hidden_field('categories_update_id', $_GET['categories_update_id']) . zen_draw_hidden_field('copy_attributes', $_GET['copy_attributes'] ?? '')];
             $contents[] = ['text' => zen_draw_label(TEXT_COPY_ATTRIBUTES_CONDITIONS, 'copy_attributes', 'class="control-label"') . '<div class="radio"><label>' . zen_draw_radio_field('copy_attributes', 'copy_attributes_delete', true) . TEXT_COPY_ATTRIBUTES_DELETE . '</label></div><div class="radio"><label>' . zen_draw_radio_field('copy_attributes', 'copy_attributes_update') . TEXT_COPY_ATTRIBUTES_UPDATE . '</label></div><div class="radio"><label>' . zen_draw_radio_field('copy_attributes', 'copy_attributes_ignore') . TEXT_COPY_ATTRIBUTES_IGNORE . '</label></div>'];
             $contents[] = ['text' => zen_draw_pulldown_categories_having_products('categories_update_id', 'class="form-control"', '', true)];
-            $contents[] = ['align' => 'center', 'text' => '<button type="submit" class="btn btn-primary">' . IMAGE_COPY_TO . '</button> <a href="' . zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING, 'cPath=' . $cPath . '&pID=' . $pInfo->products_id . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '')) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>'];
+            $contents[] = ['align' => 'center', 'text' => '<button type="submit" class="btn btn-primary">' . IMAGE_COPY_TO . '</button> <a href="' . zen_href_link(FILENAME_CATEGORY_PRODUCT_LISTING, 'cPath=' . $cPath . '&pID=' . $pInfo->products_id . (isset($_GET['page']) ? '&page=' . $_GET['page'] : '')) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'];
             break;
         }
         $zco_notifier->notify('NOTIFY_ADMIN_PROD_LISTING_DEFAULT_INFOBOX', $action, $heading, $contents);
@@ -1350,4 +1651,4 @@ if (is_dir(DIR_FS_CATALOG_IMAGES)) {
   </body>
 </html>
 <?php
-require DIR_WS_INCLUDES . 'application_bottom.php';
+require DIR_WS_INCLUDES . 'application_bottom.php'; ?>

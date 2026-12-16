@@ -8,13 +8,14 @@
  * @var \Zencart\ViewBuilders\SimpleDataFormatter $formatter
  * @var \Zencart\TableViewControllers\BaseController $tableController
  * @var string $PHP_SELF
+ * Base8_Obsidian for ZC-2.0.1
  */
 
 use Zencart\Paginator\LaravelPaginator;
 
 ?>
 <div class="container-fluid">
-    <h1><?php echo HEADING_TITLE; ?></h1>
+    <h1 class="BlackRaven"><?php echo HEADING_TITLE; ?></h1>
     <?php if ($filterManager->hasFilters()) { ?>
     <div class="row noprint">
         <div class="form-inline">

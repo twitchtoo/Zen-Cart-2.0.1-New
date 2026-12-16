@@ -5,6 +5,7 @@
  * @license http://www.zen-cart.com/license/2_0.txt GNU Public License V2.0
  * @version $Id: Erik Kerkhoven 2023 Dec 09 Modified in v2.0.0-alpha1 $
  * structurally identical to specials.php, modifications should be replicated
+ * Base8_Obsidian for ZC-2.0.1
  */
 require 'includes/application_top.php';
 
@@ -202,17 +203,24 @@ if (!empty($action)) {
     <!-- header //-->
     <?php require DIR_WS_INCLUDES . 'header.php'; ?>
     <!-- header_eof //-->
-    <div class="container-fluid">
+    <div class="container-fluid BlackRaven">
       <!-- body //-->
-      <h1><?php echo HEADING_TITLE; ?></h1>
+      <h1 class="BlackRaven"><?php echo HEADING_TITLE; ?></h1>
       <!-- body_text //-->
       <?php
       if (($action === 'new') || ($action === 'edit')) {
         $form_action = 'insert';
         if (($action === 'edit') && isset($_GET['fID'])) {//update existing Featured
           $form_action = 'update';
-
-          $product = $db->Execute("SELECT p.products_id, p.products_model, pd.products_name, p.products_price, p.products_priced_by_attribute,
+            // Base8_wsPRO for ZC-2.0.1
+            $findpIDedit = $db->Execute("SELECT p.products_id
+                                    FROM " . TABLE_PRODUCTS . " p,
+                                         " . TABLE_FEATURED . " f
+                                    WHERE f.featured_id = ".(int)$_GET['fID']."
+                                    AND f.products_id = p.products_id");
+            $tnt_tier_price_admin = (WS_PRO_MASTER_SWI == 'ON' ? get_catlink_admin_tier_price($findpIDedit->fields['products_id']) : 'p.products_price'); // ON = find, OFF = stock
+// Raven testing - check all conditions of this speicals page - var_dump ($tnt_tier_price_admin); echo '<- there one '; // Raven remove testing
+            $product = $db->Execute("SELECT p.products_id, p.products_model, pd.products_name, $tnt_tier_price_admin as products_price, p.products_priced_by_attribute,
                                           f.expires_date, f.featured_date_available
                                    FROM " . TABLE_PRODUCTS . " p,
                                         " . TABLE_PRODUCTS_DESCRIPTION . " pd,
@@ -229,8 +237,10 @@ if (!empty($action)) {
           }
         } elseif (($action === 'new') && isset($_GET['preID'])) { //update existing Featured
           $form_action = 'insert';
-
-          $product = $db->Execute("SELECT p.products_id, p.products_model, pd.products_name, p.products_price, p.products_priced_by_attribute
+            // Base8_wsPRO for ZC-2.0.1
+            $tnt_tier_price_admin = (WS_PRO_MASTER_SWI == 'ON' ? get_catlink_admin_tier_price($_GET['preID']) : 'p.products_price'); // ON = find, OFF = stock
+// Raven testing - check all conditions of this speicals page - var_dump ($tnt_tier_price_admin); echo '<- there two'; // Raven remove testing
+            $product = $db->Execute("SELECT p.products_id, p.products_model, pd.products_name, $tnt_tier_price_admin as products_price, p.products_priced_by_attribute, p.product_ws_rt_switch
                                    FROM " . TABLE_PRODUCTS . " p,
                                         " . TABLE_PRODUCTS_DESCRIPTION . " pd
                                    WHERE p.products_id = pd.products_id
@@ -273,7 +283,7 @@ if (!empty($action)) {
           }
           ?>
         <div class="row">
-          <?php echo zen_draw_form('new_featured', FILENAME_FEATURED, zen_get_all_get_params(['action', 'info', 'fID']) . 'action=' . $form_action . (!empty($_GET['go_back']) ? '&go_back=' . $_GET['go_back'] : ''), 'post', 'class="form-horizontal"'); ?>
+          <?php echo zen_draw_form('new_featured', FILENAME_FEATURED, zen_get_all_get_params(['action', 'info', 'fID']) . 'action=' . $form_action . (!empty($_GET['go_back']) ? '&go_back=' . $_GET['go_back'] : ''), 'post', 'class="form-horizontal BlackRaven"'); ?>
           <?php
           if ($form_action === 'update') {
             echo zen_draw_hidden_field('featured_id', $_GET['fID']);
@@ -282,6 +292,34 @@ if (!empty($action)) {
             echo zen_draw_hidden_field('products_id', $_GET['preID']);
           }
           ?>
+
+<?php if (WS_PRO_MASTER_SWI == 'ON') { // edit display
+                     if (isset($fInfo->products_id)) { ?>
+          <div class="form-group">
+              <?php echo zen_draw_label(TEXT_CATGROUP_NAME, 'product_ws_rt_switch', 'class="col-sm-3 control-label"'); ?>
+            <div class="col-sm-9 col-md-6 LightBack">
+                  <?php 
+                  if (isset($fInfo->products_id)) {
+                  $display_catgroup = $db->Execute("SELECT p.product_ws_rt_switch FROM " . TABLE_PRODUCTS . " p WHERE p.products_id=" . $fInfo->products_id); 
+                  echo '<br/>'.zen_display_grey_owl_short($display_catgroup->fields['product_ws_rt_switch']).'<br/><br/>';
+                  } else { echo ''; }
+                  ?>
+
+            </div>
+          </div>
+<?php } } ?>
+ <?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') { 
+                     if (isset($fInfo->products_id)) { ?>
+           <div class="form-group">
+              <?php echo zen_draw_label(TEXT_SPECIALS_PRODUCT_IMAGE, 'products_image', 'class="col-sm-3 control-label"'); ?>
+            <div class="col-sm-9 col-md-6">
+              <?php $tappie = $db->Execute("SELECT p.products_image FROM " . TABLE_PRODUCTS . " p WHERE p.products_id=" . $fInfo->products_id); 
+                    echo ($tappie->fields['products_image'] != '' ? zen_image(DIR_WS_CATALOG_IMAGES . $tappie->fields['products_image'], $tappie->fields['products_image'], ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT) . '&nbsp;' : zen_image(DIR_WS_CATALOG_IMAGES . PRODUCTS_IMAGE_NO_IMAGE, $tappie->fields['products_image'], ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT) . '&nbsp;' ); 
+                    ?>
+            </div>
+          </div>
+<?php } } ?>
+
           <?php if (isset($fInfo->products_name)) { // Featured is already defined/this is an update ?>
             <div class="form-group">
               <p class="col-sm-3 control-label"><?php echo TEXT_FEATURED_PRODUCT; ?></p>
@@ -303,7 +341,11 @@ if (!empty($action)) {
             <div class="form-group">
               <?php echo zen_draw_label(TEXT_FEATURED_PRODUCT, 'products_id', 'class="col-sm-3 control-label"'); ?>
               <div class="col-sm-9 col-md-6">
+            <?php if (WS_PRO_MASTER_SWI == 'ON') { ?>
+                <?php echo zen_draw_pulldown_products('products_id', 'required size="15" class="form-control" id="products_id"', $featured_array, true, (!empty($_GET['add_products_id']) ? $_GET['add_products_id'] : ''), true, '', true); // add true flag to show catgroup - tracer: swig ?>
+            <?php } else { // stock ?>
                 <?php echo zen_draw_pulldown_products('products_id', 'required size="15" class="form-control" id="products_id"', $featured_array, true, (!empty($_GET['add_products_id']) ? $_GET['add_products_id'] : ''), true); ?>
+            <?php } ?>
               </div>
             </div>
           <?php } ?>
@@ -361,14 +403,26 @@ if (!empty($action)) {
             <table class="table table-hover">
               <thead>
                 <tr class="dataTableHeadingRow">
-                  <th class="dataTableHeadingContent text-right"><?php echo 'ID'; ?></th>
-                  <th class="dataTableHeadingContent"><?php echo TABLE_HEADING_PRODUCTS_MODEL; ?></th>
+                        <th class="dataTableHeadingContent text-center"><?php echo 'ID#'; ?></th>
+            <?php if (WS_PRO_MASTER_SWI == 'ON') { ?>
+                    <th class="dataTableHeadingContent text-center"><?php echo TABLE_HEADING_CATGROUP_NAME; ?></th>
+            <?php } ?>
                   <th class="dataTableHeadingContent"><?php echo TABLE_HEADING_PRODUCTS_NAME; ?></th>
+            <?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') { ?>
+                    <th class="dataTableHeadingContent text-center"><?php echo TABLE_HEADING_TAPTHUMB_IMG; ?></th>
+            <?php } ?>
+                  <th class="dataTableHeadingContent"><?php echo TABLE_HEADING_PRODUCTS_MODEL; ?></th>
                   <th class="dataTableHeadingContent text-center"><?php echo TABLE_HEADING_STOCK; ?></th>
+<?php if (WS_PRO_MASTER_SWI == 'ON') { // add product status ?>
+                        <th class="dataTableHeadingContent text-center"><?php echo TABLE_HEADING_PRICED_BY_ATT; ?></th>
+<?php } ?>
                   <th class="dataTableHeadingContent text-right"><?php echo TABLE_HEADING_PRODUCTS_PRICE; ?></th>
                   <th class="dataTableHeadingContent text-center"><?php echo TABLE_HEADING_ACTIVE_FROM; ?></th>
                   <th class="dataTableHeadingContent text-center"><?php echo TABLE_HEADING_EXPIRES_DATE; ?></th>
                   <th class="dataTableHeadingContent text-center"><?php echo TABLE_HEADING_STATUS; ?></th>
+<?php if (WS_PRO_MASTER_SWI == 'ON') { // add product status ?>
+                  <th class="dataTableHeadingContent text-center"><?php echo TABLE_HEADING_PRODUCT_STATUS; ?></th>
+<?php } ?>
                   <th class="dataTableHeadingContent text-right"><?php echo TABLE_HEADING_ACTION; ?></th>
                 </tr>
               </thead>
@@ -383,13 +437,27 @@ if (!empty($action)) {
                         'p.products_model',
                         'pd.products_description',
                         'p.products_id',
+                        'p.product_ws_rt_switch',
                     ];
                     $search = zen_build_keyword_where_clause($keyword_search_fields, trim($keywords));
                 }
 
                 // order of display
                 $order_by = " ORDER BY p.products_model"; //set sort order of table listing
-                $featured_query_raw = "SELECT p.products_id, p.products_quantity, pd.products_name, p.products_model, p.products_price, p.products_priced_by_attribute,
+        // Base8_wsPRO for ZC-2.0.1
+        if (WS_PRO_MASTER_SWI == 'ON') { // master lookup starts here - boots fixed
+$featured_id_get = (isset($_GET['fID']) ? $_GET['fID'] : 0); // Raven null return fix
+// echo 'deez ' . '<~';
+        $findpID = $db->Execute("SELECT p.products_id
+                                FROM " . TABLE_PRODUCTS . " p,
+                                     " . TABLE_FEATURED . " f
+                                    WHERE f.featured_id = $featured_id_get
+                                    AND f.products_id = p.products_id");
+                                    } 
+        //$tnt_tier_price_admin = (!isset($findpID) ? get_catlink_admin_tier_price($findpID->fields['products_id']) : 'p.products_price'); // ON = find, OFF = stock
+        $tnt_tier_price_admin = (!empty($findpID->fields['products_id'])) ? get_catlink_admin_tier_price($findpID->fields['products_id']) : 'p.products_price'; // ON = find, OFF = stock
+// Raven testing - check all conditions of this speicals page - var_dump ($tnt_tier_price_admin); echo '<- there three ' . $findpID->fields['products_id']; // Raven remove testing
+                    $featured_query_raw = "SELECT p.products_id, p.products_quantity, pd.products_name, p.products_model, $tnt_tier_price_admin as products_price, p.products_priced_by_attribute, p.product_ws_rt_switch, p.products_status, 
                                               f.featured_id, f.featured_date_added, f.featured_last_modified, f.expires_date, f.date_status_change, f.status, f.featured_date_available
                                        FROM " . TABLE_PRODUCTS . " p,
                                             " . TABLE_FEATURED . " f,
@@ -424,9 +492,12 @@ if (!empty($action)) {
                 $featureds = $db->Execute($featured_query_raw);
                 foreach ($featureds as $featured) {
                   if ((!isset($_GET['fID']) || (isset($_GET['fID']) && ((int)$_GET['fID'] === (int)$featured['featured_id']))) && !isset($fInfo)) {
-                    $products = $db->Execute("SELECT products_image
-                                              FROM " . TABLE_PRODUCTS . "
-                                              WHERE products_id = " . (int)$featured['products_id']);
+                        //Base8_wsPRO for ZC-2.0.1 - paired price by TNT Group - original price fix.
+                        $tnt_tier_price_admin = (isset($featured['products_id'])) ? get_catlink_admin_tier_price($featured['products_id']) : 'p.products_price'; // ON = find, OFF = stock
+// Raven testing - check all conditions of this speicals page - var_dump ($tnt_tier_price_admin); echo '<- there four'; // Raven remove testing
+                            $products = $db->Execute("SELECT p.products_image, $tnt_tier_price_admin as products_price
+                                                  FROM " . TABLE_PRODUCTS . " p
+                                                  WHERE p.products_id = " . (int)$featured['products_id']);
 
                     $fInfo_array = array_merge($featured, $products->fields);
                     $fInfo = new objectInfo($fInfo_array);
@@ -447,12 +518,34 @@ if (!empty($action)) {
                     }
                     $sale_price = zen_get_products_special_price($featured['products_id'], false);
                     ?>
-                    <td class="dataTableContent text-right"><?php echo $featured['products_id']; ?></td>
-                    <td class="dataTableContent"><?php echo $featured['products_model']; ?></td>
+                        <td class="dataTableContent text-center"><?php echo $featured['products_id']; ?></td>
+<?php if (WS_PRO_MASTER_SWI == 'ON') { // default listing display ?>
+                  <td  class="dataTableContent text-center"><?php echo zen_display_grey_owl_short($featured['product_ws_rt_switch']); ?>&nbsp;</td>
+<?php } ?>
+
                     <td class="dataTableContent"><?php echo zen_clean_html($featured['products_name']); ?></td>
-                    <td class="dataTableContent text-right">
+                   
+<?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') { ?>
+        <td  class="dataTableContent text-center">
+          <?php $tappie = $db->Execute("SELECT p.products_image FROM " . TABLE_PRODUCTS . " p WHERE p.products_id=" . $featured['products_id']); 
+          echo ($tappie->fields['products_image'] != '' ? zen_image(DIR_WS_CATALOG_IMAGES . $tappie->fields['products_image'], $tappie->fields['products_image'], ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT) . '&nbsp;' : zen_image(DIR_WS_CATALOG_IMAGES . PRODUCTS_IMAGE_NO_IMAGE, $tappie->fields['products_image'], ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT) . '&nbsp;' ); ?>
+        </td>
+<?php } ?>
+
+                    <td class="dataTableContent"><?php echo $featured['products_model']; ?></td>
+                    <td class="dataTableContent text-center">
                       <span<?php echo ($featured['products_quantity'] <= 0 ? ' class="txt-red font-weight-bold"' : ''); ?>><?php echo $featured['products_quantity']; ?></span>
                     </td>
+<?php if (WS_PRO_MASTER_SWI == 'ON') { ?>
+                <td class="dataTableContent  text-center">
+        <?php if ($featured['products_priced_by_attribute'] == '1') { ?>
+                <i class="fa fa-square fa-lg txt-status-on" title="<?php echo IMAGE_ICON_STATUS_ON; ?>"></i>
+                <?php
+              } else { ?>
+                <i class="fa fa-square fa-lg txt-status-off" title="<?php echo IMAGE_ICON_STATUS_OFF; ?>"></i>
+                <?php
+              } ?></td>
+<?php } ?>
                     <td class="dataTableContent text-right"><?php echo zen_get_products_display_price($featured['products_id']); ?></td>
                     <td class="dataTableContent text-center"><?php echo(($featured['featured_date_available'] !== '0001-01-01' && $featured['featured_date_available'] !== '') ? zen_date_short($featured['featured_date_available']) : TEXT_NONE); ?></td>
                     <td class="dataTableContent text-center"><?php echo(($featured['expires_date'] !== '0001-01-01' && $featured['expires_date'] !== '') ? zen_date_short($featured['expires_date']) : TEXT_NONE); ?></td>
@@ -482,6 +575,23 @@ if (!empty($action)) {
                         <?php echo '</form>'; ?>
                       <?php } ?>
                     </td>
+
+ <?php if (WS_PRO_MASTER_SWI == 'ON') { // add product status ?>
+ 
+        <td class="dataTableContent text-center">
+
+                  <?php if ($featured['products_status'] === '1') { ?>
+                    <!-- Raven link to edit status (edit product) - <a href="<?php // echo zen_href_link(FILENAME_PRODUCT, 'action=new_product' . '&cPath=' . zen_get_product_path($featured['products_id']) . '&pID=' . $featured['products_id'] . '&product_type=' . zen_get_products_type($featured['products_id'])) . '" role="button">' ?> -->
+                  <?php echo zen_icon('enabled', IMAGE_ICON_STATUS_ON, size: 'lg', hidden: true) ?>
+                    </a>
+                    <?php } else { ?>
+                    <!-- Raven link to edit status (edit product) - <a href="<?php // echo zen_href_link(FILENAME_PRODUCT, 'action=new_product' . '&cPath=' . zen_get_product_path($featured['products_id']) . '&pID=' . $featured['products_id'] . '&product_type=' . zen_get_products_type($featured['products_id'])) . '" role="button">' ?> -->
+                    <?php echo zen_icon('disabled', IMAGE_ICON_STATUS_OFF, size: 'lg', hidden: true); ?>
+                  </a>
+                  <?php } ?>
+        </td>
+<?php } ?>
+                    
                     <td class="dataTableContent text-right actions">
                       <div class="btn-group">
                       <a href="<?php echo zen_href_link(FILENAME_FEATURED, ($currentPage != 0 ? 'page=' . $currentPage . '&' : '') . (isset($_GET['search']) ? 'search=' . $_GET['search'] . '&' : '') . 'action=edit' . '&fID=' . $featured['featured_id']); ?>" class="btn btn-sm btn-default btn-edit" role="button">
@@ -518,18 +628,22 @@ if (!empty($action)) {
                         $heading[] = ['text' => '<h4>' . TEXT_INFO_HEADING_DELETE_FEATURED . '</h4>'];
                         $contents = ['form' => zen_draw_form('featured', FILENAME_FEATURED, 'action=deleteconfirm' . ($currentPage != 0 ? '&page=' . $currentPage : '') . (isset($_GET['search']) ? '&search=' . $_GET['search'] : '')) . zen_draw_hidden_field('fID', $fInfo->featured_id)];
                         $contents[] = ['text' => TEXT_INFO_DELETE_INTRO];
+                if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') {
+                    $tappie = $db->Execute("SELECT p.products_image FROM " . TABLE_PRODUCTS . " p WHERE p.products_id=" . $fInfo->products_id); 
+                    $contents[] = ['align' => 'text-center', 'text' => '<br>' . zen_info_image($tappie->fields['products_image'], $fInfo->products_name, ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT)];
+                }
                         $contents[] = ['text' => '<b>' . $fInfo->products_model . ' - "' . zen_clean_html($fInfo->products_name) . '"</b>'];
-                        $contents[] = ['align' => 'text-center', 'text' => '<br><button type="submit" class="btn btn-danger">' . IMAGE_DELETE . '</button> <a href="' . zen_href_link(FILENAME_FEATURED, 'fID=' . $fInfo->featured_id . ($currentPage != 0 ? '&page=' . $currentPage : '') . (isset($_GET['search']) ? '&search=' . $_GET['search'] : '')) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>'];
+                        $contents[] = ['align' => 'text-center', 'text' => '<br><button type="submit" class="btn btn-danger"><i class="fa-solid fa-trash"></i>&nbsp;' . IMAGE_DELETE . '</button> <a href="' . zen_href_link(FILENAME_FEATURED, 'fID=' . $fInfo->featured_id . ($currentPage != 0 ? '&page=' . $currentPage : '') . (isset($_GET['search']) ? '&search=' . $_GET['search'] : '')) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'];
                         break;
 
                     case 'pre_add':
                         $heading[] = ['text' => '<h4>' . TEXT_INFO_HEADING_PRE_ADD_FEATURED . '</h4>'];
-                        $contents = ['form' => zen_draw_form('featured', FILENAME_FEATURED, 'action=pre_add_confirmation' . ($currentPage != 0 ? '&page=' . $currentPage : '') . (isset($_GET['search']) ? '&search=' . $_GET['search'] : ''), 'post', 'class="form-horizontal"')];
+                        $contents = ['form' => zen_draw_form('featured', FILENAME_FEATURED, 'action=pre_add_confirmation' . ($currentPage != 0 ? '&page=' . $currentPage : '') . (isset($_GET['search']) ? '&search=' . $_GET['search'] : ''), 'post', 'class="form-horizontal BlackRaven"')];
                         $contents[] = ['text' => TEXT_INFO_PRE_ADD_INTRO];
                         $result = $db->Execute("SELECT MAX(products_id) AS lastproductid FROM " . TABLE_PRODUCTS);
                         $max_product_id = $result->fields['lastproductid'];
                         $contents[] = ['text' => zen_draw_label(TEXT_PRE_ADD_PRODUCTS_ID, 'pre_add_products_id', 'class="control-label"') . zen_draw_input_field('pre_add_products_id', '', zen_set_field_length(TABLE_FEATURED, 'products_id') . ' class="form-control" id="pre_add_products_id" required max="' . $max_product_id . '"', '', 'number')];
-                        $contents[] = ['align' => 'text-center', 'text' => '<button type="submit" class="btn btn-primary">' . IMAGE_CONFIRM . '</button> <a href="' . zen_href_link(FILENAME_FEATURED, (!empty($fInfo->featured_id) ? '&fID=' . $fInfo->featured_id : '') . ($currentPage != 0 ? '&page=' . $currentPage : '') . (isset($_GET['search']) ? '&search=' . $_GET['search'] : '')) . '" class="btn btn-default" role="button">' . IMAGE_CANCEL . '</a>'];
+                        $contents[] = ['align' => 'text-center', 'text' => '<button type="submit" class="btn btn-primary">' . IMAGE_CONFIRM . '</button> <a href="' . zen_href_link(FILENAME_FEATURED, (!empty($fInfo->featured_id) ? '&fID=' . $fInfo->featured_id : '') . ($currentPage != 0 ? '&page=' . $currentPage : '') . (isset($_GET['search']) ? '&search=' . $_GET['search'] : '')) . '" class="btn btn-default" role="button"><i class="fa-solid fa-xmark"></i>&nbsp;' . IMAGE_CANCEL . '</a>'];
                         break;
 
                     default:
@@ -553,6 +667,12 @@ if (!empty($action)) {
                             $contents[] = ['text' => TEXT_INFO_ORIGINAL_PRICE . ' ' . $currencies->format($featured_current_price)];
                             $contents[] = ['text' => TEXT_INFO_NEW_PRICE . ' ' . $currencies->format($fInfo->featured_new_products_price)];
                             $contents[] = ['text' => '<b>' . TEXT_INFO_DISPLAY_PRICE . '<br>' . zen_get_products_display_price($fInfo->products_id) . '</b>'];
+                if (WS_PRO_MASTER_SWI == 'ON' && SHOW_TAP_THUMB == 'Show') {
+                    $tappie = $db->Execute("SELECT p.products_image FROM " . TABLE_PRODUCTS . " p WHERE p.products_id=" . $fInfo->products_id); 
+                     $contents[] = ['align' => 'text-center', 'text' => '<br>' . zen_info_image($tappie->fields['products_image'], $fInfo->products_name, ADMIN_TAP_THUMB_WIDTH, ADMIN_TAP_THUMB_HEIGHT)];
+                } else { // stock
+                     $contents[] = ['align' => 'text-center', 'text' => zen_info_image($fInfo->products_image, htmlspecialchars($fInfo->products_name, ENT_COMPAT, CHARSET, true), SMALL_IMAGE_WIDTH, SMALL_IMAGE_HEIGHT)];
+                }
                             $contents[] = ['text' => TEXT_FEATURED_AVAILABLE_DATE . ' ' . (($fInfo->featured_date_available !== '0001-01-01' && $fInfo->featured_date_available !== '') ? zen_date_short($fInfo->featured_date_available) : TEXT_NONE)];
                             $contents[] = ['text' => TEXT_FEATURED_EXPIRES_DATE . ' ' . (($fInfo->expires_date !== '0001-01-01' && $fInfo->expires_date !== '') ? zen_date_short($fInfo->expires_date) : TEXT_NONE)];
                             if ($fInfo->date_status_change !== null && $fInfo->date_status_change !== '0001-01-01 00:00:00') {
@@ -560,10 +680,10 @@ if (!empty($action)) {
                             }
                             $contents[] = ['text' => TEXT_INFO_LAST_MODIFIED . ' ' . zen_date_short($fInfo->featured_last_modified)];
                             $contents[] = ['text' => TEXT_INFO_DATE_ADDED . ' ' . zen_date_short($fInfo->featured_date_added)];
-                            $contents[] = [
+                            /* Raven hide stock location $contents[] = [
                                 'align' => 'text-center',
                                 'text' => zen_info_image($fInfo->products_image, htmlspecialchars($fInfo->products_name, ENT_COMPAT, CHARSET, true), SMALL_IMAGE_WIDTH, SMALL_IMAGE_HEIGHT)
-                            ];
+                            ];*/
                             $contents[] = [
                                 'align' => 'text-center',
                                 'text' => '<a href="' . zen_href_link(FILENAME_PRODUCT, 'action=new_product' . '&cPath=' . zen_get_product_path($fInfo->products_id) . '&pID=' . $fInfo->products_id . '&product_type=' . zen_get_products_type($fInfo->products_id)) . '" class="btn btn-primary" role="button">' . IMAGE_EDIT_PRODUCT . '</a>'
