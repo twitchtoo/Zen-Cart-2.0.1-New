@@ -569,122 +569,179 @@ if (empty($_POST)) {
     </div>
     <?php } ?>
 <?php } } ?>
+     <?php if (WS_PRO_MASTER_SWI == 'ON' && THE_MARGIN_CALC == 'Show') { ?>
+  <div class="well" style="color: #3F3F3F;background-color: #d9edf7;border-color: #bce8f1;padding: 10px 10px 0 0;margin:0 auto;width:65%;">
+  <div class="well product-tax-prices">
+    <!-- Bootstrap Row for Side-by-Side Layout -->
+    <div class="row">
+      
+      <!-- LEFT COLUMN: Pricing Inputs & Tiers -->
+      <div class="col-md-7">
+
+     <?php } else { ?>
   <div class="well" style="color: #3F3F3F;background-color: #d9edf7;border-color: #bce8f1;padding: 10px 10px 0 0;">
   <div class="well product-tax-prices">
-    <div class="form-group">
-        <?php echo zen_draw_label(TEXT_PRODUCTS_TAX_CLASS, 'products_tax_class_id', 'class="col-sm-3 control-label"'); ?>
-      <div class="col-sm-9 col-md-6">
-          <?php echo zen_draw_pull_down_menu('products_tax_class_id', $tax_class_array, $pInfo->products_tax_class_id, 'onchange="updateGross()" class="form-control" id="products_tax_class_id"'); ?>
-      </div>
-    </div>
-<?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_BASE_COST == 'Show' && SHOW_BASE_COST_ADMIN_EDITPRODUCT == 'Show') { ?>
-    <div class="form-group" style="background: #AFBBA0; border: solid thin white;padding: .5em;">
-        <?php echo zen_draw_label(TEXT_PRODUCTS_BASE_COST, 'product_base_cost', 'class="col-sm-3 control-label"'); ?>
-      <div class="col-sm-9 col-md-6">
-          <?php echo zen_draw_input_field('product_base_cost', $pInfo->product_base_cost, 'class="form-control"'); ?>
-      </div>
-    </div>
+    <!-- Bootstrap Row for Side-by-Side Layout -->
+    <div class="row">
+      
+      <!-- LEFT COLUMN: Pricing Inputs & Tiers -->
+      <div class="col-md-9">
+     <?php } ?>
+     
+
+        <div class="form-group">
+            <?php echo zen_draw_label(TEXT_PRODUCTS_TAX_CLASS, 'products_tax_class_id', 'class="col-sm-4 control-label"'); ?>
+          <div class="col-sm-8">
+              <?php echo zen_draw_pull_down_menu('products_tax_class_id', $tax_class_array, $pInfo->products_tax_class_id, 'onchange="updateGross()" class="form-control" id="products_tax_class_id"'); ?>
+          </div>
+        </div>
+
+        <?php if (WS_PRO_MASTER_SWI == 'ON' && WS_PRO_BASE_COST == 'Show' && SHOW_BASE_COST_ADMIN_EDITPRODUCT == 'Show') { ?>
+            <div class="form-group" style="background: #AFBBA0; border: solid thin white;padding: .5em;">
+                <?php echo zen_draw_label(TEXT_PRODUCTS_BASE_COST, 'product_base_cost', 'class="col-sm-4 control-label"'); ?>
+              <div class="col-sm-8">
+                  <?php echo zen_draw_input_field('product_base_cost', $pInfo->product_base_cost, 'class="form-control" id="product_base_cost"'); ?>
+              </div>
+            </div>
 <?php } else { echo zen_draw_hidden_field('product_base_cost', $pInfo->product_base_cost); } // pass any existing data when hidden ?>
 
-    <div class="form-group" style="background: #337AB7; border: solid thin white;padding: .5em; color:#333;">
-        <?php echo zen_draw_label(TEXT_PRODUCTS_PRICE_NET, 'products_price', 'class="col-sm-3 control-label"'); ?>
-      <div class="col-sm-9 col-md-6">
-          <?php echo zen_draw_input_field('products_price', $pInfo->products_price, 'onkeyup="updateGross()" class="form-control" id="products_price" inputmode="decimal"'); ?>
-          <?php echo ($pInfo->products_priced_by_attribute == 1 ? '<span class="errorText LightBack SomePadding"> ^ this value added when priced by attributes </span>' : ''); ?>
-      </div>
-    </div>
-    <div class="form-group">
-        <?php echo zen_draw_label(TEXT_PRODUCTS_PRICE_GROSS, 'products_price_gross', 'class="col-sm-3 control-label"'); ?>
-      <div class="col-sm-9 col-md-6">
-          <?php echo zen_draw_input_field('products_price_gross', $pInfo->products_price, 'onkeyup="updateNet()" class="form-control" id="products_price_gross" inputmode="decimal"'); ?>
-      </div>
-    </div>
-<?php if (WS_PRO_MASTER_SWI == 'ON') {
-          if (WS_PRO_P_TIER1 == 'Tier1') { ?> <div class="form-group" style="color: white; background: #3F3F3F; border: solid thin white;padding: .5em;">
-    <?php echo zen_draw_label(TEXT_P_TIER1, 'product_p_tier1', 'class="col-sm-3 control-label"'); ?> <div class="col-sm-9 col-md-6">
-    <?php echo zen_draw_input_field('product_p_tier1', $pInfo->product_p_tier1, 'class="form-control"'); ?> 
-<?php echo ($pInfo->products_priced_by_attribute == 1 ? '<span class="errorText LightBack SomePadding"> ^ this value added when priced by attributes </span>' : ''); ?>
-    </div> </div> 
+        <div class="form-group" style="background: #337AB7; border: solid thin white;padding: .5em; color:#333;">
+            <?php echo zen_draw_label(TEXT_PRODUCTS_PRICE_NET, 'products_price', 'class="col-sm-4 control-label"'); ?>
+          <div class="col-sm-8">
+              <?php echo zen_draw_input_field('products_price', $pInfo->products_price, 'onkeyup="updateGross()" class="form-control" id="products_price" inputmode="decimal"'); ?>
+              <?php echo ($pInfo->products_priced_by_attribute == 1 ? '<span class="errorText LightBack SomePadding"> ^ this value added when priced by attributes </span>' : ''); ?>
+          </div>
+        </div>
+        <div class="form-group">
+            <?php echo zen_draw_label(TEXT_PRODUCTS_PRICE_GROSS, 'products_price_gross', 'class="col-sm-4 control-label"'); ?>
+          <div class="col-sm-8">
+              <?php echo zen_draw_input_field('products_price_gross', $pInfo->products_price, 'onkeyup="updateNet()" class="form-control" id="products_price_gross" inputmode="decimal"'); ?>
+          </div>
+        </div>
+        <?php if (WS_PRO_MASTER_SWI == 'ON') { ?>
 
-        <?php } else { echo zen_draw_hidden_field('product_p_tier1', $pInfo->product_p_tier1); }?>
-    <?php if (WS_PRO_P_TIER2 == 'Tier2') { ?> <div class="form-group" style="color: #3F3F3F; background: #4373D3; border: solid thin white;padding: .5em;">
-    <?php echo zen_draw_label(TEXT_P_TIER2, 'product_p_tier2', 'class="col-sm-3 control-label"'); ?> <div class="col-sm-9 col-md-6">
-    <?php echo zen_draw_input_field('product_p_tier2', $pInfo->product_p_tier2, 'class="form-control"'); ?> </div> </div>
-        <?php } else { echo zen_draw_hidden_field('product_p_tier2', $pInfo->product_p_tier2); }?>
-    <?php if (WS_PRO_P_TIER3 == 'Tier3') { ?> <div class="form-group" style="background: #6BA659; border: solid thin white;padding: .5em;">
-    <?php echo zen_draw_label(TEXT_P_TIER3, 'product_p_tier3', 'class="col-sm-3 control-label"'); ?> <div class="col-sm-9 col-md-6">
-    <?php echo zen_draw_input_field('product_p_tier3', $pInfo->product_p_tier3, 'class="form-control"'); ?> </div> </div>
-        <?php } else { echo zen_draw_hidden_field('product_p_tier3', $pInfo->product_p_tier3); }?>
-    <?php if (WS_PRO_P_TIER4 == 'Tier4') { ?> <div class="form-group" style="background: #D7D6CC; border: solid thin white;padding: .5em;">
-    <?php echo zen_draw_label(TEXT_P_TIER4, 'product_p_tier4', 'class="col-sm-3 control-label"'); ?> <div class="col-sm-9 col-md-6">
-    <?php echo zen_draw_input_field('product_p_tier4', $pInfo->product_p_tier4, 'class="form-control"'); ?> </div> </div>
-        <?php } else { echo zen_draw_hidden_field('product_p_tier4', $pInfo->product_p_tier4); }?>
-    <?php if (WS_PRO_P_TIER5 == 'Tier5') { ?> <div class="form-group" style="background: #D7D6CC; border: solid thin white;padding: .5em;">
-    <?php echo zen_draw_label(TEXT_P_TIER5, 'product_p_tier5', 'class="col-sm-3 control-label"'); ?> <div class="col-sm-9 col-md-6">
-    <?php echo zen_draw_input_field('product_p_tier5', $pInfo->product_p_tier5, 'class="form-control"'); ?> </div> </div>
-        <?php } else { echo zen_draw_hidden_field('product_p_tier5', $pInfo->product_p_tier5); }?>
-    <?php if (WS_PRO_P_TIER6 == 'Tier6') { ?> <div class="form-group" style="background: #D7D6CC; border: solid thin white;padding: .5em;">
-    <?php echo zen_draw_label(TEXT_P_TIER6, 'product_p_tier6', 'class="col-sm-3 control-label"'); ?> <div class="col-sm-9 col-md-6">
-    <?php echo zen_draw_input_field('product_p_tier6', $pInfo->product_p_tier6, 'class="form-control"'); ?>
-<?php echo ($pInfo->products_priced_by_attribute == 1 ? '<span class="errorText LightBack SomePadding"> ^ this value added when priced by attributes </span>' : ''); ?>
-    </div> </div>
+        <?php if (WS_PRO_P_TIER6 == 'Tier6') { ?> <div class="form-group" style="background: #D7D6CC; border: solid thin white;padding: .5em;">
+        <?php echo zen_draw_label(TEXT_P_TIER6, 'product_p_tier6', 'class="col-sm-4 control-label"'); ?> <div class="col-sm-8">
+        <?php echo zen_draw_input_field('product_p_tier6', $pInfo->product_p_tier6, 'class="form-control"'); ?>
+        <?php echo ($pInfo->products_priced_by_attribute == 1 ? '<span class="errorText LightBack SomePadding"> ^ this value added when priced by attributes </span>' : ''); ?>
+        </div> </div>
 
-        <?php } else { echo zen_draw_hidden_field('product_p_tier6', $pInfo->product_p_tier6); }?>
-    <?php if (WS_PRO_P_TIER7 == 'Tier7') { ?> <div class="form-group" style="background: #D7D6CC; border: solid thin white;padding: .5em;">
-    <?php echo zen_draw_label(TEXT_P_TIER7, 'product_p_tier7', 'class="col-sm-3 control-label"'); ?> <div class="col-sm-9 col-md-6">
-    <?php echo zen_draw_input_field('product_p_tier7', $pInfo->product_p_tier7, 'class="form-control"'); ?> </div> </div>
-        <?php } else { echo zen_draw_hidden_field('product_p_tier7', $pInfo->product_p_tier7); }?>
-    <?php if (WS_PRO_P_TIER8 == 'Tier8') { ?> <div class="form-group" style="background: #D7D6CC; border: solid thin white;padding: .5em;">
-    <?php echo zen_draw_label(TEXT_P_TIER8, 'product_p_tier8', 'class="col-sm-3 control-label"'); ?> <div class="col-sm-9 col-md-6">
-    <?php echo zen_draw_input_field('product_p_tier8', $pInfo->product_p_tier8, 'class="form-control"'); ?> </div> </div>
-        <?php } else { echo zen_draw_hidden_field('product_p_tier8', $pInfo->product_p_tier8); }?>    
-    <?php if (WS_PRO_P_TIER9 == 'Tier9') { ?> <div class="form-group" style="background: #D7D6CC; border: solid thin white;padding: .5em;">
-    <?php echo zen_draw_label(TEXT_P_TIER9, 'product_p_tier9', 'class="col-sm-3 control-label"'); ?> <div class="col-sm-9 col-md-6">
-    <?php echo zen_draw_input_field('product_p_tier9', $pInfo->product_p_tier9, 'class="form-control"'); ?> </div> </div>
-        <?php } else { echo zen_draw_hidden_field('product_p_tier9', $pInfo->product_p_tier9); }?>
-    <?php if (WS_PRO_P_TIER10 == 'Tier10') { ?> <div class="form-group" style="background: #D7D6CC; border: solid thin white;padding: .5em;">
-    <?php echo zen_draw_label(TEXT_P_TIER10, 'product_p_tier10', 'class="col-sm-3 control-label"'); ?> <div class="col-sm-9 col-md-6">
-    <?php echo zen_draw_input_field('product_p_tier10', $pInfo->product_p_tier10, 'class="form-control"'); ?> </div> </div>
-        <?php } else { echo zen_draw_hidden_field('product_p_tier10', $pInfo->product_p_tier10); }?>
+            <?php } else { echo zen_draw_hidden_field('product_p_tier6', $pInfo->product_p_tier6); }?>
+
+<?php         if (WS_PRO_P_TIER1 == 'Tier1') { ?> <div class="form-group" style="color: white; background: #3F3F3F; border: solid thin white;padding: .5em;">
+        <?php echo zen_draw_label(TEXT_P_TIER1, 'product_p_tier1', 'class="col-sm-4 control-label"'); ?> <div class="col-sm-8">
+        <?php echo zen_draw_input_field('product_p_tier1', $pInfo->product_p_tier1, 'class="form-control"'); ?> 
+        <?php echo ($pInfo->products_priced_by_attribute == 1 ? '<span class="errorText LightBack SomePadding"> ^ this value added when priced by attributes </span>' : ''); ?>
+        </div> </div> 
+
+            <?php } else { echo zen_draw_hidden_field('product_p_tier1', $pInfo->product_p_tier1); }?>
+        <?php if (WS_PRO_P_TIER2 == 'Tier2') { ?> <div class="form-group" style="color: #3F3F3F; background: #4373D3; border: solid thin white;padding: .5em;">
+        <?php echo zen_draw_label(TEXT_P_TIER2, 'product_p_tier2', 'class="col-sm-4 control-label"'); ?> <div class="col-sm-8">
+        <?php echo zen_draw_input_field('product_p_tier2', $pInfo->product_p_tier2, 'class="form-control"'); ?> </div> </div>
+            <?php } else { echo zen_draw_hidden_field('product_p_tier2', $pInfo->product_p_tier2); }?>
+        <?php if (WS_PRO_P_TIER3 == 'Tier3') { ?> <div class="form-group" style="background: #6BA659; border: solid thin white;padding: .5em;">
+        <?php echo zen_draw_label(TEXT_P_TIER3, 'product_p_tier3', 'class="col-sm-4 control-label"'); ?> <div class="col-sm-8">
+        <?php echo zen_draw_input_field('product_p_tier3', $pInfo->product_p_tier3, 'class="form-control"'); ?> </div> </div>
+            <?php } else { echo zen_draw_hidden_field('product_p_tier3', $pInfo->product_p_tier3); }?>
+        <?php if (WS_PRO_P_TIER4 == 'Tier4') { ?> <div class="form-group" style="background: #D7D6CC; border: solid thin white;padding: .5em;">
+        <?php echo zen_draw_label(TEXT_P_TIER4, 'product_p_tier4', 'class="col-sm-4 control-label"'); ?> <div class="col-sm-8">
+        <?php echo zen_draw_input_field('product_p_tier4', $pInfo->product_p_tier4, 'class="form-control"'); ?> </div> </div>
+            <?php } else { echo zen_draw_hidden_field('product_p_tier4', $pInfo->product_p_tier4); }?>
+        <?php if (WS_PRO_P_TIER5 == 'Tier5') { ?> <div class="form-group" style="background: #D7D6CC; border: solid thin white;padding: .5em;">
+        <?php echo zen_draw_label(TEXT_P_TIER5, 'product_p_tier5', 'class="col-sm-4 control-label"'); ?> <div class="col-sm-8">
+        <?php echo zen_draw_input_field('product_p_tier5', $pInfo->product_p_tier5, 'class="form-control"'); ?> </div> </div>
+            <?php } else { echo zen_draw_hidden_field('product_p_tier5', $pInfo->product_p_tier5); }?>
+
+
+
+        <?php if (WS_PRO_P_TIER7 == 'Tier7') { ?> <div class="form-group" style="background: #D7D6CC; border: solid thin white;padding: .5em;">
+        <?php echo zen_draw_label(TEXT_P_TIER7, 'product_p_tier7', 'class="col-sm-4 control-label"'); ?> <div class="col-sm-8">
+        <?php echo zen_draw_input_field('product_p_tier7', $pInfo->product_p_tier7, 'class="form-control"'); ?> </div> </div>
+            <?php } else { echo zen_draw_hidden_field('product_p_tier7', $pInfo->product_p_tier7); }?>
+        <?php if (WS_PRO_P_TIER8 == 'Tier8') { ?> <div class="form-group" style="background: #D7D6CC; border: solid thin white;padding: .5em;">
+        <?php echo zen_draw_label(TEXT_P_TIER8, 'product_p_tier8', 'class="col-sm-4 control-label"'); ?> <div class="col-sm-8">
+        <?php echo zen_draw_input_field('product_p_tier8', $pInfo->product_p_tier8, 'class="form-control"'); ?> </div> </div>
+            <?php } else { echo zen_draw_hidden_field('product_p_tier8', $pInfo->product_p_tier8); }?>    
+        <?php if (WS_PRO_P_TIER9 == 'Tier9') { ?> <div class="form-group" style="background: #D7D6CC; border: solid thin white;padding: .5em;">
+        <?php echo zen_draw_label(TEXT_P_TIER9, 'product_p_tier9', 'class="col-sm-4 control-label"'); ?> <div class="col-sm-8">
+        <?php echo zen_draw_input_field('product_p_tier9', $pInfo->product_p_tier9, 'class="form-control"'); ?> </div> </div>
+            <?php } else { echo zen_draw_hidden_field('product_p_tier9', $pInfo->product_p_tier9); }?>
+        <?php if (WS_PRO_P_TIER10 == 'Tier10') { ?> <div class="form-group" style="background: #D7D6CC; border: solid thin white;padding: .5em;">
+        <?php echo zen_draw_label(TEXT_P_TIER10, 'product_p_tier10', 'class="col-sm-4 control-label"'); ?> <div class="col-sm-8">
+        <?php echo zen_draw_input_field('product_p_tier10', $pInfo->product_p_tier10, 'class="form-control"'); ?> </div> </div>
+            <?php } else { echo zen_draw_hidden_field('product_p_tier10', $pInfo->product_p_tier10); }?>
     <?php } else { // if switch is off pass data to prevent erasing it
-        echo zen_draw_hidden_field('product_p_tier1', $pInfo->product_p_tier1);
-        echo zen_draw_hidden_field('product_p_tier2', $pInfo->product_p_tier2);
-        echo zen_draw_hidden_field('product_p_tier3', $pInfo->product_p_tier3);
-        echo zen_draw_hidden_field('product_p_tier4', $pInfo->product_p_tier4);
-        echo zen_draw_hidden_field('product_p_tier5', $pInfo->product_p_tier5);
-        echo zen_draw_hidden_field('product_p_tier6', $pInfo->product_p_tier6);
-        echo zen_draw_hidden_field('product_p_tier7', $pInfo->product_p_tier7);
-        echo zen_draw_hidden_field('product_p_tier8', $pInfo->product_p_tier8);    
-        echo zen_draw_hidden_field('product_p_tier9', $pInfo->product_p_tier9);
-        echo zen_draw_hidden_field('product_p_tier10', $pInfo->product_p_tier10);
-    } ?>
+            echo zen_draw_hidden_field('product_p_tier1', $pInfo->product_p_tier1);
+            echo zen_draw_hidden_field('product_p_tier2', $pInfo->product_p_tier2);
+            echo zen_draw_hidden_field('product_p_tier3', $pInfo->product_p_tier3);
+            echo zen_draw_hidden_field('product_p_tier4', $pInfo->product_p_tier4);
+            echo zen_draw_hidden_field('product_p_tier5', $pInfo->product_p_tier5);
+            echo zen_draw_hidden_field('product_p_tier6', $pInfo->product_p_tier6);
+            echo zen_draw_hidden_field('product_p_tier7', $pInfo->product_p_tier7);
+            echo zen_draw_hidden_field('product_p_tier8', $pInfo->product_p_tier8);    
+            echo zen_draw_hidden_field('product_p_tier9', $pInfo->product_p_tier9);
+            echo zen_draw_hidden_field('product_p_tier10', $pInfo->product_p_tier10);
+        } ?>
 
-<?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_MLIST_PRICE == 'Show' && SHOW_MLIST_PRICE_ADMIN_EDITPRODUCT == 'Show') { ?>
-    <div class="form-group" style="background: #F0AD4E; border: solid thin white;padding: .5em;">
-        <?php echo zen_draw_label(TEXT_PRODUCT_MLIST_PRICE, 'product_mlist', 'class="col-sm-3 control-label"'); ?>
-      <div class="col-sm-9 col-md-6">
-          <?php echo zen_draw_input_field('product_mlist', $pInfo->product_mlist, 'class="form-control"'); ?>
-      </div>
-    </div>
-  <?php } else { echo zen_draw_hidden_field('product_mlist', $pInfo->product_mlist); } ?>
+        <?php if (WS_PRO_MASTER_SWI == 'ON' && SHOW_MLIST_PRICE == 'Show' && SHOW_MLIST_PRICE_ADMIN_EDITPRODUCT == 'Show') { ?>
+            <div class="form-group" style="background: #F0AD4E; border: solid thin white;padding: .5em;">
+                <?php echo zen_draw_label(TEXT_PRODUCT_MLIST_PRICE, 'product_mlist', 'class="col-sm-4 control-label"'); ?>
+              <div class="col-sm-8">
+                  <?php echo zen_draw_input_field('product_mlist', $pInfo->product_mlist, 'class="form-control" id="product_mlist"'); ?>
+              </div>
+            </div>
+          <?php } else { echo zen_draw_hidden_field('product_mlist', $pInfo->product_mlist); } ?>
 
-<?php
-    if (WHOLESALE_PRICING_CONFIG !== 'false') {
-?>
-    <div class="form-group">
-        <?php echo zen_draw_label(TEXT_PRODUCTS_WHOLESALE_PRICE, 'products-price-w', 'class="col-sm-3 control-label"'); ?>
-      <div class="col-sm-9 col-md-6">
-          <?php echo zen_draw_input_field('products_price_w', $pInfo->products_price_w, 'class="form-control" id="products-price-w"'); ?>
-          <span class="help-block"><?php echo HELPTEXT_WHOLESALE_PRICES; ?></span>
-      </div>
-    </div>
-<?php
-    }
-?>
+        <?php
+            if (WHOLESALE_PRICING_CONFIG !== 'false') {
+        ?>
+            <div class="form-group">
+                <?php echo zen_draw_label(TEXT_PRODUCTS_WHOLESALE_PRICE, 'products-price-w', 'class="col-sm-4 control-label"'); ?>
+              <div class="col-sm-8">
+                  <?php echo zen_draw_input_field('products_price_w', $pInfo->products_price_w, 'class="form-control" id="products-price-w"'); ?>
+                  <span class="help-block"><?php echo HELPTEXT_WHOLESALE_PRICES; ?></span>
+              </div>
+            </div>
+        <?php
+            }
+        ?>
+      </div> <!-- /.col-md-7 -->
+      
+      <!-- RIGHT COLUMN: Raven Margin Calculator -->
+     <?php if (WS_PRO_MASTER_SWI == 'ON' && THE_MARGIN_CALC == 'Show') { ?>
+      <div class="col-md-5">
+      <?php require_once __DIR__ . '/margin_calculator.php'; ?>
+      </div> <!-- /.col-md-5 -->
+     <?php } ?>
+
+    </div> <!-- /.row -->
+
   </div>
   <script>
     updateGross();
+
+    // Live update hook for margin calculator inputs
+    document.addEventListener("DOMContentLoaded", function() {
+        const priceInputs = document.querySelectorAll('#product_base_cost, #products-price-w, #products_price, #product_mlist, #products_quantity');
+
+        priceInputs.forEach(input => {
+            input.addEventListener('input', function() {
+                // Grab live values
+                let baseCost  = parseFloat(document.getElementById('product_base_cost')?.value) || 0;
+                let wsPrice   = parseFloat(document.getElementById('products-price-w')?.value) || 0;
+                let rtPrice   = parseFloat(document.getElementById('products_price')?.value) || 0;
+                let listPrice = parseFloat(document.getElementById('product_mlist')?.value) || 0;
+                let qty       = parseInt(document.getElementById('products_quantity')?.value) || 0;
+
+                // Hook point for real-time recalculations inside your margin calculator elements
+                if (typeof updateMarginCalculatorValues === 'function') {
+                    updateMarginCalculatorValues(baseCost, wsPrice, rtPrice, listPrice, qty);
+                }
+            });
+        });
+    });
   </script>
+</div>
   <div class="form-group">
     <p class="col-sm-3 control-label"><?php echo TEXT_PRODUCTS_VIRTUAL; ?></p>
     <div class="col-sm-9 col-md-6">
@@ -1654,6 +1711,9 @@ $images_array = array();
       $products_image_extension = substr($pInfo->products_image, strrpos($pInfo->products_image, '.')); // .jpg
       $products_image_base = str_replace($products_image_extension, '', $pInfo->products_image); // medium/Squeakers
 
+$products_image_match = '';
+$products_image_base_sub_match = '';
+
       // if in a subdirectory
       if (strrpos($pInfo->products_image, '/')) {
         $products_image_match = substr($pInfo->products_image, strrpos($pInfo->products_image, '/')+1); // = Sqeakers.jpg
@@ -1820,7 +1880,8 @@ if (BASE8_MASTER_SWI == 'ON' && SHOW_PRODUCT_INFO_PRODUCT_TRAITS == 'Show') { ?>
         <div class="input-group"><span class="input-group-addon">
               <?php echo zen_image(DIR_WS_CATALOG_LANGUAGES . $languages[$i]['directory'] . '/images/' . $languages[$i]['image'], $languages[$i]['name']); ?>
           </span>
-          <?php echo zen_draw_input_field('product_trait_one[' . $languages[$i]['id'] . ']', htmlspecialchars(isset($product_trait_one[$languages[$i]['id']]) ? $product_trait_one[$languages[$i]['id']] : zen_get_product_trait_one($pInfo->products_id, $languages[$i]['id']), ENT_COMPAT, CHARSET, TRUE), zen_set_field_length(TABLE_PRODUCTS_DESCRIPTION, 'product_trait_one') . ' class="form-control"'); ?></div>
+          <?php echo zen_draw_input_field('product_trait_one[' . $languages[$i]['id'] . ']', htmlspecialchars((string)(isset($product_trait_one[$languages[$i]['id']]) ? $product_trait_one[$languages[$i]['id']] : zen_get_product_trait_one($pInfo->products_id, $languages[$i]['id'])), ENT_COMPAT, CHARSET, TRUE), zen_set_field_length(TABLE_PRODUCTS_DESCRIPTION, 'product_trait_one') . ' class="form-control"'); ?></div>
+          
         <?php
       }
 } else { // image or text field selected
@@ -1839,7 +1900,9 @@ if (BASE8_MASTER_SWI == 'ON' && SHOW_PRODUCT_INFO_PRODUCT_TRAITS == 'Show') { ?>
         <div class="input-group"><span class="input-group-addon">
               <?php echo zen_image(DIR_WS_CATALOG_LANGUAGES . $languages[$i]['directory'] . '/images/' . $languages[$i]['image'], $languages[$i]['name']); ?>
           </span>
-          <?php echo zen_draw_input_field('product_trait_two[' . $languages[$i]['id'] . ']', htmlspecialchars(isset($product_trait_two[$languages[$i]['id']]) ? $product_trait_two[$languages[$i]['id']] : zen_get_product_trait_two($pInfo->products_id, $languages[$i]['id']), ENT_COMPAT, CHARSET, TRUE), zen_set_field_length(TABLE_PRODUCTS_DESCRIPTION, 'product_trait_two') . ' class="form-control"'); ?></div>
+        <?php
+echo zen_draw_input_field('product_trait_two[' . $languages[$i]['id'] . ']', htmlspecialchars((string)(isset($product_trait_two[$languages[$i]['id']]) ? $product_trait_two[$languages[$i]['id']] : zen_get_product_trait_two($pInfo->products_id, $languages[$i]['id'])), ENT_COMPAT, CHARSET, TRUE), zen_set_field_length(TABLE_PRODUCTS_DESCRIPTION, 'product_trait_two') . ' class="form-control"');
+          ?></div>
         <?php
       }
     } else { // image or text field selected
@@ -1857,7 +1920,7 @@ if (BASE8_MASTER_SWI == 'ON' && SHOW_PRODUCT_INFO_PRODUCT_TRAITS == 'Show') { ?>
         <div class="input-group"><span class="input-group-addon">
               <?php echo zen_image(DIR_WS_CATALOG_LANGUAGES . $languages[$i]['directory'] . '/images/' . $languages[$i]['image'], $languages[$i]['name']); ?>
           </span>
-          <?php echo zen_draw_input_field('product_trait_three[' . $languages[$i]['id'] . ']', htmlspecialchars(isset($product_trait_three[$languages[$i]['id']]) ? $product_trait_three[$languages[$i]['id']] : zen_get_product_trait_three($pInfo->products_id, $languages[$i]['id']), ENT_COMPAT, CHARSET, TRUE), zen_set_field_length(TABLE_PRODUCTS_DESCRIPTION, 'product_trait_three') . ' class="form-control"'); ?></div>
+          <?php echo zen_draw_input_field('product_trait_three[' . $languages[$i]['id'] . ']', htmlspecialchars((string)(isset($product_trait_three[$languages[$i]['id']]) ? $product_trait_three[$languages[$i]['id']] : zen_get_product_trait_three($pInfo->products_id, $languages[$i]['id'])), ENT_COMPAT, CHARSET, TRUE), zen_set_field_length(TABLE_PRODUCTS_DESCRIPTION, 'product_trait_three') . ' class="form-control"'); ?></div>
         <?php
       }
     } else { // image or text field selected
